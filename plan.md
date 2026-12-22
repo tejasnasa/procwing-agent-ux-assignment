@@ -186,7 +186,7 @@ Meera should never approve routine work one item at a time, and never discover a
 | Send Final notice (day 7) | Ask first | A decision card with the rendered email and one-line reason | Never auto-sends unless Meera turns on "Send final notices automatically" in settings. Turning it on requires a confirmation that names the count of affected sequences. |
 | Send an invoice copy or delivery challan in response to a request | Act and tell | Logged on the reply and invoice | Any other attachment, or a revised invoice (always requires Meera because it changes the amount) |
 | Record what a reply means | Act and tell for Clear readings | Reply leaves the "Needs review" queue | The reading is "Needs your call" or "Not sure"; anything that changes money (extension, write-off, credit note) always asks |
-| Apply a bank payment to a single invoice in full | Act and tell when the evidence is strong (name or UTR plus exact amount) | A matched entry with an Undo link for 24 hours | Partial, multi-invoice, deduction, conflicting evidence, or the customer is unknown |
+| Apply a bank payment in full — to one invoice, or the exact sum of the customer's open invoices | Act and tell when the evidence is strong (name or UTR plus exact amount) | A matched entry with an Undo link for 24 hours | Partial, a split where the amount could go more than one way (for example oldest-first against an exact match), deduction, advance, conflicting evidence, or the customer is unknown |
 | Update contact details or mark "do not email" | Pause the sequence immediately and tell Meera; ask before changing master data | A decision card "Update AP contact for Sai Krishna?" | Every change to a contact record |
 | Change the playbook, its tone, or global rules | Ask first (it is always Meera's own action) | The editor and a "what changes" impact preview | n/a |
 | Learn a rule | Customer-scoped corrections are saved automatically; company-wide rules are proposed as pending suggestions | Toast "Got it, I'll remember…" with Edit; suggestions sit in Memory | Any rule that applies to all customers |
@@ -209,24 +209,28 @@ Bare percentages like "87% confident" are false precision and make people either
 - Says what it does not know: "I don't know if 'Ok' means they'll pay or just that they read it."
 - Explains the consequence of each choice before Meera makes it: "If you record this as a promise, I'll pause reminders until 5 Jan and include ₹9,55,330 in January's outlook, not December's."
 - Never blames the customer or the user. "The amount doesn't match" rather than "the customer paid wrongly".
-- Indian English, Indian date and number conventions. Translates Hinglish with a note: "'Kal tak' means by tomorrow. I've read this as 13 Dec, the day after the email arrived."
+- Indian English, Indian date and number conventions. Translates Hinglish with a note: "'Kal tak' means by tomorrow. I've read this as 12 Dec, the day after the email arrived."
 - Uses "I'll" for its own future actions and "you" for decisions: "I'll draft the nudge. You decide whether it goes to finance today or waits until Priya is back on 2 Jan."
 
 #### 1.4 What pauses a follow-up sequence
 
-A sequence is a state machine, not a schedule. Any of these events pauses it, and each pause shows a plain reason on the invoice timeline. Resume is automatic when the reason clears (for example, the end of an OOO period) unless the reason is "do not contact" or "dispute", which need Meera.
+A sequence is a state machine, not a schedule. Any of these events pauses it, and each pause shows a plain reason on the invoice timeline. Resume is automatic when the reason clears (for example, the end of an OOO period) unless the reason needs Meera — do-not-contact, dispute, stop request, extension, unclear reply and payment in review all wait for her. The IDs and `sequenceState` keys below match `behaviour.json` and `docs/behaviour-model.md` §4.
 
-| Pause reason | Trigger | Resumes |
-|---|---|---|
-| Reply received | Any non-automated reply | Only after Meera resolves the reply, or the agent records a Clear promise and schedules the next follow-up for after the promised date |
-| Payment matched | A payment is applied to the invoice | Never; sequence ends as "Paid" |
-| Payment claimed | "Already paid" reply without a bank match | Auto-resumes after 3 working days if no credit appears, with a decision card for Meera |
-| Dispute open | Dispute recorded | Only when Meera closes the dispute |
-| Active promise | Promise date is in the future | The day after the promised date if unpaid, as a "promise missed" card |
-| Out of office | OOO reply with a return date | On the return date |
-| Extension approved | Meera approves a new date | The day after the new date |
-| Do not contact | "Unsubscribe", "stop emailing", wrong-address complaint | Never by email; only a call task can be suggested |
-| Auto-reply | Ticket or no-reply autoresponder | After 2 working days |
+| Pause reason | ID | Trigger | Resumes | Sequence state | Auto-resume |
+|---|---|---|---|---|---|
+| Reply received | `reply_received` | Any non-automated reply (the specific reading below decides which hold applies) | Only after Meera resolves the reply, or the agent records a Clear promise and schedules the next follow-up for after the promised date | — (umbrella) | No |
+| Payment matched | `payment_matched` | A payment is applied to the invoice and settles it in full | Never; sequence ends as "Paid" | — (ends sequence) | No |
+| Payment in review | `payment_in_review` | A bank credit for the invoice is waiting in Payments › Needs review (the recommended proposal touches the invoice) | When Meera records the payment (ends as Paid, or continues if partial) or sets the proposal aside | `paused_payment_review` | No — Meera |
+| Payment claimed | `payment_claimed` | "Already paid" reply without a bank match | Auto-resumes after 3 working days if no credit appears, with a decision card for Meera | `paused_claimed_paid` | Yes |
+| Dispute open | `dispute_open` | A dispute reply is recorded on the invoice | Only when Meera closes the dispute | `paused_dispute` | No — Meera |
+| Active promise | `active_promise` | Firm promise date is in the future | The day after the promised date if unpaid, as a "promise missed" card | `paused_promise` | Yes |
+| Vague or conditional promise | `vague_promise` | Vague or conditional promise with no firm date ("next week", "when our buyer pays") | Automatically on the hold date (4 Jan 2027 for INV-120) unless a firm date or reply arrives first | `paused_vague_promise` | Yes |
+| Out of office | `out_of_office` | OOO reply with a return date | On the return date | `paused_ooo` | Yes |
+| Extension requested or approved | `extension` | Customer asks for more time, or Meera approves a new date | If approved, the day after the new date; if declined, the normal cadence | `paused_extension` | No — Meera |
+| Reply needs interpretation | `unclear_reply` | Unclear reply (band Not sure) waiting for Meera | When Meera picks an interpretation, corrects it or sends the drafted question | `paused_unclear_reply` | No — Meera |
+| Stop request awaiting Meera | `stop_request` | Reply asks us to stop emailing this address or says it is the wrong contact | Never automatically; Meera fixes the contact and resumes, or sets do not email and stops the sequence | `paused_stop_request` | No — Meera |
+| Do not contact | `do_not_contact` | "Unsubscribe", "stop emailing", wrong-address complaint on the contact written to | Never by email; only a call task can be suggested. A stopped run is final | `stopped` | Never |
+| Auto-reply | `auto_reply` | Ticket or no-reply autoresponder | After 2 working days | — (holds sends without changing the run state) | Yes |
 
 #### 1.5 Lifecycles
 
@@ -236,7 +240,7 @@ A sequence is a state machine, not a schedule. Any of these events pauses it, an
 
 **Payment.** `New` → `Proposed` (customer + invoices suggested) → `Needs review` → `Applied` (allocations and deductions recorded) or `Unidentified` (parked with a reason: not a customer payment, or waiting for information). Applied payments can be reversed with Undo for 24 hours, then only by an explicit "Reverse application" action that creates an audit entry.
 
-**Promise.** `Active` → `Kept` (paid on or before the date), `Kept early`, `Kept late`, `Partly kept` (some installments paid), `Broken` (date passed with balance open), `Superseded` (newer promise or payment), `Cancelled`. Conditional and vague promises carry a `firmness` label: Firm, Vague, Conditional. Only Firm promises count toward the "Promised" part of the outlook; Vague and Conditional sit in "Likely".
+**Promise.** `Active` → `Received` (a payment that looks like it settles the promise has arrived and is waiting in Payments review) → `Kept` (paid on the promised date or up to 5 days before), `Kept early` (paid 6 or more days ahead), `Kept late` (paid after the date) or `Broken` (date passed with balance open); also `Partly kept` (some installments paid), `Superseded` (newer promise or payment) and `Cancelled`. A broken promise paid later becomes `Kept late`. Conditional and vague promises carry a `firmness` label: Firm, Vague, Conditional. Only Firm promises count toward the "Promised" part of the outlook; Vague promises that point at a date show as "Likely" and Conditional promises show as "At risk", never counted in Promised. The full transition lists, with seed mappings for `received`, `likely` and `at_risk`, are in `docs/behaviour-model.md` §5.4.
 
 #### 1.6 Outlook definitions
 
@@ -275,12 +279,14 @@ These are for the deep-dive discussion, not for the prototype.
 
 #### 1.9 Outputs and exit checklist
 
-- [ ] Autonomy matrix written and agreed (1.1)
-- [ ] Confidence bands and conflict rule written (1.2)
-- [ ] Pause reasons table complete (1.4)
-- [ ] Lifecycles written as transition lists usable in the store (1.5)
-- [ ] Outlook definitions and 22 Dec figures match Phase 0 arithmetic (1.6)
-- [ ] Voice rules printed or pinned for Phase 4 and Phase 6 copywriting
+- [x] Autonomy matrix written and agreed (1.1) — `docs/behaviour-model.md` §1, `prototype/src/data/behaviour.json` `autonomy`
+- [x] Confidence bands and conflict rule written (1.2) — `docs/behaviour-model.md` §2, `behaviour.json` `bands` and `conflictRule`
+- [x] Pause reasons table complete (1.4) — `docs/behaviour-model.md` §4, `behaviour.json` `pauseReasons` (13 reasons, reconciled with data-notes §5.4)
+- [x] Lifecycles written as transition lists usable in the store (1.5) — `docs/behaviour-model.md` §5, `behaviour.json` `lifecycles` (invoice, reply, payment, promise, sequenceRun)
+- [x] Outlook definitions and 22 Dec figures match Phase 0 arithmetic (1.6) — `docs/behaviour-model.md` §6, `behaviour.json` `outlook`; checked by `scripts/validate_behaviour.py`
+- [x] Voice rules printed or pinned for Phase 4 and Phase 6 copywriting — `docs/behaviour-model.md` §3, `behaviour.json` `voice`
+
+Machine-readable twin: `prototype/src/data/behaviour.json`, typed by `prototype/src/data/behaviour-types.ts` and exported as `BEHAVIOUR` by `prototype/src/data/behaviour.ts`. Verification: `python -I -X utf8 scripts/validate_behaviour.py` (110 checks) writes `docs/phase1-verification.md`.
 
 ---
 
@@ -1070,9 +1076,12 @@ procwing-agent-ux-assignment/
     build_seed.py          (Phase 0: builds the JSON seed from source files + curated metadata)
     validate_seed.py       (Phase 0: 77 independent checks, writes docs/phase0-verification.md)
     check_docs_consistency.py (Phase 0: checks docs/data-notes.md tables against the seed)
+    validate_behaviour.py  (Phase 1: checks the behaviour model against the seed, writes docs/phase1-verification.md)
   docs/
     data-notes.md          (Phase 0 output, also summarised as Appendix A)
     phase0-verification.md (generated report from validate_seed.py)
+    behaviour-model.md     (Phase 1 output: autonomy, bands, voice, pause reasons, lifecycles, outlook, attention)
+    phase1-verification.md (generated report from validate_behaviour.py)
     deep-dive.md           (Phase 8 output: demo script, rationale, Q&A)
     issues.md              (Phase 7 bug and feedback log)
   prototype/
@@ -1102,6 +1111,9 @@ procwing-agent-ux-assignment/
       lib/               format.ts (inr, dates, plural), selectors.ts, proposals.ts, answers.ts
       data/
         types.ts         (seed data contract; written in Phase 0)
+        behaviour.json   (Phase 1 behaviour model: authored rules applied to the seed)
+        behaviour-types.ts (TypeScript contract for behaviour.json)
+        behaviour.ts     (typed export BEHAVIOUR)
         seed/            meta.json, customers.json, invoices.json, replies.json, payments.json,
                          promises.json, playbook.json, rules.json, activity.json, sequences.json,
                          scenarios.json (all generated by scripts/build_seed.py in Phase 0)

@@ -131,8 +131,8 @@ Two disputes — Kaveri INV-103 (R-03, ₹78,110 paid in full on 21 Dec) and Ind
 | Flag | Derivation | Invoices |
 |---|---|---|
 | Paid (by applied payments) | Allocations cover the full amount | INV-101, 102, 104, 105, 112, 114, 117, 124, 128, 138, 140 (11) |
-| Payment in review | A `needs_review` payment's recommended proposal touches the invoice | INV-103, 107, 110, 119, 121, 123, 126, 130, 132, 133, 134, 135, 143 (13) |
-| Open dispute | Dispute reply with `outlookTreatment` = `open_dispute` or `open_dispute_deduction` | INV-106, 113, 116, 123, 135, 139 (+ INV-103 likely settled) |
+| Payment in review | A `needs_review` payment's recommended proposal touches the invoice | INV-103, 107, 110, 119, 121, 123, 126, 130, 133, 134, 135, 143 (12). TXN90006's recommended exact match covers INV-133 and INV-134 only; INV-132 is not touched (oldest-first is the alternative). |
+| Open dispute | Dispute reply with `outlookTreatment` = `open_dispute` or `open_dispute_deduction` | INV-106, 113, 116, 135, 139 (+ INV-103 and INV-123 likely settled by payment) |
 | Promised (active firm) | Active firm promise not yet received | INV-107, 109, 110, 111, 121, 131, 132, 133, 134, 143 |
 | Payment claimed | "Already paid" reply with no matching credit | INV-141 |
 | Promise broken | Broken promise on the invoice | INV-108, INV-118 |
@@ -146,18 +146,20 @@ Two disputes — Kaveri INV-103 (R-03, ₹78,110 paid in full on 21 Dec) and Ind
 | Priority | State | Rule | Invoices | Count |
 |---|---|---|---|---|
 | 1 | Stopped — do not email | Customer's primary contact has `do_not_email` | INV-142, INV-143 (Highway, from reply 40 and rule R10) | 2 |
-| 2 | Paused — dispute | Open dispute flag (including dispute + payment in review) | INV-103, 106, 113, 116, 123, 135, 139 | 7 |
+| 2 | Paused — dispute | Any dispute reply on the invoice (open dispute, likely-settled dispute, or dispute + payment in review) | INV-103, 106, 113, 116, 123, 135, 139 | 7 |
 | 3 | Paused — stop request | Reply asking us to stop emailing, awaiting Meera | INV-122 | 1 |
 | 4 | Paused — out of office | OOO reply with a return date | INV-108 (until 2 Jan 2027) | 1 |
 | 5 | Paused — payment claimed | "Already paid" with no bank match yet | INV-141 (watch until 24 Dec) | 1 |
-| 6 | Paused — payment in review | A `needs_review` payment's recommended proposal touches the invoice | INV-107, 110, 119, 121, 126, 130, 132, 133, 134 | 9 |
+| 6 | Paused — payment in review | A `needs_review` payment's recommended proposal touches the invoice | INV-107, 110, 119, 121, 126, 130, 133, 134 | 8 |
 | 7 | Paused — extension request | Extension request awaiting Meera's decision | INV-125 (to 6 Jan 2027 if approved) | 1 |
 | 8 | Paused — reply needs interpretation | Unclear reply awaiting Meera | INV-127 ("Ok") | 1 |
 | 9 | Paused — vague promise | Vague promise hold | INV-120 (hold to 4 Jan) | 1 |
-| 10 | Paused — promise | Active firm promise dated in the future | INV-109, 111, 131 | 3 |
+| 10 | Paused — promise | Active firm promise dated in the future | INV-109, 111, 131, 132 | 4 |
 | — | **Active runs (seeded)** | Listed in `sequences.json` | On track: INV-115, INV-129. Awaiting approval of final notice: INV-118 (was due 21 Dec), INV-136, INV-137 (due Thu 24 Dec) | 5 |
 
-Check: 2 + 7 + 1 + 1 + 1 + 9 + 1 + 1 + 1 + 3 + 5 = 32 open invoices (43 − 11 closed by applied payments). Paused = 25, stopped = 2.
+Check: 2 + 7 + 1 + 1 + 1 + 8 + 1 + 1 + 1 + 4 + 5 = 32 open invoices (43 − 11 closed by applied payments). Paused = 25, stopped = 2.
+
+INV-132 is paused by its active firm promise P18 (₹5,84,590 by 31 Jan 2027), not by TXN90006: the recommended exact-match proposal allocates only to INV-133 and INV-134, and oldest-first is the alternative that touches INV-132. (Corrected during Phase 1; see §14.)
 
 Note on INV-143: the contact flag on Highway stops email for both Highway invoices, including INV-143, even though its reply promised two installments and the ₹50,000 credit is in review. A call task is the right next step for both Highway invoices.
 
@@ -426,11 +428,12 @@ TypeScript interfaces for all of these are in `prototype/src/data/types.ts`.
 python -I -X utf8 scripts/build_seed.py            # rewrites prototype/src/data/seed/*.json
 python -I -X utf8 scripts/validate_seed.py         # 77 checks, rewrites docs/phase0-verification.md
 python -I -X utf8 scripts/check_docs_consistency.py # this file's tables vs the seed
+python -I -X utf8 scripts/validate_behaviour.py    # Phase 1: behaviour model vs the seed and docs, rewrites docs/phase1-verification.md
 ```
 
 The builder reads `invoices.csv`, `bank_transactions.csv`, `sample_replies.md` and `playbook.json` directly; the bodies, narrations, dates and amounts are never retyped in the script. The validator re-reads the source files independently and compares them with the generated JSON, recomputes every total, applies the sequence derivation rule, and checks cross-references, dates and the storyline relationships. The docs check catches drift if this file is edited after the seed changes.
 
-Latest run: **77 of 77 checks passed** (`docs/phase0-verification.md`); docs tables in sync.
+Latest run: **77 of 77 checks passed** (`docs/phase0-verification.md`); Phase 1 behaviour model: **110 of 110 checks passed** (`docs/phase1-verification.md`); docs tables in sync.
 
 ---
 
@@ -454,6 +457,12 @@ Building the seed surfaced a few places where the narrative in `plan.md` needed 
 | Bharat Glass dispute age | 2 (days since payment) | 61 days overdue by due date (22 Oct). |
 | Rule table R10 | "suppression on INV-142" | Both Highway invoices (INV-142, INV-143) are stopped for email because the contact is flagged. |
 | Today's "Coming up" | "Tue 29 Dec · 2 final notices await your OK" | The 3 final notices awaiting OK: INV-118 (was due 21 Dec), INV-136 and INV-137 (due Thu 24 Dec). |
+| **Phase 1** · Kal tak voice example | "I've read this as 13 Dec, the day after the email arrived" (plan §1.3) | 12 Dec: R-14 arrived 11 Dec 12:10 and P21 promised for 12 Dec (paid 13 Dec, kept late by one day). Fixed in plan §1.3 and pinned in `docs/behaviour-model.md` §3. |
+| **Phase 1** · Autonomy — applying payments | "Apply a bank payment to a single invoice in full … escalates: multi-invoice" (plan §1.1) | Act-and-tell for one invoice in full or the exact sum of the customer's open invoices (TXN90021 Sharma ₹1,74,130 = INV-101 + INV-102 was applied by ProcWing); escalates partial payments, competing splits (Trident TXN90006), deductions, advances, conflicting evidence and unknown payers. Fixed in plan §1.1 and `behaviour.json`. |
+| **Phase 1** · Pause reasons | 9 triggers in plan §1.4 | 13 reasons in `behaviour.json`: added payment in review, vague or conditional promise, reply needs interpretation and stop request awaiting Meera; `extension` covers requested or approved; each maps to a derived state in §5.4 or is a non-state hold. Fixed in plan §1.4 and `docs/behaviour-model.md` §4. |
+| **Phase 1** · Promise lifecycle | `Active` → `Kept`/`Kept early`/… with "Vague and Conditional sit in Likely" (plan §1.5) | Added `Received` for a payment awaiting review; `likely` and `at_risk` are display qualifiers on Active (vague and conditional); Conditional shows as At risk and is not counted in Promised or Likely; Kept early = paid 6+ days ahead, Kept = on the date or up to 5 days ahead. Fixed in plan §1.5 and `docs/behaviour-model.md` §5.4. |
+| **Phase 1** · Invoice flags — payment in review | §5.3 listed 13 invoices including INV-132 | 12 invoices: TXN90006's recommended proposal allocates only to INV-133 and INV-134. INV-132 is paused by promise P18 (see §5.4). |
+| **Phase 1** · Open dispute flag list | §5.3 listed "INV-106, 113, 116, 123, 135, 139 (+ INV-103 likely settled)" | INV-106, 113, 116, 135, 139 open; INV-103 (R-03) and INV-123 (R-23) are both `likely_settled_by_payment` per §5.2. |
 
 ---
 

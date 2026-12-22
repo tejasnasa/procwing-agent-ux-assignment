@@ -1,0 +1,1549 @@
+{
+  "meta": {
+    "version": "phase1-1.0",
+    "phase": "Phase 1 — Agent behaviour model and product principles (plan.md §1)",
+    "title": "ProcWing agent behaviour model",
+    "scriptedDate": "2026-12-22",
+    "scriptedNow": "2026-12-22T09:30:00+05:30",
+    "authoredBy": "Hand-authored rules and copy. Not derived from the assignment source files.",
+    "humanDoc": "docs/behaviour-model.md",
+    "checkedBy": "scripts/validate_behaviour.py -> docs/phase1-verification.md",
+    "note": "This file is the machine-readable twin of docs/behaviour-model.md. The seed in ./seed/ is the data; this file is the set of rules the store and screens apply to it. Every figure here is checked against the seed by scripts/validate_behaviour.py."
+  },
+
+  "autonomy": [
+    {
+      "id": "send-reminder-and-followup",
+      "job": "Send Reminder (day 0) and Follow-up (day 3) from an approved playbook",
+      "default": "act_and_tell",
+      "meeraSees": "A line in Today's 'Handled for you' log, and the sequence timeline on the invoice",
+      "escalatesWhen": [
+        "The invoice has any pause flag (dispute, active promise, payment claimed or matched, out of office, do-not-contact)",
+        "The customer is new",
+        "The playbook was edited today and active runs were updated"
+      ],
+      "seedExamples": {
+        "autoHandled": ["INV-108", "INV-113", "INV-115", "INV-116", "INV-118", "INV-120", "INV-125", "INV-129", "INV-131", "INV-136", "INV-137"],
+        "escalated": ["INV-142", "INV-143", "INV-122", "INV-108"]
+      },
+      "seedNote": "ProcWing sent 14 reminders and follow-ups between 9 and 21 Dec across 11 invoices. The do-not-email flag on Highway stops both INV-142 and INV-143, Nilgiri's stop request holds INV-122, and Priya's out-of-office reply paused INV-108 after the 09:30 reminder had already gone."
+    },
+    {
+      "id": "send-final-notice",
+      "job": "Send Final notice (day 7)",
+      "default": "ask_first",
+      "meeraSees": "A decision card with the rendered email and a one-line reason",
+      "escalatesWhen": "Always. Never auto-sends unless Meera turns on 'Send final notices automatically' in settings; turning it on requires a confirmation that names the count of affected sequences.",
+      "seedExamples": {
+        "autoHandled": [],
+        "escalated": ["INV-118", "INV-136", "INV-137"]
+      },
+      "seedNote": "Three final notices wait for Meera's OK: INV-118 (due 21 Dec), INV-136 and INV-137 (due 24 Dec). Rule R7 stops Konkan from ever receiving a final notice."
+    },
+    {
+      "id": "send-invoice-copy-or-challan",
+      "job": "Send an invoice copy or delivery challan in response to a request",
+      "default": "act_and_tell",
+      "meeraSees": "Logged on the reply and on the invoice timeline",
+      "escalatesWhen": [
+        "Any other attachment",
+        "A revised invoice (always requires Meera because it changes the amount)"
+      ],
+      "seedExamples": {
+        "autoHandled": ["R-06"],
+        "escalated": ["R-07", "R-23", "R-16"]
+      },
+      "seedNote": "Reply 6 asked for an invoice copy for INV-105; ProcWing sent it on 12 Dec under Act-and-tell and INV-105 was paid on 16 Dec. Replies 7 and 23 ask for revised invoices and reply 16 asks for a signed delivery challan; none of those go out automatically."
+    },
+    {
+      "id": "record-reply-meaning",
+      "job": "Record what a reply means",
+      "default": "act_and_tell",
+      "meeraSees": "The reading, and the reply leaving the 'Needs review' queue",
+      "escalatesWhen": [
+        "The reading is 'Needs your call' or 'Not sure'",
+        "Anything that changes money (extension, write-off, credit note) always asks"
+      ],
+      "seedExamples": {
+        "autoHandled": ["R-01", "R-02", "R-05", "R-06", "R-12", "R-14", "R-17", "R-24", "R-28", "R-36"],
+        "escalated": ["R-03", "R-04", "R-11", "R-18", "R-20", "R-23", "R-25", "R-26", "R-27", "R-29", "R-30", "R-33", "R-39"]
+      },
+      "seedNote": "Ten Looks-clear replies were read, recorded and auto-closed when the matched payment was applied. The 13 replies in Needs review whose band is Needs your call or Not sure wait for Meera."
+    },
+    {
+      "id": "apply-clear-payment",
+      "job": "Apply a bank payment in full — to one invoice, or the exact sum of the customer's open invoices",
+      "default": "act_and_tell",
+      "meeraSees": "A matched entry in Payments › Applied with an Undo link for 24 hours and a line in 'Handled for you'",
+      "escalatesWhen": [
+        "Partial payment",
+        "A split where the amount could go more than one way (for example oldest-first against an exact match)",
+        "Deduction (TDS, credit note) or advance",
+        "Conflicting evidence",
+        "The customer is unknown"
+      ],
+      "seedExamples": {
+        "autoHandled": ["TXN90001", "TXN90002", "TXN90007", "TXN90008", "TXN90010", "TXN90011", "TXN90013", "TXN90015", "TXN90017", "TXN90021"],
+        "escalated": ["TXN90003", "TXN90004", "TXN90005", "TXN90006", "TXN90009", "TXN90012", "TXN90014", "TXN90016", "TXN90018", "TXN90019", "TXN90020", "TXN90022", "TXN90023", "TXN90024"]
+      },
+      "seedNote": "ProcWing applied 10 Looks-clear credits on its own, including TXN90021 Sharma Traders ₹1,74,130, the exact sum of their two open invoices (INV-101 + INV-102). The 11 credits in Needs review cover splits, partial payments, deductions and conflicting replies; the 3 unidentified credits have no reliable payer."
+    },
+    {
+      "id": "update-contact-or-do-not-email",
+      "job": "Update contact details or mark 'do not email'",
+      "default": "ask_first",
+      "defaultNote": "Two halves: hold or stop the sequence immediately and tell Meera (act and tell); ask before changing any contact record (ask first).",
+      "meeraSees": "The sequence held or stopped at once with a plain reason; a decision card such as 'Update AP contact for Sai Krishna?' before any record changes",
+      "escalatesWhen": "Every change to a contact record",
+      "seedExamples": {
+        "autoHandled": ["INV-142", "INV-143", "INV-122"],
+        "escalated": ["R-15", "R-29", "C-SAIRISHNA-2", "C-RAJDHANI-2", "R-40", "R-22"]
+      },
+      "seedNote": "Highway's unsubscribe (reply 40) stopped email on both INV-142 and INV-143 straight away, and Nilgiri's wrong-contact reply (22) paused INV-122. Adding Sai Krishna's new AP email (reply 15) and Rajdhani's Mr. Verma (reply 29) waits for Meera, so the next follow-ups on INV-115 and INV-129 are held to 28 and 29 Dec."
+    },
+    {
+      "id": "change-playbook-tone-or-rules",
+      "job": "Change the playbook, its tone, or global rules",
+      "default": "ask_first",
+      "meeraSees": "The editor, a tone rewrite diff and a 'what changes' impact preview before anything is saved",
+      "escalatesWhen": "Always. It is never automatic; it is always Meera's own action.",
+      "seedExamples": {
+        "autoHandled": [],
+        "escalated": ["standard-3-step", "SUG-1", "SUG-2"]
+      },
+      "seedNote": "Standard 3-step is at v3 with 5 active runs; any edit goes through the editor, impact preview and save modal. Company-wide rule changes arrive as pending suggestions (SUG-1, SUG-2) and wait for Meera."
+    },
+    {
+      "id": "learn-a-rule",
+      "job": "Learn a rule",
+      "default": "act_and_tell",
+      "meeraSees": "A toast 'Got it, I'll remember…' with Edit for customer-scoped corrections; pending suggestions sit in Memory",
+      "escalatesWhen": "Any rule that applies to all customers",
+      "seedExamples": {
+        "autoHandled": ["R1", "R2", "R6", "R7", "R8", "R9", "R10"],
+        "escalated": ["SUG-1", "SUG-2"]
+      },
+      "seedNote": "Scoped rules (customer or contact) are saved and shown with a toast. Company-wide rules exist only after Meera approves them — R3, R4 and R5 are already on from earlier approvals — and the two currently waiting are SUG-1 and SUG-2."
+    }
+  ],
+
+  "bands": [
+    {
+      "id": "clear",
+      "name": "Looks clear",
+      "voice": "I'm confident this is…",
+      "looks": "Solid green dot, quiet card, primary action is Confirm",
+      "meeraCan": "Confirm in one click, or change it; changing teaches a rule",
+      "accent": "green",
+      "seed": { "replies": 27, "payments": 10 }
+    },
+    {
+      "id": "call",
+      "name": "Needs your call",
+      "voice": "I think this is… Here's why. It's your call because…",
+      "looks": "Amber dot, recommendation shown first, alternatives behind 'Not this?'",
+      "meeraCan": "Accept the recommendation, pick an alternative, or edit manually",
+      "accent": "amber",
+      "seed": { "replies": 12, "payments": 11 }
+    },
+    {
+      "id": "unsure",
+      "name": "Not sure",
+      "voice": "I'm not sure what this means. Here's what I think it could be.",
+      "looks": "Violet outline, two or three interpretations as radio options ranked by fit, each with a reason",
+      "meeraCan": "Pick an interpretation, type a correction, leave it for later, or ask the customer a drafted question",
+      "accent": "violet",
+      "seed": { "replies": 2, "payments": 3 }
+    }
+  ],
+
+  "conflictRule": {
+    "tag": "Conflicting signals",
+    "accent": "red",
+    "forcedBand": "call",
+    "rule": "When two pieces of evidence disagree, the agent never averages them into a confident answer. It uses Needs your call, shows both pieces of evidence side by side, and asks one specific question.",
+    "seedCounts": { "replies": 6, "payments": 5 },
+    "examples": {
+      "replies": ["R-03", "R-04", "R-11", "R-23", "R-30", "R-33"],
+      "payments": ["TXN90003", "TXN90014", "TXN90020", "TXN90022", "TXN90024"]
+    },
+    "exampleNotes": [
+      "R-03 / R-04 Kaveri: asked for a credit note for damaged coils on 12 Dec, then wrote 'Already paid' on 21 Dec; ₹78,110 arrived the same day.",
+      "R-11 Shree Balaji: promises ₹9,55,330 in the 5 Jan payment run, but ₹1,26,100 (exactly INV-110) arrived on 11 Dec.",
+      "R-23 Indus: asks for a 460-unit revised invoice, but ₹54,010 (the full invoice) arrived the same day.",
+      "R-30 Mysore: says INV-130 was settled against an October advance that does not exist in the ledger; ₹1,03,260 arrived on 17 Dec.",
+      "R-33 Bharat Glass: asks for a ₹35,000 credit note to be adjusted; ₹3,85,180 arrived 'NET OF CN', but no credit note is on record.",
+      "TXN90003 Shree Balaji: contact name and amount fit INV-110, but reply 11 says all three invoices are approved for the 5 Jan run.",
+      "TXN90014 Mysore: exact amount for INV-130, but reply 30 claims an October advance that is not in the ledger.",
+      "TXN90020 Bharat Glass: narration says NET OF CN, but the ledger has no credit note; ₹35,000 is a pending deduction.",
+      "TXN90022 Kaveri: ₹78,110 matches INV-103 in full, but reply 3 disputes damaged coils five days earlier.",
+      "TXN90024 Indus: ₹54,010 matches INV-123 in full, but reply 23 asks for a short-shipment reduction the same day."
+    ]
+  },
+
+  "voice": {
+    "audience": "Pinned copy rules for Phase 4 screen copy and Phase 6 tone variants.",
+    "principles": [
+      {
+        "id": "first-person-short",
+        "rule": "Write in the first person, in short sentences. No exclamation marks.",
+        "bad": "Great news! Payment successfully matched by the system!",
+        "good": "I think this is Patel Packaging. The UTR in their email matches the bank narration."
+      },
+      {
+        "id": "say-what-you-dont-know",
+        "rule": "Say what you do not know instead of guessing.",
+        "bad": "Customer has confirmed payment.",
+        "good": "I don't know if 'Ok' means they'll pay or just that they read it."
+      },
+      {
+        "id": "state-the-consequence",
+        "rule": "Explain the consequence of each choice before Meera makes it.",
+        "bad": "Record this as a promise?",
+        "good": "If you record this as a promise, I'll pause reminders until 5 Jan and include ₹9,55,330 in January's outlook, not December's."
+      },
+      {
+        "id": "never-blame",
+        "rule": "Never blame the customer or the user. Describe what happened.",
+        "bad": "The customer paid the wrong amount.",
+        "good": "The amount doesn't match. It is ₹830 short of ₹41,500, which is 2% TDS."
+      },
+      {
+        "id": "indian-english-and-numbering",
+        "rule": "Use Indian English and Indian date and number conventions: Tue 22 Dec, 5 Jan 2027, ₹9,55,330.",
+        "bad": "Payment of ₹955,330 is expected on 2027-01-05.",
+        "good": "Shree Balaji pays all three invoices together in their payment run on the 5th. I've read that as 5 Jan 2027 for ₹9,55,330."
+      },
+      {
+        "id": "translate-hinglish",
+        "rule": "Translate Hinglish and show how the date was read.",
+        "bad": "Customer promised to pay tomorrow.",
+        "good": "'Kal tak' means by tomorrow. I've read this as 12 Dec, the day after the email arrived."
+      },
+      {
+        "id": "ill-vs-you",
+        "rule": "Use 'I'll' for the agent's own future actions and 'you' for Meera's decisions.",
+        "bad": "We will draft the nudge and decide whether to send it.",
+        "good": "I'll draft the nudge. You decide whether it goes to finance today or waits until Priya is back on 2 Jan."
+      },
+      {
+        "id": "conflict-both-sides",
+        "rule": "When evidence conflicts, show both pieces side by side and ask one specific question.",
+        "bad": "Kaveri has probably paid, but also disputed.",
+        "good": "On 12 Dec Kaveri asked for a credit note for damaged coils. On 21 Dec they wrote 'Already paid', and ₹78,110 arrived the same day. Which do you want to record: the dispute or the payment?"
+      }
+    ],
+    "formatting": {
+      "dates": ["Tue 22 Dec", "Thu 24 Dec", "31 Dec 2026", "5 Jan 2027", "week of 28 Dec", "by month end"],
+      "numbers": ["₹9,55,330", "₹1,70,900", "₹830", "2% TDS", "1 of 3"],
+      "currencyNote": "Use the rupee sign and Indian digit grouping (lakh, crore) everywhere, including inside agent notes and copied email drafts."
+    },
+    "glossary": [
+      { "term": "kal tak", "meaning": "by tomorrow", "seedRef": "R-14", "note": "Reply received 11 Dec 12:10, so promised for 12 Dec; paid 13 Dec (TXN90007), kept late by one day (P21)." },
+      { "term": "next week", "meaning": "the week beginning Mon 28 Dec", "seedRef": "R-20", "note": "Read from a 15 Dec email; counted as Likely (P10), not Promised." },
+      { "term": "end of January", "meaning": "31 Jan 2027", "seedRef": "R-32", "note": "The balance ₹5,84,590 on INV-132 after the 12 Dec payment." },
+      { "term": "mid-January", "meaning": "15 Jan 2027 (assumed)", "seedRef": "R-08", "note": "P4, marked assumed on the promise card." }
+    ]
+  },
+
+  "pauseReasons": [
+    {
+      "id": "reply_received",
+      "label": "Reply received",
+      "trigger": "Any non-automated reply arrives on a sequence. The specific reading decides which hold applies; this is the umbrella reason.",
+      "resumes": "Only after Meera resolves the reply, or when the agent records a Clear promise and schedules the next follow-up for after the promised date.",
+      "autoResume": false,
+      "needsMeera": true,
+      "sequenceState": null,
+      "refinedBy": ["dispute_open", "active_promise", "vague_promise", "payment_claimed", "out_of_office", "extension", "unclear_reply", "stop_request", "do_not_contact"],
+      "seedExamples": [
+        { "invoiceNo": "INV-108", "ref": "R-09", "note": "Acknowledgement ('forwarding to finance') read and filed; sequence continued until Priya's out-of-office reply (R-10) paused it later the same day." },
+        { "invoiceNo": "INV-136", "ref": "R-34", "note": "Acknowledgement ('will check and revert'); sequence continues and the final notice is due Thu 24 Dec." }
+      ]
+    },
+    {
+      "id": "payment_matched",
+      "label": "Payment matched",
+      "trigger": "A payment is applied to the invoice and settles it in full.",
+      "resumes": "Never. The sequence ends as Paid.",
+      "autoResume": false,
+      "needsMeera": false,
+      "sequenceState": null,
+      "seedExamples": [
+        { "invoiceNo": "INV-128", "ref": "TXN90001", "note": "Rajdhani paid in full on 9 Dec; sequence ended." },
+        { "invoiceNo": "INV-101", "ref": "TXN90021", "note": "Sharma's ₹1,74,130 settled INV-101 and INV-102 together on 20 Dec." },
+        { "invoiceNo": "INV-114", "ref": "TXN90007", "note": "Sai Krishna paid on 13 Dec, one day after the 'kal tak' promise." }
+      ]
+    },
+    {
+      "id": "payment_in_review",
+      "label": "Payment in review",
+      "trigger": "A bank credit for this invoice is waiting in Payments › Needs review: its recommended proposal allocates cash to the invoice.",
+      "resumes": "When Meera records the payment (the sequence then ends as Paid, or continues if the payment is partial) or sets the proposal aside and the invoice stays open.",
+      "autoResume": false,
+      "needsMeera": true,
+      "sequenceState": "paused_payment_review",
+      "seedExamples": [
+        { "invoiceNo": "INV-107", "ref": "TXN90012", "note": "Deccan: ₹20,000 partial payment proposed against INV-107." },
+        { "invoiceNo": "INV-110", "ref": "TXN90003", "note": "Shree Balaji: ₹1,26,100 in review with a conflicting promise reply." },
+        { "invoiceNo": "INV-119", "ref": "TXN90004", "note": "Ganga: ₹40,670 in review, closes with ₹830 TDS." },
+        { "invoiceNo": "INV-121", "ref": "TXN90005", "note": "Nilgiri: ₹2,00,000 partial payment in review." },
+        { "invoiceNo": "INV-126", "ref": "TXN90019", "note": "Konkan: ₹3,00,000 in review, allocated to INV-126." },
+        { "invoiceNo": "INV-130", "ref": "TXN90014", "note": "Mysore: ₹1,03,260 in review with a conflicting 'already settled' reply." },
+        { "invoiceNo": "INV-133", "ref": "TXN90006", "note": "Trident: exact match proposes ₹35,950 to INV-133." },
+        { "invoiceNo": "INV-134", "ref": "TXN90006", "note": "Trident: exact match proposes ₹1,31,660 to INV-134." }
+      ]
+    },
+    {
+      "id": "payment_claimed",
+      "label": "Payment claimed",
+      "trigger": "An 'Already paid' reply arrives and no matching bank credit is found.",
+      "resumes": "Automatically after 3 working days if no credit appears, with a decision card for Meera.",
+      "autoResume": true,
+      "needsMeera": false,
+      "sequenceState": "paused_claimed_paid",
+      "seedExamples": [
+        { "invoiceNo": "INV-141", "ref": "R-39", "note": "Annapurna wrote 'Paid.' on 21 Dec; no credit of ₹5,63,460 in the feed; watch until 24 Dec." }
+      ]
+    },
+    {
+      "id": "dispute_open",
+      "label": "Dispute open",
+      "trigger": "A dispute reply is recorded on the invoice (open dispute, likely-settled dispute, or dispute with a payment in review).",
+      "resumes": "Only when Meera closes the dispute (store action closeDispute).",
+      "autoResume": false,
+      "needsMeera": true,
+      "sequenceState": "paused_dispute",
+      "seedExamples": [
+        { "invoiceNo": "INV-103", "ref": "R-03", "note": "Kaveri: damaged coils, credit note asked; ₹78,110 arrived 21 Dec so it is probably settled." },
+        { "invoiceNo": "INV-106", "ref": "R-07", "note": "Deccan: rate on PO does not match, revised invoice asked." },
+        { "invoiceNo": "INV-113", "ref": "R-13", "note": "Coastal: damaged goods, ₹4,00,050 open dispute." },
+        { "invoiceNo": "INV-116", "ref": "R-16", "note": "Vardhman: no GRN or proof of delivery, ₹5,09,820 open dispute." },
+        { "invoiceNo": "INV-123", "ref": "R-23", "note": "Indus: short shipment, asks for 460-unit invoice; ₹54,010 arrived the same day so it is probably settled." },
+        { "invoiceNo": "INV-135", "ref": "R-33", "note": "Bharat Glass: ₹35,000 credit note pending; ₹3,85,180 arrived NET OF CN." },
+        { "invoiceNo": "INV-139", "ref": "R-37", "note": "Annapurna: quality dispute, ₹4,15,450 open." }
+      ]
+    },
+    {
+      "id": "active_promise",
+      "label": "Active promise",
+      "trigger": "A firm promise dated in the future covers the invoice.",
+      "resumes": "The day after the promised date if unpaid, as a 'promise missed' card; earlier if the payment is applied.",
+      "autoResume": true,
+      "needsMeera": false,
+      "sequenceState": "paused_promise",
+      "seedExamples": [
+        { "invoiceNo": "INV-109", "ref": "P5", "note": "Shree Balaji: ₹9,55,330 in the 5 Jan 2027 payment run." },
+        { "invoiceNo": "INV-111", "ref": "P5", "note": "Shree Balaji: same 5 Jan 2027 payment run." },
+        { "invoiceNo": "INV-131", "ref": "P16", "note": "Mysore: 'on 2nd Jan for sure', ₹2,79,770." },
+        { "invoiceNo": "INV-132", "ref": "P18", "note": "Trident: balance ₹5,84,590 by 31 Jan 2027." }
+      ]
+    },
+    {
+      "id": "vague_promise",
+      "label": "Vague or conditional promise",
+      "trigger": "A vague or conditional promise has no firm date ('next week', 'when our buyer pays').",
+      "resumes": "Automatically on the hold date (4 Jan 2027 for INV-120) unless a firm date is recorded or a reply arrives first.",
+      "autoResume": true,
+      "needsMeera": false,
+      "sequenceState": "paused_vague_promise",
+      "seedExamples": [
+        { "invoiceNo": "INV-120", "ref": "P10", "note": "Ganga: cheque signed when the MD returns 'next week' — week of 28 Dec; hold to 4 Jan." }
+      ]
+    },
+    {
+      "id": "out_of_office",
+      "label": "Out of office",
+      "trigger": "An out-of-office reply gives a return date.",
+      "resumes": "On the return date.",
+      "autoResume": true,
+      "needsMeera": false,
+      "sequenceState": "paused_ooo",
+      "seedExamples": [
+        { "invoiceNo": "INV-108", "ref": "R-10", "note": "Priya Mehta is away until 2 Jan 2027." }
+      ]
+    },
+    {
+      "id": "extension",
+      "label": "Extension requested or approved",
+      "trigger": "A customer asks for more time (awaiting Meera's decision) or Meera approves a new date.",
+      "resumes": "If approved: the day after the new date. If declined: the normal cadence. Meera can resume manually at any time.",
+      "autoResume": false,
+      "needsMeera": true,
+      "sequenceState": "paused_extension",
+      "seedExamples": [
+        { "invoiceNo": "INV-125", "ref": "R-25", "note": "Indus asks for 15 more days; read as 6 Jan 2027; ₹97,880." }
+      ]
+    },
+    {
+      "id": "unclear_reply",
+      "label": "Reply needs interpretation",
+      "trigger": "An unclear reply (band Not sure) is waiting for Meera's reading.",
+      "resumes": "When Meera picks an interpretation, types a correction or sends the drafted question. If recorded as a promise, the next follow-up is set for after the promised date.",
+      "autoResume": false,
+      "needsMeera": true,
+      "sequenceState": "paused_unclear_reply",
+      "seedExamples": [
+        { "invoiceNo": "INV-127", "ref": "R-27", "note": "Konkan replied 'Ok' on 18 Dec; three interpretations offered." }
+      ]
+    },
+    {
+      "id": "stop_request",
+      "label": "Stop request awaiting Meera",
+      "trigger": "A reply asks us to stop emailing this address or says it is the wrong contact; the sequence waits while Meera fixes the contact or stops it.",
+      "resumes": "Never automatically. Meera updates the contact and resumes, or sets do not email and stops the sequence.",
+      "autoResume": false,
+      "needsMeera": true,
+      "sequenceState": "paused_stop_request",
+      "seedExamples": [
+        { "invoiceNo": "INV-122", "ref": "R-22", "note": "Nilgiri: 'Please stop emailing this address' from finance.nilgiritea@example.com; a working contact is needed." }
+      ]
+    },
+    {
+      "id": "do_not_contact",
+      "label": "Do not contact",
+      "trigger": "'Unsubscribe', 'stop emailing', or a wrong-address complaint on the contact the sequence writes to.",
+      "resumes": "Never by email. Only a call task can be suggested. A stopped run is final; after a contact update Meera can start a new run.",
+      "autoResume": false,
+      "needsMeera": true,
+      "sequenceState": "stopped",
+      "seedExamples": [
+        { "invoiceNo": "INV-142", "ref": "R-40", "note": "Highway replied 'Unsubscribe'; billing.highwayfreight@example.com is flagged do_not_email (rule R10: phone only)." },
+        { "invoiceNo": "INV-143", "ref": "R10", "note": "Same flagged contact on Highway's second invoice; stopped even though P22 promised ₹50,000 on 28 Dec." }
+      ]
+    },
+    {
+      "id": "auto_reply",
+      "label": "Auto-reply",
+      "trigger": "A ticket or no-reply autoresponder; tagged Not a human reply and never counted as a customer response.",
+      "resumes": "After 2 working days.",
+      "autoResume": true,
+      "needsMeera": false,
+      "sequenceState": null,
+      "seedExamples": [
+        { "invoiceNo": "INV-137", "ref": "R-35", "note": "Ticket EJM-44817 arrived 21 Dec 09:31; 2-working-day hold ends Wed 23 Dec; final notice due Thu 24 Dec." }
+      ]
+    }
+  ],
+
+  "lifecycles": {
+    "invoice": {
+      "label": "Invoice",
+      "description": "Payment status of an invoice, derived from allocations and deductions. Relationship flags below coexist with it. The status is computed, never stored: reversing a payment recomputes it.",
+      "initial": "unpaid",
+      "states": [
+        { "id": "unpaid", "label": "Unpaid" },
+        { "id": "part_paid", "label": "Part-paid" },
+        { "id": "paid", "label": "Paid", "terminal": true },
+        { "id": "paid_with_deduction", "label": "Paid with deduction", "terminal": true }
+      ],
+      "statusDerivation": [
+        { "status": "paid", "rule": "cash == invoice.amount and deductions == 0" },
+        { "status": "paid_with_deduction", "rule": "cash > 0 and cash + deductions == invoice.amount and deductions > 0" },
+        { "status": "part_paid", "rule": "0 < cash + deductions < invoice.amount" },
+        { "status": "unpaid", "rule": "cash == 0 and deductions == 0" }
+      ],
+      "derivationNote": "The payment status is derived, not stored: cash = sum of allocations on applied payments; deductions = sum of deductions on applied payments (TDS approved_now and credit notes pending_document both settle the invoice on record). Pending review proposals preview the next status but do not change it until Meera records the payment. Reversing a payment recomputes the status from the records that remain.",
+      "seedStatusCounts": { "unpaid": 32, "part_paid": 0, "paid": 11, "paid_with_deduction": 0 },
+      "postReviewExamples": [
+        { "invoiceNo": "INV-119", "statusAfterRecommendedApplied": "paid_with_deduction", "note": "Ganga: ₹40,670 cash + ₹830 TDS approved now." },
+        { "invoiceNo": "INV-135", "statusAfterRecommendedApplied": "paid_with_deduction", "note": "Bharat Glass: ₹3,85,180 cash + ₹35,000 credit note pending document." },
+        { "invoiceNo": "INV-107", "statusAfterRecommendedApplied": "part_paid", "note": "Deccan: ₹20,000 of ₹38,470." },
+        { "invoiceNo": "INV-121", "statusAfterRecommendedApplied": "part_paid", "note": "Nilgiri: ₹2,00,000 of ₹3,70,900." },
+        { "invoiceNo": "INV-126", "statusAfterRecommendedApplied": "part_paid", "note": "Konkan: ₹3,00,000 of ₹5,95,500." },
+        { "invoiceNo": "INV-143", "statusAfterRecommendedApplied": "part_paid", "note": "Highway: ₹50,000 of ₹86,610." },
+        { "invoiceNo": "INV-133", "statusAfterRecommendedApplied": "paid", "note": "Trident exact match: ₹35,950 closes INV-133." },
+        { "invoiceNo": "INV-134", "statusAfterRecommendedApplied": "paid", "note": "Trident exact match: ₹1,31,660 closes INV-134." }
+      ],
+      "transitions": [
+        {
+          "id": "INV-1",
+          "from": "unpaid",
+          "event": "partial_payment_recorded",
+          "guard": "Cash plus deductions recorded on the invoice are more than zero and less than the invoice amount.",
+          "to": "part_paid",
+          "effects": ["outstanding balance reduced", "invoice shows Part-paid with the balance", "cash leaves Payments › Needs review", "outlook In review decreases by the cash applied"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "INV-2",
+          "from": "unpaid",
+          "event": "payment_recorded_in_full",
+          "guard": "Cash allocations from one or more applied payments equal invoice.amount and no deductions are recorded.",
+          "to": "paid",
+          "effects": ["invoice shows Paid", "any open sequence ends as Paid", "replies about this invoice auto-close (closed_by_match)", "outlook moves cash from In review to In the bank"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "INV-3",
+          "from": "unpaid",
+          "event": "payment_recorded_with_deduction",
+          "guard": "cash > 0, cash + deductions == invoice.amount and at least one deduction exists (TDS approved_now or credit note pending_document).",
+          "to": "paid_with_deduction",
+          "effects": ["invoice closes as Paid with deduction", "deduction line recorded on the invoice (TDS receivable, or credit note pending document with a task)", "any open sequence ends as Paid"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "INV-4",
+          "from": "part_paid",
+          "event": "balance_payment_recorded",
+          "guard": "New cash total equals invoice.amount and there are no deductions.",
+          "to": "paid",
+          "effects": ["invoice shows Paid", "any open sequence ends as Paid", "replies about this invoice auto-close"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "INV-5",
+          "from": "part_paid",
+          "event": "balance_settled_with_deduction",
+          "guard": "New cash + deductions equals invoice.amount and deductions are greater than zero.",
+          "to": "paid_with_deduction",
+          "effects": ["invoice closes as Paid with deduction", "deduction line recorded", "any open sequence ends as Paid"],
+          "storeAction": "recordPayment"
+        }
+      ],
+      "flags": [
+        { "id": "paid", "label": "Paid", "derivation": "cash from applied payments == invoice.amount", "seedInvoices": ["INV-101", "INV-102", "INV-104", "INV-105", "INV-112", "INV-114", "INV-117", "INV-124", "INV-128", "INV-138", "INV-140"] },
+        { "id": "payment_in_review", "label": "Payment in review", "derivation": "a needs_review payment's recommended proposal allocates cash to the invoice", "seedInvoices": ["INV-103", "INV-107", "INV-110", "INV-119", "INV-121", "INV-123", "INV-126", "INV-130", "INV-133", "INV-134", "INV-135", "INV-143"] },
+        { "id": "promised", "label": "Promised (date)", "derivation": "an active firm promise dated after 22 Dec 2026 covers the invoice", "seedInvoices": ["INV-107", "INV-109", "INV-110", "INV-111", "INV-121", "INV-131", "INV-132", "INV-133", "INV-134", "INV-143"] },
+        { "id": "disputed", "label": "Disputed (reason)", "derivation": "a dispute reply whose outlookTreatment is open_dispute or open_dispute_deduction", "seedInvoices": ["INV-106", "INV-113", "INV-116", "INV-135", "INV-139"] },
+        { "id": "likely_settled_dispute", "label": "Probably settled — confirm to close", "derivation": "a dispute reply whose outlookTreatment is likely_settled_by_payment", "seedInvoices": ["INV-103", "INV-123"] },
+        { "id": "payment_claimed", "label": "Payment claimed", "derivation": "an already_paid reply whose bankMatch.status is none", "seedInvoices": ["INV-141"] },
+        { "id": "promise_broken", "label": "Promise broken", "derivation": "a promise with status broken touches the invoice", "seedInvoices": ["INV-108", "INV-118"] },
+        { "id": "stop_requested", "label": "Stop requested — awaiting Meera", "derivation": "a stop reply with subtype wrong_contact_stop", "seedInvoices": ["INV-122"] },
+        { "id": "do_not_email", "label": "Do not email", "derivation": "the customer's primary contact is flagged do_not_email", "seedInvoices": ["INV-142", "INV-143"] }
+      ],
+      "flagNote": "Flags are derived selectors, not stored fields, and can coexist: an invoice can be both Part-paid and Disputed, or Promised and in a payment review."
+    },
+
+    "reply": {
+      "label": "Reply",
+      "description": "An inbound customer email from arrival to a recorded resolution.",
+      "initial": "new",
+      "states": [
+        { "id": "new", "label": "New" },
+        { "id": "unread", "label": "Unread" },
+        { "id": "needs_review", "label": "Needs review" },
+        { "id": "resolved", "label": "Resolved", "terminal": true }
+      ],
+      "resolutionKinds": ["promise", "dispute", "claim", "request", "acknowledgement", "unclear", "not_a_human_reply", "superseded", "closed_by_match"],
+      "intents": [
+        { "intent": "promise", "label": "Promise to pay", "resolution": "promise", "notAHumanReply": false },
+        { "intent": "dispute", "label": "Dispute", "resolution": "dispute", "notAHumanReply": false },
+        { "intent": "already_paid", "label": "Already paid", "resolution": "claim", "notAHumanReply": false },
+        { "intent": "request", "label": "Request", "resolution": "request", "notAHumanReply": false },
+        { "intent": "acknowledgement", "label": "Acknowledgement", "resolution": "acknowledgement", "notAHumanReply": false },
+        { "intent": "out_of_office", "label": "Out of office", "resolution": "not_a_human_reply", "notAHumanReply": true },
+        { "intent": "auto_reply", "label": "Auto-reply", "resolution": "not_a_human_reply", "notAHumanReply": true },
+        { "intent": "unclear", "label": "Not sure", "resolution": "unclear", "notAHumanReply": false },
+        { "intent": "stop", "label": "Stop request", "resolution": "request", "notAHumanReply": false }
+      ],
+      "transitions": [
+        {
+          "id": "REP-1",
+          "from": "new",
+          "event": "agent_reads_reply",
+          "guard": "An inbound email arrives and ProcWing reads it.",
+          "to": "unread",
+          "effects": ["intent and band assigned", "gist written for the inbox row", "auto-replies and out-of-office replies tagged Not a human reply and never counted as a response"],
+          "storeAction": null
+        },
+        {
+          "id": "REP-2",
+          "from": "unread",
+          "event": "reply_queued_for_review",
+          "guard": "The reading is not settled on the spot (everything except a reply already closed by a matched payment).",
+          "to": "needs_review",
+          "effects": ["reply appears in Replies › Needs review", "sidebar Replies badge count includes it"],
+          "storeAction": null
+        },
+        {
+          "id": "REP-3",
+          "from": "unread",
+          "event": "agent_handles_clear_request",
+          "guard": "Band is Looks clear and the only action is one the agent may take under Act-and-tell (for example sending an invoice copy in answer to a resend request).",
+          "to": "resolved",
+          "resolution": "request",
+          "effects": ["resolution recorded as request", "logged on the reply and invoice as Handled for you", "never reaches Needs review"],
+          "storeAction": "sendDraft"
+        },
+        {
+          "id": "REP-4",
+          "from": "needs_review",
+          "event": "promise_recorded",
+          "guard": "Meera confirms the promise reading; the promised date and amount are recorded.",
+          "to": "resolved",
+          "resolution": "promise",
+          "effects": ["promise ledger entry created or updated", "sequence held to the promised date (active_promise)", "outlook Promised or Likely changes"],
+          "storeAction": "recordPromise"
+        },
+        {
+          "id": "REP-5",
+          "from": "needs_review",
+          "event": "dispute_recorded",
+          "guard": "Meera records the dispute (reason and disputed amount as far as known).",
+          "to": "resolved",
+          "resolution": "dispute",
+          "effects": ["invoice shows Disputed (reason)", "sequence pauses (dispute_open)", "open disputed amount counts in At risk when known"],
+          "storeAction": "recordDispute"
+        },
+        {
+          "id": "REP-6",
+          "from": "needs_review",
+          "event": "payment_claim_recorded",
+          "guard": "An 'Already paid' reply is recorded with no matching bank credit yet.",
+          "to": "resolved",
+          "resolution": "claim",
+          "effects": ["invoice shows Payment claimed", "sequence pauses (payment_claimed) and watches for 3 working days", "outlook unchanged until a credit appears"],
+          "storeAction": "resolveReply"
+        },
+        {
+          "id": "REP-7",
+          "from": "needs_review",
+          "event": "extension_approved",
+          "guard": "A request for more time is approved by Meera with the new date she confirms.",
+          "to": "resolved",
+          "resolution": "request",
+          "effects": ["sequence pauses to the new date (extension)", "forecast moves out of December by the invoice amount", "activity entry"],
+          "storeAction": "approveExtension"
+        },
+        {
+          "id": "REP-8",
+          "from": "needs_review",
+          "event": "contact_updated",
+          "guard": "Meera accepts a new or changed contact from a reply; the contact is activated and the old one updated.",
+          "to": "resolved",
+          "resolution": "request",
+          "effects": ["contact record updated and pending contact activated", "held sequences can be resumed", "memory rule may be offered"],
+          "storeAction": "updateContact"
+        },
+        {
+          "id": "REP-9",
+          "from": "needs_review",
+          "event": "do_not_email_set",
+          "guard": "Meera confirms the contact should not be emailed (unsubscribe or wrong address).",
+          "to": "resolved",
+          "resolution": "request",
+          "effects": ["contact flagged do_not_email", "every sequence writing to that contact stops (do_not_contact)", "call task suggested"],
+          "storeAction": "setDoNotEmail"
+        },
+        {
+          "id": "REP-10",
+          "from": "needs_review",
+          "event": "request_answered",
+          "guard": "The request is answered, for example by sending a document or the drafted question.",
+          "to": "resolved",
+          "resolution": "request",
+          "effects": ["draft sent and logged on the reply", "if a promise is recorded the sequence is set to the promised date"],
+          "storeAction": "sendDraft"
+        },
+        {
+          "id": "REP-11",
+          "from": "needs_review",
+          "event": "acknowledgement_marked",
+          "guard": "An acknowledgement such as 'will check and revert' is filed; no date or amount.",
+          "to": "resolved",
+          "resolution": "acknowledgement",
+          "effects": ["reply leaves Needs review", "sequence continues on its cadence (wait 3 days)"],
+          "storeAction": "markAcknowledged"
+        },
+        {
+          "id": "REP-12",
+          "from": "needs_review",
+          "event": "unclear_resolved",
+          "guard": "Meera picks an interpretation, types a correction, or the drafted question is answered.",
+          "to": "resolved",
+          "resolution": "unclear",
+          "effects": ["chosen interpretation recorded and applied (for example a soft follow-up on 28 Dec)", "correction may teach a rule"],
+          "storeAction": "resolveReply"
+        },
+        {
+          "id": "REP-13",
+          "from": "needs_review",
+          "event": "not_a_human_reply_filed",
+          "guard": "An out-of-office or auto-reply reading has done its job (return date reached, 2-working-day pause over) or Meera files it.",
+          "to": "resolved",
+          "resolution": "not_a_human_reply",
+          "effects": ["tagged Not a human reply", "never counted as a customer response"],
+          "storeAction": "resolveReply"
+        },
+        {
+          "id": "REP-14",
+          "from": "needs_review",
+          "event": "superseded_by_later_reply",
+          "guard": "A newer reply in the same thread covers the same ground (for example a promise followed by 'Already paid').",
+          "to": "resolved",
+          "resolution": "superseded",
+          "effects": ["reply linked to the newer reply in the thread", "not counted as an open decision"],
+          "storeAction": null
+        },
+        {
+          "id": "REP-15",
+          "from": "needs_review",
+          "event": "matched_payment_settles_reply",
+          "guard": "A payment that settles what the reply was about is applied to the invoice.",
+          "to": "resolved",
+          "resolution": "closed_by_match",
+          "effects": ["resolution.type = closed_by_match with txnId, closedAt and note", "reply leaves Needs review automatically"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "REP-16",
+          "from": "unread",
+          "event": "matched_payment_settles_reply",
+          "guard": "A payment that settles what the reply was about is already applied when the reply is read.",
+          "to": "resolved",
+          "resolution": "closed_by_match",
+          "effects": ["resolution.type = closed_by_match with txnId, closedAt and note", "reply never reaches Needs review"],
+          "storeAction": "recordPayment"
+        }
+      ],
+      "seedStatusMapping": {
+        "field": "Reply.state (with Reply.resolution)",
+        "map": { "needs_review": "needs_review", "auto_closed": "resolved" },
+        "resolutionMap": { "closed_by_match": "closed_by_match" },
+        "counts": { "needs_review": 30, "resolved": 11 },
+        "notes": [
+          "The seed is a snapshot at 09:30 on 22 Dec, after ProcWing has read every reply: `new` and `unread` are transient states and no seeded reply is stored in them.",
+          "`auto_closed` replies always carry resolution.type = closed_by_match and map to lifecycle state `resolved` (11 replies: R-01, R-02, R-05, R-06, R-12, R-14, R-17, R-24, R-28, R-36, R-38).",
+          "Out-of-office and auto-reply replies are tagged Not a human reply (not a state); they never count as a customer response.",
+          "`superseded` has no seeded example but is modelled."
+        ]
+      }
+    },
+
+    "payment": {
+      "label": "Payment",
+      "description": "A bank credit from arrival to application (or exclusion).",
+      "initial": "new",
+      "states": [
+        { "id": "new", "label": "New" },
+        { "id": "proposed", "label": "Proposed" },
+        { "id": "needs_review", "label": "Needs review" },
+        { "id": "applied", "label": "Applied" },
+        { "id": "unidentified", "label": "Unidentified" },
+        { "id": "excluded", "label": "Not a customer payment", "terminal": true }
+      ],
+      "transitions": [
+        {
+          "id": "PAY-1",
+          "from": "new",
+          "event": "agent_reads_credit",
+          "guard": "A credit lands in the bank feed.",
+          "to": "proposed",
+          "effects": ["amount, date and narration read from the feed", "evidence signals collected", "confidence band assigned"],
+          "storeAction": null
+        },
+        {
+          "id": "PAY-2",
+          "from": "proposed",
+          "event": "clear_payment_auto_applied",
+          "guard": "Band Looks clear: name or UTR plus exact amount; a single invoice in full or the exact sum of the customer's open invoices; no partial, competing allocation, deduction, advance or conflicting reply.",
+          "to": "applied",
+          "effects": ["allocations recorded with applied.by = procwing", "invoices update to Paid", "sequences end as Paid", "Handled for you entry with Undo for 24 hours", "outlook In the bank increases"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "PAY-3",
+          "from": "proposed",
+          "event": "payment_referred_to_meera",
+          "guard": "Band Needs your call: a split where more than one allocation fits, a partial payment, a deduction, an advance, or conflicting evidence.",
+          "to": "needs_review",
+          "effects": ["appears in Payments › Needs review, and in Today when top-ranked", "recommended proposal first, alternatives behind Not this?"],
+          "storeAction": null
+        },
+        {
+          "id": "PAY-4",
+          "from": "proposed",
+          "event": "payer_not_identified",
+          "guard": "Band Not sure: no customer match, or a credit that is not a customer receipt.",
+          "to": "unidentified",
+          "effects": ["parked with reason unknown_party or not_customer_payment", "excluded from AR totals and outlook"],
+          "storeAction": "parkUnidentified"
+        },
+        {
+          "id": "PAY-5",
+          "from": "needs_review",
+          "event": "payment_recorded",
+          "guard": "Meera confirms a balanced proposal: sum(allocations) + advance == amount, and cash + deductions <= invoice amount on every invoice.",
+          "to": "applied",
+          "effects": ["invoices update to Paid, Part-paid or Paid with deduction", "sequences end as Paid", "replies about the settled invoice auto-close", "outlook cash moves from In review to In the bank", "activity event and toast with Undo"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "PAY-6",
+          "from": "applied",
+          "event": "application_reversed",
+          "guard": "Undo within 24 hours, or 'Reverse application' with a reason after 24 hours.",
+          "to": "needs_review",
+          "effects": ["invoice statuses, sequence states and outlook restored", "payment returns to Needs review", "audit event with the reason"],
+          "storeAction": "reversePayment"
+        },
+        {
+          "id": "PAY-7",
+          "from": "unidentified",
+          "event": "customer_identified",
+          "guard": "Meera picks a customer from search or assigns the credit with identifyPayment.",
+          "to": "needs_review",
+          "effects": ["proposal built for the chosen customer and band reassessed", "credit leaves the Unidentified tab", "correction offered as a rule"],
+          "storeAction": "identifyPayment"
+        },
+        {
+          "id": "PAY-8",
+          "from": "unidentified",
+          "event": "parked_for_later",
+          "guard": "Meera leaves the credit unidentified and sets a reminder date and note (for example UPI ₹12,500, remind 29 Dec).",
+          "to": "unidentified",
+          "effects": ["reminder date shown on the row", "stays out of AR totals"],
+          "storeAction": "parkUnidentified"
+        },
+        {
+          "id": "PAY-9",
+          "from": "needs_review",
+          "event": "parked_unidentified_from_review",
+          "guard": "Meera chooses 'Leave unidentified for now' in step 1.",
+          "to": "unidentified",
+          "effects": ["moves to the Unidentified tab with reason unknown_party", "leaves AR totals until identified"],
+          "storeAction": "parkUnidentified"
+        },
+        {
+          "id": "PAY-10",
+          "from": "unidentified",
+          "event": "marked_not_customer_payment",
+          "guard": "Meera confirms the credit is not a customer receipt (for example cash deposit TXN90016).",
+          "to": "excluded",
+          "effects": ["excluded from receivables totals and outlook for good", "matching memory rule usage count increases (R3)", "activity event"],
+          "storeAction": "markNotCustomerPayment"
+        },
+        {
+          "id": "PAY-11",
+          "from": "needs_review",
+          "event": "marked_not_customer_payment",
+          "guard": "Meera chooses 'Not a customer payment…' from step 1.",
+          "to": "excluded",
+          "effects": ["excluded from receivables totals and outlook for good", "matching memory rule usage count increases", "activity event"],
+          "storeAction": "markNotCustomerPayment"
+        }
+      ],
+      "seedStatusMapping": {
+        "field": "Payment.state (with Payment.unidentified.reason)",
+        "map": { "applied": "applied", "needs_review": "needs_review", "unidentified": "unidentified" },
+        "reasonMap": { "unknown_party": "unidentified", "not_customer_payment": "excluded" },
+        "counts": { "applied": 10, "needs_review": 11, "unidentified": 2, "excluded": 1 },
+        "notes": [
+          "The seed stores `unidentified` for all three parked credits; the composite (state = unidentified, reason = not_customer_payment) is the terminal `excluded` state (TXN90016, cash deposit), while reason = unknown_party stays in `unidentified` (TXN90009 Shree Enterprises, TXN90023 UPI).",
+          "`new` and `proposed` are transient states before the 09:30 snapshot and are never stored in the seed.",
+          "Band maps to the first path taken: seed applied payments are all Looks clear (10), Needs review all Needs your call (11), Unidentified all Not sure (3).",
+          "Applied is not terminal because an application can be reversed (Undo within 24 hours, or Reverse application with a reason)."
+        ]
+      }
+    },
+
+    "promise": {
+      "label": "Promise",
+      "description": "A commitment to pay, from the day it is recorded to its outcome.",
+      "initial": "active",
+      "states": [
+        { "id": "active", "label": "Active" },
+        { "id": "received", "label": "Received (payment awaiting review)" },
+        { "id": "partly_kept", "label": "Partly kept" },
+        { "id": "kept", "label": "Kept", "terminal": true },
+        { "id": "kept_early", "label": "Kept early", "terminal": true },
+        { "id": "kept_late", "label": "Kept late", "terminal": true },
+        { "id": "broken", "label": "Broken" },
+        { "id": "superseded", "label": "Superseded", "terminal": true },
+        { "id": "cancelled", "label": "Cancelled", "terminal": true }
+      ],
+      "firmness": [
+        { "id": "firm", "label": "Firm", "outlookTreatment": "Counts in Promised by 31 Dec or January firm promises when active and dated." },
+        { "id": "vague", "label": "Vague", "outlookTreatment": "Shown as Likely when it points at a date window; never counted in Promised." },
+        { "id": "conditional", "label": "Conditional", "outlookTreatment": "Shown as At risk on the promise card; never counted in Promised, Likely or the disputed-amount At risk figure." }
+      ],
+      "outcomeRules": {
+        "keptEarly": "Paid 6 or more days before the promised date (seed: P19 6 days, P1/P2 10 days, P7 16 days).",
+        "kept": "Paid on the promised date or up to 5 days before it (seed: P15 same day, P13 3 days, P20 5 days).",
+        "keptLate": "Paid after the promised date; lateDays = paid date - promised date (seed: P21, 1 day).",
+        "broken": "Promised date has passed with the balance still open at the 09:30 check; brokenDays = 22 Dec - promised date (seed: P6 7 days, P8 3 days)."
+      },
+      "transitions": [
+        {
+          "id": "PROM-1",
+          "from": "active",
+          "event": "payment_arrives_for_promise",
+          "guard": "A bank credit that looks like it settles the promise arrives, or a reply claims payment, and sits in Payments review.",
+          "to": "received",
+          "effects": ["promise shows Received with the linked txnId", "still open until the credit is applied"],
+          "storeAction": null
+        },
+        {
+          "id": "PROM-2",
+          "from": "active",
+          "event": "installment_paid",
+          "guard": "Meera applies a payment against an invoice with an active promise and the payment is less than the promised amount.",
+          "to": "partly_kept",
+          "effects": ["promise status updates to Partly kept", "the remaining installment stays active with its own date"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "PROM-3",
+          "from": "active",
+          "event": "paid_on_or_before_date",
+          "guard": "The payment is applied on the promised date or up to 5 days before it.",
+          "to": "kept",
+          "effects": ["outcome Kept on the promise", "invoice Paid", "outlook moves to In the bank"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "PROM-4",
+          "from": "active",
+          "event": "paid_ahead_of_date",
+          "guard": "The payment is applied 6 or more days before the promised date.",
+          "to": "kept_early",
+          "effects": ["outcome Kept early", "invoice Paid"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "PROM-5",
+          "from": "active",
+          "event": "promise_date_passed_unpaid",
+          "guard": "A firm promise date passes with the balance still open at the 09:30 check.",
+          "to": "broken",
+          "effects": ["status Broken with brokenDays", "Today decision card with the drafted nudge when one exists (P6, P8)", "broken promises total rises in the outlook"],
+          "storeAction": null
+        },
+        {
+          "id": "PROM-6",
+          "from": "active",
+          "event": "newer_promise_recorded",
+          "guard": "A newer promise for the same invoice replaces this one, or a payment settles it under a different reading.",
+          "to": "superseded",
+          "effects": ["old promise closed as Superseded", "new promise becomes active"],
+          "storeAction": "recordPromise"
+        },
+        {
+          "id": "PROM-7",
+          "from": "active",
+          "event": "promise_cancelled",
+          "guard": "Meera cancels the promise or the customer withdraws it.",
+          "to": "cancelled",
+          "effects": ["promise leaves the outlook", "sequence can resume"],
+          "storeAction": null
+        },
+        {
+          "id": "PROM-8",
+          "from": "received",
+          "event": "received_payment_applied_early",
+          "guard": "The linked credit is applied and its date is 6 or more days before the promised date (for example P22 Highway: 19 Dec against 28 Dec, 9 days early).",
+          "to": "kept_early",
+          "effects": ["outcome Kept early", "outlook moves to In the bank"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "PROM-9",
+          "from": "received",
+          "event": "received_payment_applied_on_time",
+          "guard": "The linked credit is applied on the promised date or up to 5 days before it (for example P9 Ganga: 11 Dec against 15 Dec, 4 days early; P11 Nilgiri: 12 Dec against 12 Dec).",
+          "to": "kept",
+          "effects": ["outcome Kept", "outlook moves to In the bank"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "PROM-10",
+          "from": "received",
+          "event": "received_payment_applied_late",
+          "guard": "The linked credit is applied after the promised date.",
+          "to": "kept_late",
+          "effects": ["outcome Kept late with lateDays"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "PROM-11",
+          "from": "received",
+          "event": "received_payment_does_not_settle",
+          "guard": "The credit is parked, excluded or applied elsewhere, and the promised date passes unpaid.",
+          "to": "broken",
+          "effects": ["status Broken with brokenDays", "broken promises total rises in the outlook"],
+          "storeAction": null
+        },
+        {
+          "id": "PROM-12",
+          "from": "received",
+          "event": "claim_not_matched",
+          "guard": "The claim is rejected or the credit is applied to a different promise, and the promise date is still in the future.",
+          "to": "active",
+          "effects": ["promise returns to Active", "sequence hold continues until the promised date"],
+          "storeAction": null
+        },
+        {
+          "id": "PROM-13",
+          "from": "partly_kept",
+          "event": "remaining_installments_paid",
+          "guard": "The remaining installments are paid on or before their dates.",
+          "to": "kept",
+          "effects": ["outcome Kept", "all linked invoices settled"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "PROM-14",
+          "from": "partly_kept",
+          "event": "remaining_installments_paid_late",
+          "guard": "The remaining installments are paid after the final promised date.",
+          "to": "kept_late",
+          "effects": ["outcome Kept late with lateDays"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "PROM-15",
+          "from": "partly_kept",
+          "event": "promise_date_passed_with_balance_open",
+          "guard": "The final promised date passes with an unpaid balance.",
+          "to": "broken",
+          "effects": ["status Broken with the open balance"],
+          "storeAction": null
+        },
+        {
+          "id": "PROM-16",
+          "from": "partly_kept",
+          "event": "newer_promise_recorded",
+          "guard": "A newer promise replaces the remaining balance.",
+          "to": "superseded",
+          "effects": ["old promise closed as Superseded"],
+          "storeAction": "recordPromise"
+        },
+        {
+          "id": "PROM-17",
+          "from": "broken",
+          "event": "broken_promise_paid_late",
+          "guard": "A payment for the promised amount is applied after the promised date.",
+          "to": "kept_late",
+          "effects": ["status Kept late with lateDays", "promise leaves the broken promises total"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "PROM-18",
+          "from": "broken",
+          "event": "newer_promise_recorded",
+          "guard": "A newer promise replaces the broken one.",
+          "to": "superseded",
+          "effects": ["old promise closed as Superseded"],
+          "storeAction": "recordPromise"
+        },
+        {
+          "id": "PROM-19",
+          "from": "broken",
+          "event": "promise_cancelled",
+          "guard": "Meera cancels the broken promise.",
+          "to": "cancelled",
+          "effects": ["promise leaves the broken promises total"],
+          "storeAction": null
+        }
+      ],
+      "seedStatusMapping": {
+        "field": "Promise.status (with Promise.firmness)",
+        "map": {
+          "active": "active",
+          "received": "received",
+          "kept": "kept",
+          "kept_early": "kept_early",
+          "kept_late": "kept_late",
+          "broken": "broken",
+          "likely": "active",
+          "at_risk": "active"
+        },
+        "qualifiers": {
+          "likely": { "firmness": "vague", "displayLabel": "Likely", "outlookBucket": "likely_by_31_dec" },
+          "at_risk": { "firmness": "conditional", "displayLabel": "At risk", "outlookBucket": null }
+        },
+        "counts": { "active": 6, "received": 5, "partly_kept": 0, "kept": 3, "kept_early": 4, "kept_late": 1, "broken": 2, "superseded": 0, "cancelled": 0 },
+        "notes": [
+          "The seed stores the display status. `likely` and `at_risk` are display qualifiers on an Active promise (vague and conditional respectively); the lifecycle state for both is `active`.",
+          "`received` means a payment that looks like it settles the promise has arrived and is waiting in Payments review; the promise is not yet Kept until the credit is applied.",
+          "`partly_kept`, `superseded` and `cancelled` are modelled states with no seeded example.",
+          "Kept early in the seed means paid 6 or more days before the promised date; Kept means on the date or up to 5 days early."
+        ]
+      }
+    },
+
+    "sequenceRun": {
+      "label": "Sequence run",
+      "description": "One playbook applied to one invoice. A pause reason (see pauseReasons) says why a run is paused and when it resumes.",
+      "initial": "not_started",
+      "states": [
+        { "id": "not_started", "label": "Not started" },
+        { "id": "on_track", "label": "Active · on track" },
+        { "id": "awaiting_approval", "label": "Active · awaiting approval" },
+        { "id": "paused", "label": "Paused (reason recorded)" },
+        { "id": "stopped", "label": "Stopped · do not email", "terminal": true },
+        { "id": "completed", "label": "Completed", "terminal": true },
+        { "id": "cancelled", "label": "Cancelled", "terminal": true }
+      ],
+      "transitions": [
+        {
+          "id": "SEQ-1",
+          "from": "not_started",
+          "event": "sequence_started",
+          "guard": "Meera starts a follow-up for one or more invoices from the start sheet and no pre-flight exclusion applies.",
+          "to": "on_track",
+          "effects": ["first step scheduled in the next sending window", "invoice shows Sequence active (step 1 of 3, next date)", "Undo offered on the toast until the first send"],
+          "storeAction": "startSequence"
+        },
+        {
+          "id": "SEQ-2",
+          "from": "not_started",
+          "event": "sequence_cancelled",
+          "guard": "Undo on the toast before anything is sent, or Meera cancels.",
+          "to": "cancelled",
+          "effects": ["no email sent", "invoice flag removed"],
+          "storeAction": "cancelSequence"
+        },
+        {
+          "id": "SEQ-3",
+          "from": "on_track",
+          "event": "routine_step_sent",
+          "guard": "Next step is Reminder or Follow-up (steps 1–2, act and tell), the sending window is open and no pause reason applies.",
+          "to": "on_track",
+          "effects": ["email logged in the activity log and sequence timeline", "next send date = playbook day offset, skipping weekends and holidays", "follow-up step becomes eligible for approval if it is the final notice"],
+          "storeAction": "sendNextStep"
+        },
+        {
+          "id": "SEQ-4",
+          "from": "on_track",
+          "event": "final_notice_drafted",
+          "guard": "The next step is Final notice (step 3, ask first).",
+          "to": "awaiting_approval",
+          "effects": ["decision card with the rendered email and a one-line reason", "approval due date recorded"],
+          "storeAction": null
+        },
+        {
+          "id": "SEQ-5",
+          "from": "on_track",
+          "event": "pause_reason_raised",
+          "guard": "Any pause reason trigger fires (see pauseReasons); pauseReasonId is recorded on the run.",
+          "to": "paused",
+          "effects": ["plain reason shown on the invoice timeline", "next send date recalculated when the hold clears"],
+          "storeAction": "pauseSequence"
+        },
+        {
+          "id": "SEQ-6",
+          "from": "on_track",
+          "event": "do_not_contact_recorded",
+          "guard": "The contact is flagged do_not_email (unsubscribe, stop emailing, wrong-address complaint).",
+          "to": "stopped",
+          "effects": ["email stops on every invoice that writes to this contact", "call task suggested", "never resumes by email"],
+          "storeAction": "setDoNotEmail"
+        },
+        {
+          "id": "SEQ-7",
+          "from": "on_track",
+          "event": "invoice_paid",
+          "guard": "A payment that settles the invoice in full is applied.",
+          "to": "completed",
+          "effects": ["sequence ends as Paid", "holds cleared", "invoice flag sequence active removed"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "SEQ-8",
+          "from": "on_track",
+          "event": "sequence_cancelled",
+          "guard": "Meera cancels the run.",
+          "to": "cancelled",
+          "effects": ["no further steps", "invoice flag removed"],
+          "storeAction": "cancelSequence"
+        },
+        {
+          "id": "SEQ-9",
+          "from": "awaiting_approval",
+          "event": "final_notice_approved_and_sent",
+          "guard": "Meera approves the final notice.",
+          "to": "completed",
+          "effects": ["final notice sent and logged", "sequence finished (step 3 of 3)", "invoice timeline updated"],
+          "storeAction": "approveFinalNotice"
+        },
+        {
+          "id": "SEQ-10",
+          "from": "awaiting_approval",
+          "event": "pause_reason_raised",
+          "guard": "A pause reason fires while a final notice waits for approval (reply, payment in review, payment claimed, stop request).",
+          "to": "paused",
+          "effects": ["approval card withdrawn until the hold clears", "pauseReasonId recorded"],
+          "storeAction": "pauseSequence"
+        },
+        {
+          "id": "SEQ-11",
+          "from": "awaiting_approval",
+          "event": "invoice_paid",
+          "guard": "A payment that settles the invoice in full is applied while the final notice waits.",
+          "to": "completed",
+          "effects": ["final-notice card removed", "sequence ends as Paid"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "SEQ-12",
+          "from": "awaiting_approval",
+          "event": "sequence_cancelled",
+          "guard": "Meera declines to send the final notice or cancels the run.",
+          "to": "cancelled",
+          "effects": ["no final notice sent", "invoice flag removed"],
+          "storeAction": "cancelSequence"
+        },
+        {
+          "id": "SEQ-13",
+          "from": "paused",
+          "event": "pause_reason_cleared",
+          "guard": "An auto-resuming pause reaches its date (out-of-office return, auto-reply +2 working days, payment claimed +3 working days, promise date, vague hold date) or Meera resolves or resumes it.",
+          "to": "on_track",
+          "effects": ["next send date recomputed inside the sending window", "timeline shows the pause reason and the resume"],
+          "storeAction": "resumeSequence"
+        },
+        {
+          "id": "SEQ-14",
+          "from": "paused",
+          "event": "pause_reason_cleared_with_final_notice_next",
+          "guard": "The pause clears and the next unsent step is the Final notice.",
+          "to": "awaiting_approval",
+          "effects": ["approval card reappears with its approval due date"],
+          "storeAction": "resumeSequence"
+        },
+        {
+          "id": "SEQ-15",
+          "from": "paused",
+          "event": "dispute_closed",
+          "guard": "The pause reason is dispute_open and Meera closes the dispute.",
+          "to": "on_track",
+          "effects": ["dispute flag cleared", "next follow-up scheduled inside the sending window"],
+          "storeAction": "closeDispute"
+        },
+        {
+          "id": "SEQ-16",
+          "from": "paused",
+          "event": "do_not_contact_recorded",
+          "guard": "The contact is flagged do_not_email while the run is paused (for example Meera actions reply 22 for Nilgiri).",
+          "to": "stopped",
+          "effects": ["email stops on every invoice that writes to this contact", "call task suggested"],
+          "storeAction": "setDoNotEmail"
+        },
+        {
+          "id": "SEQ-17",
+          "from": "paused",
+          "event": "invoice_paid",
+          "guard": "A payment that settles the invoice in full is applied while the run is paused (for example Kaveri INV-103 or Indus INV-123 once the conflict is resolved).",
+          "to": "completed",
+          "effects": ["sequence ends as Paid", "pause cleared"],
+          "storeAction": "recordPayment"
+        },
+        {
+          "id": "SEQ-18",
+          "from": "paused",
+          "event": "sequence_cancelled",
+          "guard": "Meera cancels the run.",
+          "to": "cancelled",
+          "effects": ["no further steps", "invoice flag removed"],
+          "storeAction": "cancelSequence"
+        }
+      ],
+      "seedStatusMapping": {
+        "field": "SequenceRun.status (seeded active runs) and the derived pause states in docs/data-notes.md §5.4",
+        "map": { "on_track": "on_track", "awaiting_approval": "awaiting_approval", "paused": "paused", "stopped": "stopped" },
+        "derivedStateMap": {
+          "stopped": { "sequenceState": "stopped", "pauseReasonId": "do_not_contact" },
+          "paused_dispute": { "sequenceState": "paused", "pauseReasonId": "dispute_open" },
+          "paused_stop_request": { "sequenceState": "paused", "pauseReasonId": "stop_request" },
+          "paused_ooo": { "sequenceState": "paused", "pauseReasonId": "out_of_office" },
+          "paused_claimed_paid": { "sequenceState": "paused", "pauseReasonId": "payment_claimed" },
+          "paused_payment_review": { "sequenceState": "paused", "pauseReasonId": "payment_in_review" },
+          "paused_extension": { "sequenceState": "paused", "pauseReasonId": "extension" },
+          "paused_unclear_reply": { "sequenceState": "paused", "pauseReasonId": "unclear_reply" },
+          "paused_vague_promise": { "sequenceState": "paused", "pauseReasonId": "vague_promise" },
+          "paused_promise": { "sequenceState": "paused", "pauseReasonId": "active_promise" }
+        },
+        "counts": { "on_track": 2, "awaiting_approval": 3, "paused": 25, "stopped": 2, "not_started": 0, "completed": 0, "cancelled": 0 },
+        "notes": [
+          "Seed activeRuns store on_track (2) and awaiting_approval (3); all other open invoices are derived paused (25) or stopped (2) by the priority rule in docs/data-notes.md §5.4.",
+          "`paused` always carries a pauseReasonId; `stopped` is final and never resumes by email.",
+          "`not_started` is the instant before startSequence; `completed` and `cancelled` have no seeded example."
+        ]
+      }
+    }
+  },
+
+  "outlook": {
+    "question": "How much will we collect this month?",
+    "asOf": "2026-12-22T09:30:00+05:30",
+    "monthEnd": "2026-12-31",
+    "buckets": [
+      {
+        "id": "in_bank",
+        "label": "In the bank",
+        "definition": "Identified payments already applied to invoices",
+        "figure": 1937160,
+        "count": 10,
+        "items": ["TXN90001", "TXN90002", "TXN90007", "TXN90008", "TXN90010", "TXN90011", "TXN90013", "TXN90015", "TXN90017", "TXN90021"],
+        "derivation": "sum(p.amount for payments where p.state == 'applied')"
+      },
+      {
+        "id": "in_review",
+        "label": "In review",
+        "definition": "Identified credits awaiting Meera's confirmation",
+        "figure": 1524940,
+        "count": 11,
+        "items": ["TXN90003", "TXN90004", "TXN90005", "TXN90006", "TXN90012", "TXN90014", "TXN90018", "TXN90019", "TXN90020", "TXN90022", "TXN90024"],
+        "derivation": "sum(p.amount for payments where p.state == 'needs_review')"
+      },
+      {
+        "id": "promised_by_31_dec",
+        "label": "Promised by 31 Dec",
+        "definition": "Firm promise dates on or before 31 Dec, not yet paid",
+        "figure": 170900,
+        "count": 1,
+        "items": ["P12"],
+        "derivation": "sum(p.amount for promises where p.firmness == 'firm' and p.status == 'active' and p.promisedFor <= '2026-12-31')"
+      },
+      {
+        "id": "likely_by_31_dec",
+        "label": "Likely by 31 Dec",
+        "definition": "Vague promises that point at December; history-based expectations",
+        "figure": 379700,
+        "count": 1,
+        "items": ["P10"],
+        "derivation": "sum(p.amount for promises where p.status == 'likely')"
+      },
+      {
+        "id": "at_risk",
+        "label": "At risk",
+        "definition": "Open disputed amounts",
+        "figure": 1404050,
+        "count": 4,
+        "items": ["R-07", "R-13", "R-16", "R-37"],
+        "derivation": "sum(reply.reading.amountDisputed for replies where reading.outlookTreatment == 'open_dispute')",
+        "pendingDeduction": {
+          "label": "Credit note pending",
+          "definition": "Disputed deduction not yet on record, counted separately",
+          "figure": 35000,
+          "count": 1,
+          "items": ["R-33"],
+          "derivation": "sum(reply.reading.amountDisputed for replies where reading.outlookTreatment == 'open_dispute_deduction')"
+        },
+        "totalIncludingPendingDeduction": 1439050
+      },
+      {
+        "id": "not_customer_receipt",
+        "label": "Not a customer receipt",
+        "definition": "Unidentified credits that are probably not receivables",
+        "figure": 122500,
+        "count": 3,
+        "items": ["TXN90009", "TXN90016", "TXN90023"],
+        "derivation": "sum(p.amount for payments where p.state == 'unidentified')"
+      },
+      {
+        "id": "january_firm_promises",
+        "label": "January firm promises",
+        "definition": "Firm active promises dated in Jan 2027, assuming today's proposals are applied",
+        "figure": 1874770,
+        "count": 5,
+        "items": ["P4", "P5", "P16", "P18", "P23"],
+        "derivation": "sum(p.amount for promises where p.firmness == 'firm' and p.status == 'active' and p.promisedFor >= '2027-01-01')"
+      },
+      {
+        "id": "broken_promises",
+        "label": "Broken promises",
+        "definition": "Firm promises missed and still unpaid",
+        "figure": 259070,
+        "count": 2,
+        "items": ["P6", "P8"],
+        "derivation": "sum(p.amount for promises where p.status == 'broken')",
+        "notes": "P6 Mehta Logistics ₹50,000 is 7 days late; P8 Vardhman Auto INV-118 ₹2,09,070 is 3 days late."
+      }
+    ],
+    "bridge": {
+      "inBank": 1937160,
+      "afterReviewCleared": 3462100,
+      "withPromisedBalance": 3633000,
+      "totalBook": 9888360,
+      "outsideThisMonth": 6255360,
+      "headline": "₹19.4L in the bank → ₹34.6L after clearing the 11 review payments → ₹36.3L including the Nilgiri promise.",
+      "explanation": "In the bank plus In review = ₹34,62,100 once the 11 review payments are applied as recommended; adding the Nilgiri firm promise (P12, ₹1,70,900 due 31 Dec) gives ₹36,33,000. The book is ₹98,88,360, so ₹62,55,360 sits outside this month's figure (January promises, disputes and invoices with no promise)."
+    },
+    "allIdentifiedApplied": {
+      "definition": "If every identified credit (applied plus the 11 in review) is applied as recommended",
+      "cash": 3462100,
+      "outstandingBeforeDeductions": 6426260,
+      "deductions": 35830,
+      "deductionItems": [
+        { "type": "tds", "label": "Ganga Fertilisers TDS (2% of ₹41,500)", "amount": 830, "invoiceNo": "INV-119" },
+        { "type": "credit_note", "label": "Bharat Glass credit note pending", "amount": 35000, "invoiceNo": "INV-135" }
+      ],
+      "outstandingAfterDeductions": 6390430,
+      "closedInvoices": 19,
+      "partPaidInvoices": ["INV-107", "INV-121", "INV-126", "INV-143"],
+      "untouchedInvoices": 20
+    },
+    "exclusions": [
+      {
+        "id": "likely_settled_by_payment",
+        "label": "Probably settled — confirm to close",
+        "rule": "Dispute replies with outlookTreatment = likely_settled_by_payment are shown under 'Probably settled — confirm to close' and are not counted in At risk.",
+        "items": [
+          { "replyId": "R-03", "invoiceNo": "INV-103", "amount": 78110, "txnId": "TXN90022" },
+          { "replyId": "R-23", "invoiceNo": "INV-123", "amount": 54010, "txnId": "TXN90024" }
+        ]
+      },
+      {
+        "id": "conditional_promise",
+        "label": "Conditional promise P14 (Konkan)",
+        "rule": "A conditional promise with no date (P14) is shown as At risk on the promise card but is not added to the disputed-amount At risk figure and is not counted in Promised or Likely.",
+        "items": ["P14"]
+      }
+    ]
+  },
+
+  "attention": {
+    "maxIndividualCards": 6,
+    "rankingFormula": "value at stake × urgency × age",
+    "rankingNote": "The Today queue shows at most six individual decision cards ranked by value at stake × urgency × age, then collapses the rest into grouped rows with a count and total.",
+    "badgeRules": {
+      "topBarSources": [
+        {
+          "id": "payments_needing_review",
+          "label": "Payments to review",
+          "blocksMoney": true,
+          "derivation": "payments where state == 'needs_review'",
+          "seedCount": 11,
+          "seedItems": ["TXN90003", "TXN90004", "TXN90005", "TXN90006", "TXN90012", "TXN90014", "TXN90018", "TXN90019", "TXN90020", "TXN90022", "TXN90024"]
+        },
+        {
+          "id": "final_notices_awaiting_approval",
+          "label": "Final notices awaiting approval",
+          "blocksMoney": true,
+          "derivation": "sequence runs where status == 'awaiting_approval'",
+          "seedCount": 3,
+          "seedItems": ["INV-118", "INV-136", "INV-137"]
+        },
+        {
+          "id": "replies_not_sure",
+          "label": "Replies marked Not sure",
+          "blocksMoney": false,
+          "derivation": "replies where band == 'unsure' and state == 'needs_review'",
+          "seedCount": 2,
+          "seedItems": ["R-18", "R-27"]
+        }
+      ],
+      "sidebar": [
+        { "id": "sidebar_replies", "destination": "/replies", "counts": "replies in Needs review", "derivation": "replies where state == 'needs_review'", "seedCount": 30 },
+        { "id": "sidebar_payments", "destination": "/payments", "counts": "credits in Needs review", "derivation": "payments where state == 'needs_review'", "seedCount": 11 },
+        { "id": "sidebar_memory", "destination": "/memory", "counts": "pending suggestions", "derivation": "suggestions", "seedCount": 2, "seedItems": ["SUG-1", "SUG-2"] }
+      ],
+      "rules": [
+        "The only things allowed to appear as a top-bar badge are decisions that block money moving (payments to review, final notices awaiting approval) and replies the agent marked Not sure.",
+        "Every badge number matches the number of items in the list it opens.",
+        "No vanity counters: handled work, total outstanding and emails sent never appear as badges."
+      ]
+    },
+    "handledLog": {
+      "rule": "Nothing routine interrupts Meera. It lands in Today's 'Handled for you' with a count; expanding shows each action with a link to its object and an Undo where relevant (payment applications, rule changes, starting a sequence).",
+      "seedSummary": "14 follow-ups sent · 10 payments applied · 5 replies recorded on 21 Dec · 1 rule learned · 2 suggestions raised (9–21 Dec; 32 activity events)."
+    },
+    "seedStateCheck": {
+      "date": "2026-12-22",
+      "headline": "6 things need you today; 7 more payments are waiting when you have a minute. I've handled 14 follow-ups and 9 replies while you were away.",
+      "headlineTotalLabel": "6 things need you today, worth ₹6,97,470 in payments and promises",
+      "headlineTotal": 697470,
+      "decideNow": [
+        {
+          "slot": 1,
+          "cardId": "trident-split",
+          "title": "Which invoices does Trident's ₹1,67,610 cover?",
+          "type": "Payment · split",
+          "primaryAction": "Review split",
+          "valueAtStake": 167610,
+          "refs": ["TXN90006"]
+        },
+        {
+          "slot": 2,
+          "cardId": "bharat-glass-credit-note",
+          "title": "Bharat Glass paid ₹3,85,180 after a ₹35,000 credit note. You have no credit note on record.",
+          "type": "Payment · deduction",
+          "primaryAction": "Review payment",
+          "valueAtStake": 385180,
+          "refs": ["TXN90020", "R-33"]
+        },
+        {
+          "slot": 3,
+          "cardId": "ganga-tds",
+          "title": "Accept ₹830 TDS deduction on Ganga Fertilisers' ₹40,670?",
+          "type": "Payment · deduction",
+          "primaryAction": "Review payment",
+          "valueAtStake": 40670,
+          "refs": ["TXN90004", "R-19"]
+        },
+        {
+          "slot": 4,
+          "cardId": "indus-conflict",
+          "title": "Indus Pharma paid ₹54,010 in full after asking you to reduce INV-123 for short shipment. Close the dispute or hold it?",
+          "type": "Conflict · reply + payment",
+          "primaryAction": "Open reply",
+          "valueAtStake": 54010,
+          "refs": ["TXN90024", "R-23"]
+        },
+        {
+          "slot": 5,
+          "cardId": "mehta-broken-promise",
+          "title": "Mehta Logistics promised ₹50,000 by 15 Dec. It hasn't arrived, and Priya is out until 2 Jan.",
+          "type": "Broken promise",
+          "primaryAction": "Review draft nudge",
+          "valueAtStake": 50000,
+          "refs": ["P6", "R-10"]
+        },
+        {
+          "slot": 6,
+          "cardId": "konkan-ok",
+          "title": "Konkan Seafoods replied 'Ok' to our follow-up on INV-127. I'm not sure what they meant.",
+          "type": "Reply · Not sure",
+          "primaryAction": "Choose interpretation",
+          "valueAtStake": null,
+          "refs": ["R-27"],
+          "invoiceNo": "INV-127",
+          "invoiceValue": 474070
+        }
+      ],
+      "groups": [
+        {
+          "id": "more_payments",
+          "label": "7 more payments to review · ₹8,77,470",
+          "count": 7,
+          "total": 877470,
+          "items": ["TXN90003", "TXN90005", "TXN90012", "TXN90014", "TXN90018", "TXN90019", "TXN90022"]
+        },
+        {
+          "id": "unidentified_credits",
+          "label": "3 unidentified credits · ₹1,22,500",
+          "count": 3,
+          "total": 122500,
+          "items": ["TXN90009", "TXN90016", "TXN90023"]
+        },
+        {
+          "id": "disputes_and_requests",
+          "label": "10 disputes and requests (7 disputes, 3 requests, including 1 extension request — Indus, INV-125)",
+          "count": 10,
+          "items": ["R-03", "R-07", "R-13", "R-15", "R-16", "R-23", "R-25", "R-29", "R-33", "R-37"]
+        },
+        {
+          "id": "final_notice_drafts",
+          "label": "3 follow-up drafts awaiting your OK (final notices)",
+          "count": 3,
+          "items": ["INV-118", "INV-136", "INV-137"]
+        }
+      ]
+    }
+  },
+
+  "metrics": [
+    { "id": "time-in-workspace", "metric": "Time Meera spends in the workspace each morning", "why": "The point is to reduce her routine work", "direction": "Down over weeks" },
+    { "id": "decisions-left-after-24h", "metric": "Decisions left after 24 hours", "why": "Queue is not becoming a bottleneck", "direction": "Down" },
+    { "id": "payments-applied-without-correction", "metric": "Share of payments applied with no correction", "why": "Agent is learning the company's patterns", "direction": "Up" },
+    { "id": "correction-rate-per-rule", "metric": "Correction rate per learned rule", "why": "A rule that keeps getting overridden is a bad rule", "direction": "Down per rule" },
+    { "id": "promise-kept-rate-and-recovery", "metric": "Promise kept rate and broken-promise recovery time", "why": "Quality of follow-up and forecasting", "direction": "Up, down" },
+    { "id": "forecast-accuracy", "metric": "Forecast accuracy: promised vs actually collected by month end", "why": "Answers the manager's question credibly", "direction": "Within ±10%" },
+    { "id": "override-rate-on-clear", "metric": "Override rate on 'Looks clear' proposals", "why": "Calibration of the highest-confidence band", "direction": "Should stay low; if high, the band is wrong" },
+    { "id": "days-sales-outstanding", "metric": "Days sales outstanding", "why": "The business outcome", "direction": "Down" }
+  ]
+}
