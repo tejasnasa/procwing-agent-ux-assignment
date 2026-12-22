@@ -1,0 +1,1441 @@
+{
+  "meta": {
+    "version": "phase2-1.0",
+    "phase": "Phase 2 — Information architecture, objects and the story of the day (plan.md §2)",
+    "title": "ProcWing information architecture",
+    "scriptedDate": "2026-12-22",
+    "scriptedNow": "2026-12-22T09:30:00+05:30",
+    "authoredBy": "Hand-authored information architecture. Not derived from the assignment source files.",
+    "humanDoc": "docs/information-architecture.md",
+    "checkedBy": "scripts/validate_ia.py -> docs/ia-verification.md",
+    "note": "This file is the single source of truth for Phase 2: objects, shell, routes, cross-links, the story of the scripted day and Today's queue in the seed state. Where this file and the seed in ./seed/ or behaviour.json disagree, the seed and behaviour.json win."
+  },
+  "objects": [
+    {
+      "id": "customer",
+      "name": "Customer",
+      "whatItIs": "A company that owes money.",
+      "keyFields": ["id", "name", "aliases", "contacts"],
+      "derivedFields": ["totalOutstanding", "paymentBehaviourSummary", "memoryRules"],
+      "livesOn": ["/today", "/invoices", "/customers/[slug]", "/replies", "/payments/[txnId]", "/ask"],
+      "seedSource": {
+        "file": "customers.json",
+        "rootKey": "customers",
+        "path": "customers[]"
+      },
+      "idField": "id",
+      "count": 20,
+      "countNote": "20 customers in customers.json; the id is the slug used by /customers/[slug] (e.g. trident-hardware-mart). Total outstanding, payment behaviour and the rules that mention a customer are derived selectors, not stored fields.",
+      "storage": "stored"
+    },
+    {
+      "id": "contact",
+      "name": "Contact",
+      "whatItIs": "A person or email address at a customer.",
+      "keyFields": ["id", "name", "email", "phone", "role", "status", "flags", "sourceReplyId"],
+      "livesOn": ["/customers/[slug]", "/replies"],
+      "livesOnNote": "Also shown in the start follow-up review (overlay: start-followup-sheet).",
+      "seedSource": {
+        "file": "customers.json",
+        "rootKey": "customers",
+        "path": "customers[].contacts[]"
+      },
+      "idField": "id",
+      "count": 22,
+      "countNote": "22 contacts embedded across the 20 customers: 20 primary contacts plus 2 pending contacts from replies R-15 (C-SAIRISHNA-2, new AP email) and R-29 (C-RAJDHANI-2, Mr. Verma, phone only).",
+      "storage": "embedded"
+    },
+    {
+      "id": "invoice",
+      "name": "Invoice",
+      "whatItIs": "A bill.",
+      "keyFields": ["invoiceNo", "customerId", "customerName", "invoiceDate", "dueDate", "amount", "currency", "contactName", "contactEmail"],
+      "derivedFields": ["outstanding", "paymentStatus", "flags", "sequenceState"],
+      "livesOn": ["/invoices", "/invoices/[invoiceNo]", "/replies", "/payments/[txnId]", "/today"],
+      "seedSource": {
+        "file": "invoices.json",
+        "rootKey": "invoices",
+        "path": "invoices[]"
+      },
+      "idField": "invoiceNo",
+      "count": 43,
+      "countNote": "43 invoices, book total ₹98,88,360. 11 are paid by applied payments; 32 open (see data-notes §5.4). Outstanding, payment status, relationship flags and sequence state are derived selectors.",
+      "storage": "stored"
+    },
+    {
+      "id": "playbook",
+      "name": "Playbook",
+      "whatItIs": "A follow-up sequence definition.",
+      "keyFields": ["id", "name", "isDefault", "version", "tone", "steps", "toneVariants", "versions", "usage"],
+      "relatedRules": "Company-wide rules that bound every playbook live in rules.json (Memory) and on Follow-ups > Rules.",
+      "livesOn": ["/followups", "/followups/playbooks/[id]"],
+      "seedSource": {
+        "file": "playbook.json",
+        "rootKey": "$",
+        "path": "$"
+      },
+      "idField": "id",
+      "count": 1,
+      "countNote": "1 playbook: standard-3-step, Standard 3-step v3 (default), 3 steps (Reminder Day 0, Follow-up Day 3, Final notice Day 7), 9 tone variants, versions v1-v3, 5 active runs.",
+      "storage": "stored"
+    },
+    {
+      "id": "sequence_run",
+      "name": "Sequence run",
+      "whatItIs": "A playbook applied to one or more invoices.",
+      "keyFields": ["invoiceNo", "customerId", "playbookId", "version", "startedAt", "stepsSent", "status", "nextStep", "nextStepName", "nextSendDate", "note"],
+      "optionalFields": ["approvalDueDate"],
+      "derivedFields": ["derivedState", "pauseReasonId"],
+      "livesOn": ["/invoices/[invoiceNo]", "/followups", "/customers/[slug]"],
+      "seedSource": {
+        "file": "sequences.json",
+        "rootKey": "activeRuns",
+        "path": "activeRuns[]"
+      },
+      "idField": "invoiceNo",
+      "count": 32,
+      "countNote": "32 open invoices carry a sequence state: 5 seeded active runs in sequences.json (2 on track: INV-115, INV-129; 3 awaiting approval of the final notice: INV-118, INV-136, INV-137) plus 27 derived states from data-notes §5.4 (25 paused + 2 stopped). The 11 paid invoices have no run.",
+      "storage": "derived"
+    },
+    {
+      "id": "reply",
+      "name": "Reply",
+      "whatItIs": "An inbound customer email.",
+      "keyFields": ["id", "number", "threadId", "customerId", "customerName", "invoiceNos", "receivedAt", "subject", "body", "attachments", "intent", "intentLabel", "band", "conflict", "state", "gist", "reading", "resolution", "draft"],
+      "livesOn": ["/replies", "/invoices/[invoiceNo]", "/customers/[slug]"],
+      "seedSource": {
+        "file": "replies.json",
+        "rootKey": "replies",
+        "path": "replies[]"
+      },
+      "idField": "id",
+      "count": 41,
+      "countNote": "41 replies: 30 in Needs review + 11 auto_closed by a matched payment. Intent counts: promise 15, dispute 7, already_paid 7, request 4, acknowledgement 2, out_of_office 1, auto_reply 1, unclear 2, stop 2.",
+      "storage": "stored"
+    },
+    {
+      "id": "extraction",
+      "name": "Extraction",
+      "whatItIs": "What the agent read in a reply: one of promise, dispute, claim, request, acknowledgement, OOO/auto, stop or unclear, plus the structured fields for that intent. Shown on the 'What I understood' card.",
+      "keyFields": ["intent", "band", "reading"],
+      "keyFieldsByIntent": {
+        "promise": ["summary", "promiseIds", "basis"],
+        "dispute": ["disputeType", "disputeTypeLabel", "whatTheySay", "amountDisputed", "theyAskFor", "suggestedNextStep", "owner", "outlookTreatment"],
+        "already_paid": ["claimedAmount", "claimedDate", "claimedDateBasis", "reference", "referenceType", "bankMatch"],
+        "request": ["requestType", "note"],
+        "acknowledgement": ["subtype", "waitDays", "note"],
+        "out_of_office": ["subtype", "returnDate", "until", "note"],
+        "auto_reply": ["subtype", "ticket", "resumeOn", "note"],
+        "stop": ["subtype", "contactEmail", "affectedInvoices", "note"],
+        "unclear": ["options"]
+      },
+      "livesOn": ["/replies"],
+      "seedSource": {
+        "file": "replies.json",
+        "rootKey": "replies",
+        "path": "replies[].reading"
+      },
+      "idField": "replyId",
+      "idFieldNote": "Derived: an extraction has no id of its own; it is identified by the owning reply's id (one reply.reading per reply).",
+      "count": 41,
+      "countNote": "41 extractions: exactly one replies[].reading per reply. The shape depends on the owning reply's intent; keyFieldsByIntent lists the structured fields present on every reading of each intent.",
+      "storage": "embedded"
+    },
+    {
+      "id": "promise",
+      "name": "Promise",
+      "whatItIs": "A commitment to pay.",
+      "keyFields": ["id", "customerId", "invoiceNos", "amount", "currency", "promisedFor", "firmness", "status", "source", "note"],
+      "optionalFields": ["weekOf", "keptOn", "txnId", "lateDays", "brokenDays", "conditions", "draftNudge"],
+      "livesOn": ["/today", "/ask", "/customers/[slug]", "/invoices/[invoiceNo]", "/replies"],
+      "seedSource": {
+        "file": "promises.json",
+        "rootKey": "promises",
+        "path": "promises[]"
+      },
+      "idField": "id",
+      "count": 23,
+      "countNote": "23 promises: 21 from replies plus 2 synthetic call-log promises (P6 Mehta ₹50,000 by 15 Dec, P8 Vardhman INV-118 ₹2,09,070 by 19 Dec). Statuses: active 6, received 5, kept 3, kept_early 4, kept_late 1, broken 2, likely 1, at_risk 1.",
+      "storage": "stored"
+    },
+    {
+      "id": "payment",
+      "name": "Payment",
+      "whatItIs": "A bank credit.",
+      "keyFields": ["txnId", "date", "narration", "amount", "currency", "state", "band", "conflict", "proposedCustomerId", "proposals", "evidence", "alternatives", "verificationNote", "unidentified", "ruleHint", "applied"],
+      "livesOn": ["/payments", "/payments/[txnId]", "/customers/[slug]", "/today"],
+      "seedSource": {
+        "file": "payments.json",
+        "rootKey": "payments",
+        "path": "payments[]"
+      },
+      "idField": "txnId",
+      "count": 24,
+      "countNote": "24 bank credits totalling ₹35,84,600: 10 applied (₹19,37,160), 11 needs_review (₹15,24,940), 3 unidentified (₹1,22,500).",
+      "storage": "stored"
+    },
+    {
+      "id": "allocation",
+      "name": "Allocation",
+      "whatItIs": "A link from a payment to an invoice: amount, invoice and type (settlement for a closing allocation, partial when a balance remains).",
+      "keyFields": ["invoiceNo", "amount", "type"],
+      "livesOn": ["/payments/[txnId]", "/invoices/[invoiceNo]"],
+      "seedSource": {
+        "file": "payments.json",
+        "rootKey": "payments",
+        "path": "payments[].proposals[].allocations[]",
+        "alsoPaths": ["payments[].applied.allocations[]"]
+      },
+      "idField": "txnId+proposalId+invoiceNo",
+      "idFieldNote": "Derived identity: no stored id; an allocation is identified by its owning payment (txnId), its proposal id (or 'applied' for the applied record's mirror) and the invoiceNo.",
+      "count": 39,
+      "countNote": "39 embedded allocation records in payments.json: 28 across the 27 proposals (11 in the 10 applied proposals' proposals[0] + 17 across the 17 review proposals) plus 11 in the 10 applied records' applied.allocations, which mirror proposals[0].allocations exactly. Excluding that mirror there are 28 distinct allocation lines (19 settlement, 9 partial).",
+      "distinctCount": 28,
+      "storage": "embedded"
+    },
+    {
+      "id": "deduction",
+      "name": "Deduction",
+      "whatItIs": "Money withheld from an invoice: TDS, credit note, short payment or other, with its status (approved now or pending document).",
+      "keyFields": ["type", "label", "amount", "status", "note", "invoiceNo"],
+      "livesOn": ["/payments/[txnId]", "/invoices/[invoiceNo]"],
+      "seedSource": {
+        "file": "payments.json",
+        "rootKey": "payments",
+        "path": "payments[].proposals[].deductions[]",
+        "alsoPaths": ["payments[].applied.deductions[]"]
+      },
+      "idField": "txnId+proposalId+invoiceNo+type",
+      "idFieldNote": "Derived identity: no stored id; identified by the owning payment, proposal (or 'applied') and target invoice.",
+      "count": 2,
+      "countNote": "2 embedded deductions, both in recommended proposals: TXN90004 TDS ₹830 (approved_now, INV-119) and TXN90020 credit note ₹35,000 (pending_document, INV-135). 0 in applied records.",
+      "storage": "embedded"
+    },
+    {
+      "id": "memory_rule",
+      "name": "Memory rule",
+      "whatItIs": "Something the agent learned.",
+      "keyFields": ["id", "category", "statement", "scope", "scopeLabel", "status", "source", "usage", "learnedOn", "keepPrompt", "consequenceNote"],
+      "livesOn": ["/memory", "/followups", "/customers/[slug]"],
+      "livesOnNote": "Toasts after corrections (overlay: correction-toast) link back to the rule on /memory.",
+      "seedSource": {
+        "file": "rules.json",
+        "rootKey": "rules",
+        "path": "rules[]"
+      },
+      "idField": "id",
+      "count": 10,
+      "countNote": "10 rules R1-R10 across 4 categories: payment matching 5, replies 2, follow-ups 2, customers and contacts 1. All are status on; only R4 has keepPrompt true; R7 carries the consequenceNote shown when turned off.",
+      "storage": "stored"
+    },
+    {
+      "id": "activity_event",
+      "name": "Activity event",
+      "whatItIs": "Something the agent or Meera did.",
+      "keyFields": ["id", "at", "actor", "type", "text", "refs"],
+      "livesOn": ["/today", "/customers/[slug]", "/memory", "/invoices/[invoiceNo]"],
+      "seedSource": {
+        "file": "activity.json",
+        "rootKey": "events",
+        "path": "events[]"
+      },
+      "idField": "id",
+      "count": 32,
+      "countNote": "32 events dated 9-21 Dec: 10 payment_applied, 14 followup_sent, 5 reply_recorded (all on 21 Dec), 1 rule_learned (21 Dec), 2 suggestion_raised (21 Dec). Stored in activity.json; generated by scripts/build_seed.py from seed events rather than hand-entered.",
+      "storage": "stored"
+    }
+  ],
+  "supportingObjects": [
+    {
+      "id": "pending_suggestion",
+      "name": "Pending suggestion",
+      "whatItIs": "A company-wide rule the agent has noticed and proposed, waiting for Meera's decision. Shown on the Memory page and counted in the sidebar Memory badge.",
+      "keyFields": ["id", "raisedOn", "statement", "reason", "options", "impact"],
+      "livesOn": ["/memory"],
+      "seedSource": {
+        "file": "rules.json",
+        "rootKey": "suggestions",
+        "path": "suggestions[]"
+      },
+      "idField": "id",
+      "count": 2,
+      "countNote": "2 pending suggestions: SUG-1 (prefer exact invoice-amount matches before oldest-first, raised 21 Dec 18:05) and SUG-2 (ask for payment date and UTR on 'paid' claims, raised 21 Dec 18:06). Kept as a supporting object so the 13 plan §2.1 objects stay intact and in order.",
+      "storage": "stored"
+    }
+  ],
+  "shell": {
+    "sidebar": [
+      {
+        "id": "today",
+        "label": "Today",
+        "icon": "Sun",
+        "question": "What needs me today?",
+        "route": "/today",
+        "landingView": "Decision queue, outlook, what changed, handled",
+        "badgeSourceId": null
+      },
+      {
+        "id": "replies",
+        "label": "Replies",
+        "icon": "Inbox",
+        "question": "What did customers say?",
+        "route": "/replies",
+        "landingView": "Inbox filtered to Needs review",
+        "badgeSourceId": "sidebar_replies"
+      },
+      {
+        "id": "payments",
+        "label": "Payments",
+        "icon": "Banknote",
+        "question": "Whose money is this?",
+        "route": "/payments",
+        "landingView": "Payments filtered to Needs review",
+        "badgeSourceId": "sidebar_payments"
+      },
+      {
+        "id": "invoices",
+        "label": "Invoices",
+        "icon": "FileText",
+        "question": "What is owed, by whom, since when?",
+        "route": "/invoices",
+        "landingView": "All invoices; tabs for Invoices and Customers",
+        "badgeSourceId": null
+      },
+      {
+        "id": "followups",
+        "label": "Follow-ups",
+        "icon": "Send",
+        "question": "What is being chased, and how?",
+        "route": "/followups",
+        "landingView": "Active runs; tabs for Playbooks and Rules",
+        "badgeSourceId": null
+      },
+      {
+        "id": "memory",
+        "label": "Memory",
+        "icon": "Sparkles",
+        "question": "What has ProcWing learned?",
+        "route": "/memory",
+        "landingView": "All rules, with pending suggestions badge",
+        "badgeSourceId": "sidebar_memory"
+      }
+    ],
+    "topBar": [
+      {
+        "id": "page-title",
+        "name": "Page title / breadcrumb",
+        "description": "Current page title, or a breadcrumb inside a detail view such as Customers › Trident Hardware Mart."
+      },
+      {
+        "id": "ask-input",
+        "name": "Ask input",
+        "placeholder": "Ask ProcWing or search… ⌘K",
+        "behaviour": "Pressing Enter opens the Ask side panel (overlay: ask-panel) with the answer; 'Open full view' goes to /ask."
+      },
+      {
+        "id": "sync-chip",
+        "name": "Sync chip",
+        "text": "Bank feed updated 21 Dec, 11:59 pm",
+        "opens": "sync-popover",
+        "popover": {
+          "lastRefresh": "21 Dec, 11:59 pm",
+          "action": "Refresh now",
+          "refreshMs": 600,
+          "result": "No new transactions"
+        }
+      },
+      {
+        "id": "date-chip",
+        "name": "Date chip",
+        "text": "Tue 22 Dec"
+      },
+      {
+        "id": "avatar",
+        "name": "Avatar / settings",
+        "description": "Top-right avatar; settings live behind the avatar menu, not as a seventh work destination.",
+        "opens": "avatar-menu",
+        "linksTo": "/settings"
+      }
+    ],
+    "ask": {
+      "placeholder": "Ask ProcWing or search… ⌘K",
+      "inputLocations": ["top-bar ask-input on every screen", "sidebar foot (same icon)"],
+      "enterBehaviour": "Enter opens the Ask side panel (overlay: ask-panel) with the answer.",
+      "panel": "ask-panel",
+      "openFullView": {
+        "label": "Open full view",
+        "to": "/ask"
+      },
+      "fullViewRoute": "/ask",
+      "deepLink": {
+        "example": "/ask?q=outlook",
+        "note": "Deep-links the seeded 'How much will we collect this month?' answer."
+      },
+      "suggestedQuestions": [
+        "What's due next week?",
+        "Show open disputes",
+        "Which promises are broken?",
+        "What's Trident's full position?",
+        "What changed since yesterday?",
+        "What should I focus on today?",
+        "How much will we collect this month?"
+      ],
+      "urlState": "The question is kept in the q query parameter (e.g. /ask?q=outlook) and written with router.replace."
+    },
+    "settings": {
+      "behind": "avatar (top-bar avatar menu)",
+      "isWorkDestination": false,
+      "inSidebar": false,
+      "route": "/settings",
+      "menu": "avatar-menu",
+      "items": [
+        {
+          "id": "autonomy-defaults",
+          "label": "Autonomy defaults",
+          "note": "The autonomy rows from plan §1.1 as switches with consequence copy, including 'Send final notices automatically' (off by default)."
+        },
+        {
+          "id": "sending-window",
+          "label": "Sending window and holidays",
+          "note": "Weekdays Mon-Fri, 09:30-18:00 IST; holidays 25 Dec and 1 Jan. Shared with Follow-ups > Rules."
+        },
+        {
+          "id": "notifications",
+          "label": "Notification preferences",
+          "note": "Which events earn a sidebar badge and the digest time."
+        },
+        {
+          "id": "reset-demo",
+          "label": "Reset demo to the start of 22 Dec",
+          "note": "Confirm first; clears localStorage procwing-demo-v1, reloads the seed and returns to /today."
+        },
+        {
+          "id": "data-notes",
+          "label": "Data notes",
+          "note": "Opens the appendix summary (overlay: data-notes-drawer) and the prototype disclaimer."
+        }
+      ],
+      "finalNoticeConfirmation": {
+        "setting": "Send final notices automatically",
+        "default": "off (final notices are ask_first by default)",
+        "confirmation": "Turning it on requires a confirmation that names the count of affected sequences. In the seed state 3 active sequences are awaiting approval of a final notice: INV-118, INV-136, INV-137.",
+        "seedAffectedCount": 3
+      },
+      "componentGallery": {
+        "route": "/settings/components",
+        "linkedFrom": "/settings",
+        "inNavigation": false
+      }
+    },
+    "badgeRules": {
+      "source": "prototype/src/data/behaviour.json attention.badgeRules",
+      "sidebar": [
+        {
+          "destination": "Replies",
+          "badgeSourceId": "sidebar_replies",
+          "counts": "replies in Needs review",
+          "seedCount": 30
+        },
+        {
+          "destination": "Payments",
+          "badgeSourceId": "sidebar_payments",
+          "counts": "credits in Needs review",
+          "seedCount": 11
+        },
+        {
+          "destination": "Memory",
+          "badgeSourceId": "sidebar_memory",
+          "counts": "pending suggestions",
+          "seedCount": 2,
+          "seedItems": ["SUG-1", "SUG-2"]
+        }
+      ],
+      "topBarRef": "prototype/src/data/behaviour.json attention.badgeRules.topBarSources: payments_needing_review, final_notices_awaiting_approval, replies_not_sure. Top-bar badge counts are a behaviour-model concern and are not duplicated here.",
+      "rule": "Every sidebar badge uses the same query that builds the destination list, so its number always matches what is inside; no vanity counters."
+    }
+  },
+  "routes": {
+    "base": "prototype/src/app/",
+    "map": [
+      {
+        "path": "/",
+        "file": "page.tsx",
+        "screen": "Redirect to /today",
+        "kind": "redirect",
+        "params": [],
+        "redirectTo": "/today",
+        "notes": "Client-side router.replace(\"/today\"); static export has no server redirects."
+      },
+      {
+        "path": "/today",
+        "file": "today/page.tsx",
+        "screen": "Today",
+        "kind": "static",
+        "params": [],
+        "notes": "Default landing."
+      },
+      {
+        "path": "/replies",
+        "file": "replies/page.tsx",
+        "screen": "Replies inbox",
+        "kind": "static",
+        "params": [],
+        "notes": "Filter and selected reply are kept in query, e.g. /replies?filter=needs-review&id=R-27."
+      },
+      {
+        "path": "/payments",
+        "file": "payments/page.tsx",
+        "screen": "Payments",
+        "kind": "static",
+        "params": [],
+        "notes": "Tabs: Needs review, Applied, Unidentified, All; selection in query."
+      },
+      {
+        "path": "/payments/[txnId]",
+        "file": "payments/[txnId]/page.tsx",
+        "screen": "Match workspace (e.g. /payments/TXN90006)",
+        "kind": "dynamic",
+        "params": ["txnId"],
+        "generateStaticParams": {
+          "seedFile": "payments.json",
+          "rootKey": "payments",
+          "idField": "txnId",
+          "count": 24,
+          "example": "TXN90006"
+        },
+        "notes": "Step 1 Identify → Step 2 Allocate → Step 3 Confirm; the step is kept in state, not in the URL."
+      },
+      {
+        "path": "/invoices",
+        "file": "invoices/page.tsx",
+        "screen": "Ledger",
+        "kind": "static",
+        "params": [],
+        "notes": "Tabs: Invoices, Customers; filters mirror columns."
+      },
+      {
+        "path": "/invoices/[invoiceNo]",
+        "file": "invoices/[invoiceNo]/page.tsx",
+        "screen": "Invoice detail (e.g. /invoices/INV-134)",
+        "kind": "dynamic",
+        "params": ["invoiceNo"],
+        "generateStaticParams": {
+          "seedFile": "invoices.json",
+          "rootKey": "invoices",
+          "idField": "invoiceNo",
+          "count": 43,
+          "example": "INV-134"
+        },
+        "notes": "Timeline of replies, sequence, payments."
+      },
+      {
+        "path": "/customers/[slug]",
+        "file": "customers/[slug]/page.tsx",
+        "screen": "Customer position (e.g. /customers/trident-hardware-mart)",
+        "kind": "dynamic",
+        "params": ["slug"],
+        "generateStaticParams": {
+          "seedFile": "customers.json",
+          "rootKey": "customers",
+          "idField": "id",
+          "count": 20,
+          "example": "trident-hardware-mart"
+        },
+        "notes": "Also opens the Ask answer for 'full position'."
+      },
+      {
+        "path": "/followups",
+        "file": "followups/page.tsx",
+        "screen": "Follow-ups",
+        "kind": "static",
+        "params": [],
+        "notes": "Tabs: Active, Playbooks, Rules."
+      },
+      {
+        "path": "/followups/playbooks/[id]",
+        "file": "followups/playbooks/[id]/page.tsx",
+        "screen": "Playbook editor (e.g. /followups/playbooks/standard-3-step)",
+        "kind": "dynamic",
+        "params": ["id"],
+        "generateStaticParams": {
+          "seedFile": "playbook.json",
+          "rootKey": "$",
+          "idField": "id",
+          "count": 1,
+          "example": "standard-3-step"
+        },
+        "notes": "Steps, tone variants, impact panel, versions."
+      },
+      {
+        "path": "/memory",
+        "file": "memory/page.tsx",
+        "screen": "Memory",
+        "kind": "static",
+        "params": [],
+        "notes": "Tabs: All, Payment matching, Customers and contacts, Replies, Follow-ups, Suggestions, Activity."
+      },
+      {
+        "path": "/ask",
+        "file": "ask/page.tsx",
+        "screen": "Ask ProcWing, full view",
+        "kind": "static",
+        "params": [],
+        "notes": "Suggested prompts, conversation, rich answers; /ask?q=outlook deep-links a seeded answer."
+      },
+      {
+        "path": "/settings",
+        "file": "settings/page.tsx",
+        "screen": "Settings",
+        "kind": "static",
+        "params": [],
+        "notes": "Autonomy defaults, sending window, reset demo, data notes."
+      },
+      {
+        "path": "/settings/components",
+        "file": "settings/components/page.tsx",
+        "screen": "Component gallery",
+        "kind": "static",
+        "params": [],
+        "notes": "Not linked in navigation; linked only from Settings."
+      }
+    ],
+    "unknownIdState": {
+      "text": "not in this workspace",
+      "behaviour": "A dynamic route param that is not in the seed renders a small 'not in this workspace' state instead of throwing; the static build never fails because generateStaticParams lists every seed ID."
+    },
+    "queryFlags": [
+      {
+        "flag": "fresh",
+        "query": "?fresh=1",
+        "purpose": "Clean demo start: clears the saved state (localStorage procwing-demo-v1) before hydrating and strips the flag with router.replace().",
+        "appliesTo": "any route"
+      },
+      {
+        "flag": "presenter",
+        "query": "?presenter=1",
+        "purpose": "Presenter mode: hides the demo chip and enlarges the cursor highlight if needed during the deep dive.",
+        "appliesTo": "any route"
+      }
+    ],
+    "urlState": [
+      {
+        "id": "replies-filter-selection",
+        "example": "/replies?filter=needs-review&id=R-27",
+        "keys": ["filter", "id"],
+        "note": "Filter and selected reply kept in query; R-27 is a real Needs review reply."
+      },
+      {
+        "id": "payments-tab-selection",
+        "example": "/payments?tab=needs-review&id=TXN90006",
+        "keys": ["tab", "id"],
+        "note": "Tab and selected payment kept in query; the workspace step is store state, not URL."
+      },
+      {
+        "id": "invoices-tab-filters",
+        "example": "/invoices?tab=invoices&filter=promised",
+        "keys": ["tab", "filter"],
+        "note": "Tabs (Invoices, Customers) and column filters kept in query."
+      },
+      {
+        "id": "memory-highlight",
+        "example": "/memory?highlight=R3",
+        "keys": ["highlight"],
+        "note": "Highlights a rule for 2 s after 'See what I learned' or 'Where this came from'."
+      },
+      {
+        "id": "ask-question",
+        "example": "/ask?q=outlook",
+        "keys": ["q"],
+        "note": "Deep-links a seeded Ask answer."
+      }
+    ],
+    "urlStateWrittenWith": "router.replace",
+    "staticExportRules": [
+      {
+        "id": "output-export",
+        "rule": "next.config.ts sets output: 'export', trailingSlash: true (so /payments/TXN90006/ is served from index.html without rewrite rules) and images: { unoptimized: true }."
+      },
+      {
+        "id": "no-server-features",
+        "rule": "No server-only features: no route handlers, server actions, cookies(), headers(), middleware, ISR, or redirects/rewrites in config."
+      },
+      {
+        "id": "root-client-redirect",
+        "rule": "app/page.tsx is a tiny client component that calls router.replace('/today') on mount."
+      },
+      {
+        "id": "generate-static-params",
+        "rule": "Each dynamic route ([txnId], [invoiceNo], [slug], [id]) exports generateStaticParams() from the seed, one entry per ID."
+      },
+      {
+        "id": "unknown-id-state",
+        "rule": "An ID that is not in the seed renders a small 'not in this workspace' state instead of throwing."
+      },
+      {
+        "id": "search-params-suspense",
+        "rule": "Any component that reads useSearchParams() (inbox filters, selected reply, /ask?q=) sits inside a <Suspense> boundary."
+      },
+      {
+        "id": "router-replace-url-state",
+        "rule": "URL state is written with router.replace() so the back button is not filled with filter changes."
+      },
+      {
+        "id": "hydration",
+        "rule": "The store persists to localStorage with skipHydration: true; AppShell calls rehydrate() once after mount and shows a skeleton shell until hydrated is true; ?fresh=1 clears the saved state before hydrating."
+      },
+      {
+        "id": "fonts",
+        "rule": "Fonts come only from next/font/google; no <link> to fonts.googleapis.com and no other external request at runtime."
+      }
+    ]
+  },
+  "overlays": [
+    {
+      "id": "ask-panel",
+      "kind": "side-panel",
+      "name": "Ask side panel",
+      "note": "Opened by Enter in the Ask input (top bar or sidebar foot) on any screen: 520 px overlay on wide screens, full-screen on narrow. 'Open full view' goes to /ask."
+    },
+    {
+      "id": "start-followup-sheet",
+      "kind": "sheet",
+      "name": "Start follow-up sheet",
+      "note": "Right-side drawer (600 px) opened from invoice detail, customer page, ledger bulk bar or Follow-ups > Active."
+    },
+    {
+      "id": "nudge-draft-sheet",
+      "kind": "sheet",
+      "name": "Draft nudge preview",
+      "note": "Opened from the Mehta broken-promise card ('Review draft nudge') and 'Which promises are broken?'; shows the seeded draftNudge on P6 and P8."
+    },
+    {
+      "id": "record-payment-toast",
+      "kind": "toast",
+      "name": "Payment recorded toast",
+      "note": "After Record payment: '₹... recorded. N invoices closed.' with 'View invoice', 'Undo' and, where relevant, 'See what I learned'."
+    },
+    {
+      "id": "correction-toast",
+      "kind": "toast",
+      "name": "Rule learned toast",
+      "note": "After a correction in the split allocator: 'Got it. For Trident Hardware Mart, I'll prefer exact-amount matches over oldest-first. See what I learned.' with 'Edit rule' and 'That's not right'."
+    },
+    {
+      "id": "sync-popover",
+      "kind": "popover",
+      "name": "Bank sync popover",
+      "note": "Opened by the top-bar sync chip; shows the last refresh and 'Refresh now' (600 ms refresh, then reports 'No new transactions')."
+    },
+    {
+      "id": "avatar-menu",
+      "kind": "menu",
+      "name": "Avatar settings menu",
+      "note": "Opened from the top-bar avatar; links to /settings (autonomy defaults, sending window, notifications, reset demo, data notes)."
+    },
+    {
+      "id": "data-notes-drawer",
+      "kind": "drawer",
+      "name": "Data notes drawer",
+      "note": "Opened from Settings > Data notes; appendix summary and prototype disclaimer."
+    }
+  ],
+  "crossLinks": [
+    {
+      "id": "today-card-review-split",
+      "planRow": 1,
+      "from": "Today decision card (trident-split)",
+      "click": "Review split",
+      "to": "/payments/TXN90006",
+      "toKind": "route",
+      "carries": "TXN90006 already selected; opens Step 2 Allocate with the recommended exact-match proposal (INV-133 ₹35,950 + INV-134 ₹1,31,660) preselected.",
+      "seedRefs": ["TXN90006", "INV-133", "INV-134"],
+      "reverseCut": {
+        "reason": "The payment workspace is reached from Today, the Payments list, invoice and customer pages; its persistent sidebar Today link returns to the queue and after recording the Trident card is removed from Today. A separate card-level back link would duplicate navigation."
+      }
+    },
+    {
+      "id": "today-outlook-how-worked-out",
+      "planRow": 2,
+      "from": "Today outlook card footer link",
+      "click": "How I worked this out",
+      "to": "ask-panel",
+      "toKind": "overlay",
+      "toQuery": "q=outlook",
+      "carries": "Opens the Ask side panel with the seeded outlook answer ('How much will we collect this month?') and the same 22 Dec figures; 'Open full view' goes to /ask?q=outlook.",
+      "seedRefs": ["P12", "P10"],
+      "reverseCut": {
+        "reason": "The side panel is an overlay and closing it returns focus to the outlook card trigger. The full Ask page links onward to Payments and offers follow-up chips, not back to Today."
+      }
+    },
+    {
+      "id": "invoice-start-followup",
+      "planRow": 3,
+      "from": "Invoice detail header button",
+      "click": "Start follow-up",
+      "to": "start-followup-sheet",
+      "toKind": "overlay",
+      "carries": "Invoice pre-selected; the customer's open invoices are listed with ineligible ones disabled and the reason on the row.",
+      "seedRefs": ["INV-120"],
+      "reverseLinkId": "start-followup-sheet-invoice-chip"
+    },
+    {
+      "id": "reply-understood-invoice-chip",
+      "planRow": 4,
+      "from": "Reply 'What I understood' card invoice chip",
+      "click": "Invoice chip",
+      "to": "/invoices/INV-127",
+      "toKind": "route",
+      "carries": "Invoice selected; its replies, sequence and payments are on the timeline.",
+      "seedRefs": ["R-27", "INV-127"],
+      "reverseLinkId": "invoice-timeline-reply"
+    },
+    {
+      "id": "reply-already-paid-view-bank-credit",
+      "planRow": 5,
+      "from": "Reply 'Already paid' card bank-match box (R-05 Patel, INV-104)",
+      "click": "View bank credit",
+      "to": "/payments/TXN90002",
+      "toKind": "route",
+      "carries": "TXN90002 selected in the applied view with its allocation to INV-104.",
+      "seedRefs": ["R-05", "TXN90002", "INV-104"],
+      "reverseLinkId": "payment-applied-evidence-reply"
+    },
+    {
+      "id": "payments-step1-continue-step2",
+      "planRow": 6,
+      "from": "Payments workspace Step 1 Identify",
+      "click": "Continue to allocation",
+      "to": "/payments/TXN90006",
+      "toKind": "route",
+      "carries": "Payment and chosen customer carried into Step 2 Allocate; the step is store state, not URL.",
+      "seedRefs": ["TXN90006"],
+      "reverseLinkId": "payments-step2-back-step1"
+    },
+    {
+      "id": "allocator-record-payment",
+      "planRow": 7,
+      "from": "Split allocator Step 3 Confirm -> toast after Record payment",
+      "click": "Record payment, then 'View invoice'",
+      "to": "/invoices/INV-133",
+      "toKind": "route",
+      "viaOverlay": "record-payment-toast",
+      "carries": "Records the payment and shows the toast with 'View invoice' and 'Undo'; 'View invoice' opens INV-133 with the allocation in its paid history.",
+      "seedRefs": ["TXN90006", "INV-133", "INV-134"],
+      "reverseLinkId": "invoice-paid-history-view-payment"
+    },
+    {
+      "id": "memory-rule-where-from",
+      "planRow": 8,
+      "from": "Memory rule card overflow: 'Where this came from' (example R10)",
+      "click": "Where this came from",
+      "to": "/replies?filter=all&id=R-40",
+      "toKind": "route",
+      "carries": "Opens the reply that created the rule (R10 from R-40, 19 Dec) with the creating event highlighted.",
+      "seedRefs": ["R10", "R-40"],
+      "reverseLinkId": "reply-rule-learned"
+    },
+    {
+      "id": "ask-answer-entity-row",
+      "planRow": 9,
+      "from": "Any Ask answer table row or citation (example: 'What's Trident's full position?' -> INV-132 row)",
+      "click": "Row or citation",
+      "to": "/invoices/INV-132",
+      "toKind": "route",
+      "carries": "Entity selected; the same pattern links customers (/customers/trident-hardware-mart) and payments (/payments/TXN90006).",
+      "seedRefs": ["INV-132", "TXN90006", "trident-hardware-mart"],
+      "reverseLinkId": "entity-ask-about-this"
+    },
+    {
+      "id": "correction-toast-see-learned",
+      "planRow": 10,
+      "from": "Toast after a correction in the split allocator (correction-toast)",
+      "click": "See what I learned",
+      "to": "/memory?highlight=<newRuleId>",
+      "toKind": "route",
+      "carries": "Opens Memory with the newly learned rule highlighted for 2 s; the toast also offers 'Edit rule' and 'That's not right'.",
+      "seedRefs": ["TXN90006"],
+      "reverseLinkId": "memory-new-rule-where-from"
+    },
+    {
+      "id": "start-followup-sheet-invoice-chip",
+      "from": "Start follow-up sheet invoice chip/row",
+      "click": "Invoice chip",
+      "to": "/invoices/[invoiceNo]",
+      "toKind": "route",
+      "carries": "Invoice selected; the sheet closes.",
+      "seedRefs": ["INV-120"],
+      "reverseLinkId": "invoice-start-followup"
+    },
+    {
+      "id": "invoice-timeline-reply",
+      "from": "Invoice detail timeline reply event",
+      "click": "Reply with intent badge and gist",
+      "to": "/replies?filter=needs-review&id=R-27",
+      "toKind": "route",
+      "carries": "Reply R-27 selected with its 'What I understood' card open.",
+      "seedRefs": ["INV-127", "R-27"],
+      "reverseLinkId": "reply-understood-invoice-chip"
+    },
+    {
+      "id": "payment-applied-evidence-reply",
+      "from": "Payments workspace evidence table reply citation (TXN90002 applied view)",
+      "click": "Reply 11 Dec citation",
+      "to": "/replies?filter=all&id=R-05",
+      "toKind": "route",
+      "carries": "Reply R-05 selected with its bank-match box linking back to TXN90002.",
+      "seedRefs": ["TXN90002", "R-05", "INV-104"],
+      "reverseLinkId": "reply-already-paid-view-bank-credit"
+    },
+    {
+      "id": "payments-step2-back-step1",
+      "from": "Payments workspace Step 2 Allocate footer",
+      "click": "Back to identify",
+      "to": "/payments/TXN90006",
+      "toKind": "route",
+      "carries": "Returns to Step 1 Identify with the payment and chosen customer kept.",
+      "seedRefs": ["TXN90006"],
+      "reverseLinkId": "payments-step1-continue-step2"
+    },
+    {
+      "id": "invoice-paid-history-view-payment",
+      "from": "Invoice detail paid history / allocation row (INV-133)",
+      "click": "View payment",
+      "to": "/payments/TXN90006",
+      "toKind": "route",
+      "carries": "Payment TXN90006 selected in the read-only applied view.",
+      "seedRefs": ["INV-133", "TXN90006"],
+      "reverseLinkId": "allocator-record-payment"
+    },
+    {
+      "id": "reply-rule-learned",
+      "from": "Reply R-40 'Rule learned' note / memory rule chip",
+      "click": "Rule R10",
+      "to": "/memory?highlight=R10",
+      "toKind": "route",
+      "carries": "Memory opens with R10 highlighted for 2 s.",
+      "seedRefs": ["R-40", "R10"],
+      "reverseLinkId": "memory-rule-where-from"
+    },
+    {
+      "id": "entity-ask-about-this",
+      "from": "Invoice detail, customer page or payment workspace 'Ask about this invoice/customer'",
+      "click": "Ask about this invoice",
+      "to": "ask-panel",
+      "toKind": "overlay",
+      "carries": "Ask side panel opens with the entity as context; 'Open full view' goes to /ask?q=<entity>.",
+      "seedRefs": ["INV-132"],
+      "reverseLinkId": "ask-answer-entity-row"
+    },
+    {
+      "id": "memory-new-rule-where-from",
+      "from": "Memory rule card for the rule just learned",
+      "click": "Where this came from",
+      "to": "/payments/TXN90006",
+      "toKind": "route",
+      "carries": "Opens the source payment workspace with the correction event highlighted.",
+      "seedRefs": ["TXN90006"],
+      "reverseLinkId": "correction-toast-see-learned"
+    },
+    {
+      "id": "ask-input-open-panel",
+      "from": "Ask input in the top bar on every screen, or the sidebar foot",
+      "click": "Enter",
+      "to": "ask-panel",
+      "toKind": "overlay",
+      "carries": "Opens the Ask side panel with the answer; 'Open full view' goes to /ask.",
+      "seedRefs": [],
+      "reverseCut": {
+        "reason": "Closing the side panel returns focus to the Ask input on the current screen; the input is always present, so no link back is needed."
+      }
+    }
+  ],
+  "story": {
+    "scriptedDate": "2026-12-22",
+    "scriptedNow": "2026-12-22T09:30:00+05:30",
+    "beforeToday": {
+      "period": "9–21 Dec 2026",
+      "summary": "Bank credits arrived for two weeks. ProcWing chased on Standard 3-step v3, applied 10 clear payments on its own (Act-and-tell), parked 3 unknown credits, recorded replies and paused sequences when customers promised, disputed, went on leave or asked it to stop. 11 credits with a judgement call wait in Needs review; 30 replies are still open; 2 promises have slipped. Nothing in the seed is dated 22 Dec; today's events are whatever Meera does.",
+      "paymentsApplied": {
+        "count": 10,
+        "total": 1937160,
+        "items": ["TXN90001", "TXN90002", "TXN90007", "TXN90008", "TXN90010", "TXN90011", "TXN90013", "TXN90015", "TXN90017", "TXN90021"]
+      },
+      "followupsSent": {
+        "count": 14,
+        "invoices": 11,
+        "invoicesList": ["INV-108", "INV-113", "INV-115", "INV-116", "INV-118", "INV-120", "INV-125", "INV-129", "INV-131", "INV-136", "INV-137"]
+      },
+      "repliesStillInNeedsReview": {
+        "count": 30,
+        "autoClosed": 11,
+        "total": 41
+      },
+      "paymentsWaitingInNeedsReview": {
+        "count": 11,
+        "total": 1524940,
+        "items": ["TXN90003", "TXN90004", "TXN90005", "TXN90006", "TXN90012", "TXN90014", "TXN90018", "TXN90019", "TXN90020", "TXN90022", "TXN90024"]
+      },
+      "unidentifiedCredits": {
+        "count": 3,
+        "total": 122500,
+        "items": ["TXN90009", "TXN90016", "TXN90023"]
+      },
+      "brokenPromises": {
+        "count": 2,
+        "total": 259070,
+        "items": ["P6", "P8"]
+      },
+      "sequenceStates": {
+        "active": 5,
+        "onTrack": 2,
+        "awaitingApproval": 3,
+        "paused": 25,
+        "stopped": 2,
+        "openInvoices": 32
+      },
+      "activityEvents": 32
+    },
+    "yesterday": {
+      "date": "2026-12-21",
+      "weekday": "Monday",
+      "summary": "Three credits landed, five replies arrived, four follow-up emails went out, one rule was learned and two suggestions were raised.",
+      "paymentsIn": {
+        "count": 3,
+        "total": 144620,
+        "items": [
+          {"txnId": "TXN90022", "customer": "Kaveri Steel Works", "amount": 78110, "state": "needs_review"},
+          {"txnId": "TXN90024", "customer": "Indus Pharma Distributors", "amount": 54010, "state": "needs_review"},
+          {"txnId": "TXN90023", "customer": null, "amount": 12500, "state": "unidentified"}
+        ]
+      },
+      "repliesIn": {
+        "count": 5,
+        "items": [
+          {"replyId": "R-04", "customer": "Kaveri Steel Works", "receivedAt": "2026-12-21T09:15:00+05:30", "intent": "already_paid", "invoiceNo": "INV-103"},
+          {"replyId": "R-35", "customer": "Eastern Jute Mills", "receivedAt": "2026-12-21T09:31:00+05:30", "intent": "auto_reply", "invoiceNo": "INV-137"},
+          {"replyId": "R-23", "customer": "Indus Pharma Distributors", "receivedAt": "2026-12-21T11:10:00+05:30", "intent": "dispute", "invoiceNo": "INV-123"},
+          {"replyId": "R-10", "customer": "Mehta Logistics", "receivedAt": "2026-12-21T14:15:00+05:30", "intent": "out_of_office", "invoiceNo": "INV-108"},
+          {"replyId": "R-39", "customer": "Annapurna Foods", "receivedAt": "2026-12-21T15:10:00+05:30", "intent": "already_paid", "invoiceNo": "INV-141"}
+        ]
+      },
+      "followupsDelivered": {
+        "count": 4,
+        "items": [
+          {"eventId": "A-22", "invoiceNo": "INV-120", "customer": "Ganga Fertilisers", "step": "Follow-up"},
+          {"eventId": "A-23", "invoiceNo": "INV-136", "customer": "Bharat Glass Industries", "step": "Follow-up"},
+          {"eventId": "A-24", "invoiceNo": "INV-137", "customer": "Eastern Jute Mills", "step": "Follow-up"},
+          {"eventId": "A-25", "invoiceNo": "INV-108", "customer": "Mehta Logistics", "step": "Reminder"}
+        ]
+      },
+      "rulesLearned": {
+        "count": 1,
+        "items": ["R3"],
+        "detail": "R3 'Cash deposits and interest credits are not customer payments.' added from Meera's correction at 11:05 (event A-27)."
+      },
+      "suggestionsRaised": {
+        "count": 2,
+        "items": ["SUG-1", "SUG-2"],
+        "detail": "SUG-1 raised at 18:05 (event A-31) and SUG-2 at 18:06 (event A-32)."
+      },
+      "promises": "None kept, none broken yesterday; the two broken promises are older (P6 missed 15 Dec, P8 missed 19 Dec)."
+    },
+    "thisMorning": {
+      "date": "2026-12-22",
+      "time": "09:30 IST",
+      "greeting": "Good morning, Meera.",
+      "brief": "Good morning, Meera. 6 things need you today; 7 more payments are waiting when you have a minute. I've handled 14 follow-ups and 9 replies while you were away.",
+      "headline": "6 things need you today; 7 more payments are waiting when you have a minute. I've handled 14 follow-ups and 9 replies while you were away.",
+      "headlineTotal": 697470,
+      "headlineTotalLabel": "6 things need you today, worth ₹6,97,470 in payments and promises",
+      "headlineBasis": "Headline text, label and total match behaviour.json attention.seedStateCheck. '9 replies' are the replies received while Meera was away (19–21 Dec: R-40 on 19 Dec; R-08, R-25, R-33 on 20 Dec; R-04, R-35, R-23, R-10, R-39 on 21 Dec), while the activity log records the 5 replies recorded on 21 Dec.",
+      "outlookCard": {
+        "title": "December outlook",
+        "headline": "₹19.4L in the bank so far.",
+        "figures": {
+          "inBank": 1937160,
+          "inReview": 1524940,
+          "promisedBy31Dec": 170900,
+          "likelyBy31Dec": 379700,
+          "atRisk": 1404050,
+          "atRiskPendingDeduction": 35000,
+          "atRiskIncludingPendingDeduction": 1439050,
+          "notCustomerReceipt": 122500,
+          "januaryFirmPromises": 1874770,
+          "brokenPromises": 259070,
+          "afterReviewCleared": 3462100,
+          "withPromisedBalance": 3633000,
+          "totalBook": 9888360,
+          "outsideThisMonth": 6255360
+        },
+        "headlineBridge": "₹19.4L in the bank → ₹34.6L after clearing the 11 review payments → ₹36.3L including the Nilgiri promise.",
+        "howWorkedOutLink": "How I worked this out → Ask answer (overlay: ask-panel / /ask?q=outlook)"
+      },
+      "slippedPromises": [
+        {
+          "promiseId": "P6",
+          "customer": "Mehta Logistics",
+          "invoiceNo": "INV-108",
+          "amount": 50000,
+          "promisedFor": "2026-12-15",
+          "daysLate": 7,
+          "note": "It hasn't arrived, and Priya is out until 2 Jan."
+        },
+        {
+          "promiseId": "P8",
+          "customer": "Vardhman Auto Components",
+          "invoiceNo": "INV-118",
+          "amount": 209070,
+          "promisedFor": "2026-12-19",
+          "daysLate": 3,
+          "note": "Promise missed while reply R-18 ('Noted.') awaits Meera; the dispute is on INV-116, not INV-118."
+        }
+      ],
+      "changedSinceYesterday": [
+        {"id": "payments-in", "text": "3 payments came in · ₹1,44,620", "items": ["TXN90022", "TXN90024", "TXN90023"]},
+        {"id": "replies-in", "text": "5 replies arrived · Kaveri, Eastern Jute (auto-reply), Indus, Mehta (out of office), Annapurna", "items": ["R-04", "R-35", "R-23", "R-10", "R-39"]},
+        {"id": "followups-delivered", "text": "4 follow-ups delivered", "items": ["INV-120", "INV-136", "INV-137", "INV-108"]},
+        {"id": "rule-learned", "text": "Rule learned · 'Cash deposits and interest credits are not customer payments'", "items": ["R3"]},
+        {"id": "suggestions-raised", "text": "2 suggestions raised · exact-amount matching (SUG-1), ask for date and UTR (SUG-2)", "items": ["SUG-1", "SUG-2"]},
+        {"id": "promise-late", "text": "1 promise is 3 days late · Vardhman INV-118", "items": ["P8", "INV-118"]}
+      ]
+    },
+    "demoPath": [
+      {
+        "step": 1,
+        "name": "Today",
+        "route": "/today",
+        "whatMeeraDoes": "Reads the brief, opens the top card, sees what changed since yesterday and glances at the outlook.",
+        "whatHappens": "Seed state of Today: 6 Decide now cards worth ₹6,97,470, 4 Also waiting rows, the December outlook card, Changed since yesterday and a collapsed Handled for you log. No state change.",
+        "entities": ["TXN90006", "TXN90020", "R-33", "TXN90004", "R-19", "TXN90024", "R-23", "P6", "R-10", "R-27", "R3", "SUG-1"],
+        "scenarioRefs": ["S1", "S11"]
+      },
+      {
+        "step": 2,
+        "name": "Trident split",
+        "route": "/payments/TXN90006",
+        "whatMeeraDoes": "Opens the Trident card; Step 1 shows the evidence (narration 'NEFT CR-KKBK0000960-TRIDENT HW MART-', reply R-32 of 12 Dec, the exact amount match); Step 2 offers two allocations, exact-match (INV-133 ₹35,950 + INV-134 ₹1,31,660) recommended over oldest-first (INV-132); Meera keeps the recommendation and confirms on Step 3.",
+        "whatHappens": "Toast 'Got it. For Trident, I'll prefer exact amount matches over oldest-first.' and '₹1,67,610 recorded. 2 invoices closed.' with 'View INV-133', 'Undo' and 'See what I learned'. INV-133 and INV-134 show Paid; INV-132 stays open at ₹5,84,590 with promise P18 for the balance (31 Jan 2027). TXN90006 moves Needs review -> Applied. Today count 6 -> 5 and total ₹6,97,470 -> ₹5,29,860. Outlook In the bank ₹19,37,160 -> ₹21,04,770 and In review ₹15,24,940 -> ₹13,57,330. The scripted demo surfaces the new customer-scoped Trident rule (source TXN90006, scope Trident only) at the top of Memory.",
+        "entities": ["TXN90006", "R-32", "INV-133", "INV-134", "INV-132", "P17", "P18"],
+        "scenarioRefs": ["S1"],
+        "postState": {
+          "toast": "Got it. For Trident, I'll prefer exact amount matches over oldest-first.",
+          "recordToast": "₹1,67,610 recorded. 2 invoices closed.",
+          "invoices": {
+            "INV-133": {"status": "paid"},
+            "INV-134": {"status": "paid"},
+            "INV-132": {"status": "open", "outstanding": 584590, "promiseId": "P18"}
+          },
+          "today": {"countBefore": 6, "countAfter": 5, "totalBefore": 697470, "totalAfter": 529860},
+          "outlook": {
+            "inBank": {"before": 1937160, "after": 2104770},
+            "inReview": {"before": 1524940, "after": 1357330}
+          },
+          "payment": {"txnId": "TXN90006", "stateBefore": "needs_review", "stateAfter": "applied"},
+          "ruleLearned": {
+            "scope": "Trident only",
+            "source": "TXN90006",
+            "statement": "For Trident Hardware Mart, prefer exact-amount matches over oldest-first.",
+            "note": "Scripted optional new rule (plan §2.5 step 7, §5.5 and Appendix B step 4); §4.6's no-rule default applies to routine confirmations where no preference is recorded."
+          }
+        }
+      },
+      {
+        "step": 3,
+        "name": "Ganga TDS and Bharat Glass credit note",
+        "route": "/payments/TXN90004",
+        "alsoRoutes": ["/payments/TXN90020"],
+        "whatMeeraDoes": "Accepts the ₹830 TDS deduction so INV-119 closes in full (₹40,670 cash + ₹830 TDS = ₹41,500); for Bharat Glass, sees the ₹35,000 credit note is not on record and records it as a deduction pending credit note.",
+        "whatHappens": "INV-119 closes in full with ₹40,670 cash and ₹830 TDS (approved now); TDS receivable ₹830 is recorded; reply R-19 settles promise P9; outlook In the bank rises by ₹40,670. INV-135 closes with ₹3,85,180 cash + ₹35,000 deduction pending credit note; a task is created to raise the credit note by Tue 29 Dec; Ask 'open disputes' shows the credit-note task. After both: Today 5 -> 3 cards and ₹5,29,860 -> ₹1,04,010; In the bank ₹21,04,770 -> ₹25,30,620; In review ₹13,57,330 -> ₹9,31,480.",
+        "entities": ["TXN90004", "R-19", "INV-119", "P9", "TXN90020", "R-33", "INV-135"],
+        "scenarioRefs": ["S2", "S3"],
+        "postState": {
+          "invoices": {
+            "INV-119": {"status": "paid_with_deduction", "cash": 40670, "deduction": 830, "deductionType": "tds", "deductionStatus": "approved_now"},
+            "INV-135": {"status": "paid_with_deduction", "cash": 385180, "deduction": 35000, "deductionType": "credit_note", "deductionStatus": "pending_document"}
+          },
+          "today": {"countBefore": 5, "countAfter": 3, "totalBefore": 529860, "totalAfter": 104010},
+          "outlook": {
+            "inBank": {"before": 2104770, "after": 2530620},
+            "inReview": {"before": 1357330, "after": 931480}
+          },
+          "task": "Raise the ₹35,000 credit note for Bharat Glass by Tue 29 Dec."
+        }
+      },
+      {
+        "step": 4,
+        "name": "Payments \"Not sure\"",
+        "route": "/payments",
+        "whatMeeraDoes": "Opens the Unidentified tab, sees the three unknown credits, searches the customer list for 'Shree Enterprises', marks the cash deposit as not a customer payment, and leaves the UPI credit for later with a note (remind 29 Dec).",
+        "whatHappens": "TXN90016 moves to not a customer payment and leaves receivables totals; rule R3 usage rises 1 -> 2. TXN90009 (Shree Enterprises ₹75,000) and TXN90023 (UPI ₹12,500) remain unidentified; the UPI credit is parked with a 29 Dec reminder note. An activity event is appended.",
+        "entities": ["TXN90009", "TXN90016", "TXN90023", "R3", "R4", "R5"],
+        "scenarioRefs": ["S12"],
+        "postState": {
+          "excluded": ["TXN90016"],
+          "unidentified": ["TXN90009", "TXN90023"],
+          "r3Usage": {"before": 1, "after": 2},
+          "upiReminder": "2026-12-29"
+        }
+      },
+      {
+        "step": 5,
+        "name": "Replies",
+        "route": "/replies",
+        "whatMeeraDoes": "Opens Konkan's 'Ok' (Not sure), chooses an interpretation and sees the drafted follow-up question; then Deccan's two-installment promise, then the Indus conflict (paid in full after a short-shipment claim), then the Kaveri thread showing both replies and the new payment.",
+        "whatHappens": "R-27 resolves as 'agrees to pay, no date'; the drafted question is ready or sent and a soft follow-up is scheduled for 28 Dec on INV-127. Deccan INV-107 shows two installments (₹20,000 Fri 25 Dec, ₹18,470 by 15 Jan 2027), not one netted promise. The Indus conflict banner offers 'Close as paid in full' or 'Keep dispute open'. The Kaveri thread shows R-03 (damaged coils) and R-04 ('Already paid') with TXN90022 ₹78,110.",
+        "entities": ["R-27", "INV-127", "R-08", "INV-107", "P3", "P4", "R-23", "TXN90024", "INV-123", "R-03", "R-04", "TXN90022", "INV-103"],
+        "scenarioRefs": ["S5", "S6", "S10", "S11", "S16"],
+        "postState": {
+          "resolved": ["R-27"],
+          "softFollowup": {"invoiceNo": "INV-127", "date": "2026-12-28"},
+          "deccanInstallments": [
+            {"promiseId": "P3", "amount": 20000, "date": "2026-12-25"},
+            {"promiseId": "P4", "amount": 18470, "date": "2027-01-15"}
+          ],
+          "indusConflict": {"replyId": "R-23", "txnId": "TXN90024", "invoiceNo": "INV-123"},
+          "kaveriThread": {"replyIds": ["R-03", "R-04"], "txnId": "TXN90022", "invoiceNo": "INV-103"}
+        }
+      },
+      {
+        "step": 6,
+        "name": "Follow-ups",
+        "route": "/followups/playbooks/standard-3-step",
+        "alsoRoutes": ["/followups", "/customers/ganga-fertilisers"],
+        "whatMeeraDoes": "Opens Follow-ups > Playbooks, moves the Final notice from Day 7 to Day 5, reviews the tone rewrite diff (Standard -> Firm), sees the impact panel name three customers and their new send dates (two days earlier), and saves as v4 with 'Update future steps only'. Then starts a follow-up for Ganga from the customer page and watches the pre-flight exclusions.",
+        "whatHappens": "standard-3-step becomes v4; existing runs finish on v3 and new follow-ups use v4. The impact panel names the three active sequences awaiting approval: Vardhman Auto Components INV-118 ₹2,09,070 (was due Mon 21 Dec), Eastern Jute Mills INV-137 ₹2,35,980 and Bharat Glass Industries INV-136 ₹63,890 (both due Thu 24 Dec). Starting from Ganga shows INV-119 disabled (paid in full) and INV-120 selectable with the vague-promise warning for P10; starting adds INV-120 as a sequence and an Active runs row.",
+        "entities": ["standard-3-step", "INV-118", "INV-137", "INV-136", "INV-120", "INV-119", "P10", "R-20", "P8", "R-18", "ganga-fertilisers"],
+        "scenarioRefs": ["S2"],
+        "postState": {
+          "playbook": {
+            "id": "standard-3-step",
+            "versionBefore": 3,
+            "versionAfter": 4,
+            "changes": "Final notice Day 7 -> Day 5; tone Standard -> Firm",
+            "saveMode": "Update future steps only"
+          },
+          "affectedSequences": [
+            {"invoiceNo": "INV-118", "customer": "Vardhman Auto Components", "amount": 209070, "oldNextSendDate": "2026-12-21"},
+            {"invoiceNo": "INV-137", "customer": "Eastern Jute Mills", "amount": 235980, "oldNextSendDate": "2026-12-24"},
+            {"invoiceNo": "INV-136", "customer": "Bharat Glass Industries", "amount": 63890, "oldNextSendDate": "2026-12-24"}
+          ],
+          "startedSequence": {"invoiceNo": "INV-120", "customerId": "ganga-fertilisers", "excluded": ["INV-119"], "vaguePromiseWarning": "P10"}
+        }
+      },
+      {
+        "step": 7,
+        "name": "Memory",
+        "route": "/memory",
+        "whatMeeraDoes": "Sees the Trident rule just learned, the pending company-wide suggestion about exact-amount matching, toggles a rule off and watches its usage example, and tests a rule with a pasted narration.",
+        "whatHappens": "The new customer-scoped Trident rule sits at the top of Memory (source TXN90006, scope 'Trident only'); SUG-1 is pending. Turning R7 off shows the amber consequence note '2 active Konkan sequences would become eligible for a final notice once their replies are resolved.', offers Undo and appends an Activity entry. Testing with 'CASH DEPOSIT-BRANCH 0451-' reads the credit as not a customer payment, citing R3.",
+        "entities": ["TXN90006", "R7", "R3", "SUG-1", "SUG-2", "TXN90016"],
+        "scenarioRefs": ["S1", "S6", "S12"],
+        "postState": {
+          "newRule": {"scope": "Trident only", "source": "TXN90006"},
+          "pendingSuggestion": "SUG-1",
+          "toggledOff": {
+            "ruleId": "R7",
+            "consequenceNote": "2 active Konkan sequences would become eligible for a final notice once their replies are resolved."
+          },
+          "testedRule": {"input": "CASH DEPOSIT-BRANCH 0451-", "result": "not a customer payment", "ruleId": "R3"}
+        }
+      },
+      {
+        "step": 8,
+        "name": "Ask ProcWing",
+        "route": "/ask",
+        "whatMeeraDoes": "Asks the seven suggested questions: What's due next week?, Show open disputes, Which promises are broken?, What's Trident's full position?, What changed since yesterday?, What should I focus on today?, How much will we collect this month?",
+        "whatHappens": "Each answer reads live state. Seed-state figures: due next week firm ₹4,50,670 (Nilgiri P12 ₹1,70,900 + Mysore P16 ₹2,79,770; Ganga P10 ₹3,79,700 likely; Shree Balaji P5 ₹9,55,330 on 5 Jan just after); open disputes 5 worth ₹14,39,050 including the ₹35,000 pending credit note, plus 2 probably settled (Kaveri INV-103 ₹78,110, Indus INV-123 ₹54,010); broken promises 2 worth ₹2,59,070; Trident position ₹7,52,200 before the split and ₹5,84,590 outstanding after; outlook ₹19,37,160 -> ₹34,62,100 after clearing 11 review payments -> ₹36,33,000 with the Nilgiri promise, ₹62,55,360 outside this month.",
+        "entities": ["TXN90006", "INV-132", "INV-133", "INV-134", "P6", "P8", "R-13", "R-07", "R-16", "R-37", "R-33", "P12", "P16", "P10", "P5", "R3", "SUG-1"],
+        "scenarioRefs": ["S1", "S3", "S4", "S10", "S11", "S13", "S14"],
+        "postState": {
+          "answersAfterTridentSplit": {
+            "tridentOutstanding": 584590,
+            "outlookInBank": 2104770,
+            "outlookInReview": 1357330
+          },
+          "seededFigures": {
+            "dueNextWeekFirm": 450670,
+            "openDisputesTotal": 1439050,
+            "brokenPromisesTotal": 259070,
+            "outlookBridge": {
+              "inBank": 1937160,
+              "afterReviewCleared": 3462100,
+              "withPromisedBalance": 3633000,
+              "outsideThisMonth": 6255360
+            }
+          }
+        }
+      },
+      {
+        "step": 9,
+        "name": "Return to Today",
+        "route": "/today",
+        "whatMeeraDoes": "Returns to Today and checks the shorter queue, the moved outlook and the updated Handled for you log.",
+        "whatHappens": "The queue is shorter: 6 cards at seed, 5 after Trident, 3 after Ganga and Bharat Glass (Indus ₹54,010, Mehta ₹50,000, Konkan R-27 if still open); totals ₹6,97,470 -> ₹5,29,860 -> ₹1,04,010. The outlook has moved by the confirmed amounts: In the bank ₹19,37,160 -> ₹21,04,770 -> ₹25,30,620; In review ₹15,24,940 -> ₹13,57,330 -> ₹9,31,480. Handled for you includes the actions from this session.",
+        "entities": ["TXN90006", "TXN90004", "TXN90020", "INV-133", "INV-134", "INV-119", "INV-135"],
+        "scenarioRefs": ["S1", "S2", "S3"],
+        "postState": {
+          "todayCards": {"seed": 6, "afterTrident": 5, "afterGangaAndBharatGlass": 3},
+          "todayTotal": {"seed": 697470, "afterTrident": 529860, "afterGangaAndBharatGlass": 104010},
+          "outlook": {
+            "seed": {"inBank": 1937160, "inReview": 1524940},
+            "afterTrident": {"inBank": 2104770, "inReview": 1357330},
+            "afterGangaAndBharatGlass": {"inBank": 2530620, "inReview": 931480}
+          },
+          "handledForYou": "Includes the actions from this session (payments recorded, replies resolved, playbook saved, rules changed)."
+        }
+      }
+    ]
+  },
+  "todayQueue": {
+    "date": "2026-12-22",
+    "headline": "6 things need you today; 7 more payments are waiting when you have a minute. I've handled 14 follow-ups and 9 replies while you were away.",
+    "greeting": "Good morning, Meera.",
+    "headlineTotal": 697470,
+    "headlineTotalLabel": "6 things need you today, worth ₹6,97,470 in payments and promises",
+    "maxIndividualCards": 6,
+    "decideNow": [
+      {
+        "slot": 1,
+        "cardId": "trident-split",
+        "title": "Which invoices does Trident's ₹1,67,610 cover?",
+        "type": "Payment · split",
+        "primaryAction": "Review split",
+        "valueAtStake": 167610,
+        "refs": ["TXN90006"]
+      },
+      {
+        "slot": 2,
+        "cardId": "bharat-glass-credit-note",
+        "title": "Bharat Glass paid ₹3,85,180 after a ₹35,000 credit note. You have no credit note on record.",
+        "type": "Payment · deduction",
+        "primaryAction": "Review payment",
+        "valueAtStake": 385180,
+        "refs": ["TXN90020", "R-33"]
+      },
+      {
+        "slot": 3,
+        "cardId": "ganga-tds",
+        "title": "Accept ₹830 TDS deduction on Ganga Fertilisers' ₹40,670?",
+        "type": "Payment · deduction",
+        "primaryAction": "Review payment",
+        "valueAtStake": 40670,
+        "refs": ["TXN90004", "R-19"]
+      },
+      {
+        "slot": 4,
+        "cardId": "indus-conflict",
+        "title": "Indus Pharma paid ₹54,010 in full after asking you to reduce INV-123 for short shipment. Close the dispute or hold it?",
+        "type": "Conflict · reply + payment",
+        "primaryAction": "Open reply",
+        "valueAtStake": 54010,
+        "refs": ["TXN90024", "R-23"]
+      },
+      {
+        "slot": 5,
+        "cardId": "mehta-broken-promise",
+        "title": "Mehta Logistics promised ₹50,000 by 15 Dec. It hasn't arrived, and Priya is out until 2 Jan.",
+        "type": "Broken promise",
+        "primaryAction": "Review draft nudge",
+        "valueAtStake": 50000,
+        "refs": ["P6", "R-10"]
+      },
+      {
+        "slot": 6,
+        "cardId": "konkan-ok",
+        "title": "Konkan Seafoods replied 'Ok' to our follow-up on INV-127. I'm not sure what they meant.",
+        "type": "Reply · Not sure",
+        "primaryAction": "Choose interpretation",
+        "valueAtStake": null,
+        "refs": ["R-27"],
+        "invoiceNo": "INV-127",
+        "invoiceValue": 474070
+      }
+    ],
+    "groups": [
+      {
+        "id": "more_payments",
+        "label": "7 more payments to review · ₹8,77,470",
+        "count": 7,
+        "total": 877470,
+        "items": ["TXN90003", "TXN90005", "TXN90012", "TXN90014", "TXN90018", "TXN90019", "TXN90022"]
+      },
+      {
+        "id": "unidentified_credits",
+        "label": "3 unidentified credits · ₹1,22,500",
+        "count": 3,
+        "total": 122500,
+        "items": ["TXN90009", "TXN90016", "TXN90023"]
+      },
+      {
+        "id": "disputes_and_requests",
+        "label": "10 disputes and requests (7 disputes, 3 requests, including 1 extension request — Indus, INV-125)",
+        "count": 10,
+        "items": ["R-03", "R-07", "R-13", "R-15", "R-16", "R-23", "R-25", "R-29", "R-33", "R-37"]
+      },
+      {
+        "id": "final_notice_drafts",
+        "label": "3 follow-up drafts awaiting your OK (final notices)",
+        "count": 3,
+        "items": ["INV-118", "INV-136", "INV-137"]
+      }
+    ],
+    "headlineBasis": "Headline and total label are verbatim from behaviour.json attention.seedStateCheck; total ₹6,97,470 is the sum of the five money cards (₹1,67,610 + ₹3,85,180 + ₹40,670 + ₹54,010 + ₹50,000); slot 6 carries no value at stake (invoice value ₹4,74,070). The '9 replies' in the headline are the 9 replies received 19–21 Dec, while activity records 5 replies recorded on 21 Dec."
+  },
+  "decisions": [
+    {
+      "id": "redirect-file",
+      "decision": "The / route is a static client-redirect page (page.tsx) that calls router.replace('/today') on mount; there are no server redirects.",
+      "why": "A static Next.js export has no server runtime, so / must still land on /today for reviewers."
+    },
+    {
+      "id": "unknown-id-handling",
+      "decision": "Each dynamic route lists every seed ID in generateStaticParams and renders a small 'not in this workspace' state for any other ID.",
+      "why": "An unknown ID must never fail the static build or dead-end the reviewer."
+    },
+    {
+      "id": "embedded-object-mapping",
+      "decision": "Extraction is one record per reply at replies[].reading (identity derived from the reply id); Allocation and Deduction are read from payments[].proposals[] plus payments[].applied[] (applied mirrors proposals[0]); Sequence run counts 5 seeded active runs plus 27 derived states = 32 open invoices; Activity event is stored in activity.json but generated from seed events.",
+      "why": "Mirrors how the seed stores records and keeps every count recomputable."
+    },
+    {
+      "id": "allocation-count",
+      "decision": "Allocation count is 39 embedded records: 28 across the 27 proposals (11 in the 10 applied proposals + 17 in the 17 review proposals) plus 11 in applied.allocations that mirror proposals[0].allocations exactly; 28 distinct allocation lines. Deduction count is 2 (both in recommended proposals; 0 applied).",
+      "why": "Reports the literal embedded records while making the mirror explicit; data-notes §13.2 semantics hold."
+    },
+    {
+      "id": "suggestion-object",
+      "decision": "The 2 pending suggestions (SUG-1, SUG-2) are modelled in a separate supportingObjects entry after the 13 plan objects rather than as a 14th plan object.",
+      "why": "Keeps the 13 objects of plan §2.1 intact and in order while accounting for the Memory badge and Suggestions tab."
+    },
+    {
+      "id": "reverse-links-cut",
+      "decision": "All 10 rows of plan §2.4 are represented. Eight are paired with explicit reverse links; two carry a conscious reverse cut: Today Trident card -> payment workspace (sidebar Today plus card removal covers the return) and Today outlook -> Ask side panel (closing the overlay returns focus to the trigger). One extra link covers the persistent Ask input on every screen.",
+      "why": "Avoids duplicate navigation while keeping every path reversible or consciously cut."
+    },
+    {
+      "id": "headline-variants",
+      "decision": "Today's queue stores the behaviour.json headline and headlineTotalLabel verbatim; the '9 replies' in the headline is explained as replies received 19–21 Dec (9), while activity records 5 reply_recorded events on 21 Dec.",
+      "why": "The seed and behaviour.json win; both the plan §2.5/§4.1 strings and data-notes §5.5 are represented without contradiction."
+    },
+    {
+      "id": "trident-rule-demo",
+      "decision": "The scripted demo path follows plan §2.5 and Appendix B step 4: confirming Trident's exact-match allocation shows 'Got it. For Trident, I'll prefer exact amount matches over oldest-first.' and surfaces a new customer-scoped rule (source TXN90006, scope Trident only) at the top of Memory. Plan §4.6's 'following the recommendation creates no rule' remains the default for routine confirmations where no preference is being recorded.",
+      "why": "Plan §2.5 step 7, §5.5 ('optional new rule in Memory') and Appendix B step 4 require a Trident rule for the Memory demo step; recorded as a judgement call and logged as a Phase 2 reconciliation."
+    },
+    {
+      "id": "playbook-demo-dates",
+      "decision": "Demo step 6 asserts the v3 -> v4 save, the three affected awaiting-approval sequences with their seeded amounts and current dates, and that Final notice moves Day 7 -> Day 5; it describes the new send dates as two days earlier rather than pinning exact new calendar dates.",
+      "why": "Plan §4.3's impact copy and the seed's nextSendDate/day offsets do not yield one unambiguous new date; the seed dates stay authoritative."
+    },
+    {
+      "id": "settings-location",
+      "decision": "Settings live behind the top-bar avatar at /settings (not in the sidebar); the component gallery at /settings/components is linked only from Settings and never from navigation.",
+      "why": "Plan §2.2 says settings are not a seventh work destination and §2.3/§4.9 keep the gallery unlinked in navigation."
+    },
+    {
+      "id": "url-state",
+      "decision": "Filters, selected reply/payment, Ask question and rule highlight are written to the query string with router.replace; the payment workspace step stays in store state, not the URL.",
+      "why": "Matches plan §2.3 and §5.1 so the back button is not filled with filter changes."
+    }
+  ]
+}

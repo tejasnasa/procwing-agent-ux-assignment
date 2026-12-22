@@ -384,7 +384,7 @@ The prototype should never dead-end. Every entity name, invoice chip, evidence c
 **The demo click path (also the deep-dive walkthrough order):**
 
 1. **Today.** Read the brief, open the top card, see what changed since yesterday, glance at the outlook.
-2. **Trident split.** Today → Trident card → Step 1 shows the evidence (narration, reply, exact amount match) → Step 2 offers two allocations, exact-match (INV-133 + INV-134) recommended over oldest-first → Meera confirms → toast "Got it. For Trident, I'll prefer exact amount matches over oldest-first." → invoice INV-133 shows Paid, INV-134 shows Paid, INV-132 stays open with the promise for the balance.
+2. **Trident split.** Today → Trident card → Step 1 shows the evidence (narration, reply, exact amount match) → Step 2 offers two allocations, exact-match (INV-133 + INV-134) recommended over oldest-first → Meera confirms → toast "Got it. For Trident, I'll prefer exact amount matches over oldest-first." → invoice INV-133 shows Paid, INV-134 shows Paid, INV-132 stays open with the promise for the balance. The scripted demo records the new customer-scoped Trident rule (source TXN90006, scope "Trident only") in Memory — the optional new rule in §5.5 and Appendix B step 4; §4.6's "following the recommendation creates no rule" remains the default for routine confirmations.
 3. **Ganga TDS and Bharat Glass credit note.** Two more payments from Today: accept the ₹830 TDS deduction so INV-119 closes in full; for Bharat Glass, see the ₹35,000 credit note that is not on record and record it as a deduction pending credit note, which creates a task.
 4. **Payments "Not sure".** Open the Unidentified tab, see the three unknown credits, search a customer list for "Shree Enterprises", mark the cash deposit as not a customer payment, leave the UPI credit for later with a note.
 5. **Replies.** Open Konkan's "Ok" (Not sure, choose an interpretation and see the drafted follow-up question), then Deccan's two-installment promise, then a conflict (Indus paid in full after a short-shipment claim), then the Kaveri thread showing both replies and the new payment.
@@ -408,14 +408,18 @@ The prototype should never dead-end. Every entity name, invoice chip, evidence c
 | Also waiting | 10 disputes and requests (7 disputes, 3 requests, including 1 extension request — Indus, INV-125) | Group | Opens Replies filtered |
 | Also waiting | 3 follow-up drafts awaiting your OK (final notices) | Group | Opens approval list |
 
+Headline: "6 things need you today; 7 more payments are waiting when you have a minute. I've handled 14 follow-ups and 9 replies while you were away." Total at stake across the five money cards: **₹6,97,470**; total label: "6 things need you today, worth ₹6,97,470 in payments and promises".
+
 #### 2.7 Outputs and exit checklist
 
-- [ ] Entity list agreed (2.1)
-- [ ] Shell, sidebar and top bar specified (2.2)
-- [ ] Every route in the route map exists in the build plan (2.3)
-- [ ] Cross-links listed in 2.4 work in both directions, or the reverse link is consciously cut
-- [ ] Story of the day and the nine-step demo path written and agreed
-- [ ] Seed state of Today's queue fixed (2.6)
+- [x] Entity list agreed (2.1) — `docs/information-architecture.md` §1, `prototype/src/data/ia.json` `objects`
+- [x] Shell, sidebar and top bar specified (2.2) — `docs/information-architecture.md` §2, `ia.json` `shell`
+- [x] Every route in the route map exists in the build plan (2.3) — `docs/information-architecture.md` §3, `ia.json` `routes`; route files listed in §5.2
+- [x] Cross-links listed in 2.4 work in both directions, or the reverse link is consciously cut — `docs/information-architecture.md` §4, `ia.json` `crossLinks` (10 plan rows + 8 reverse pairs + 1 Ask input link; 3 cuts in all — plan rows 1 and 2 plus the persistent Ask input)
+- [x] Story of the day and the nine-step demo path written and agreed — `docs/information-architecture.md` §5, `ia.json` `story`
+- [x] Seed state of Today's queue fixed (2.6) — `docs/information-architecture.md` §6, `ia.json` `todayQueue`; matches `behaviour.json` `attention.seedStateCheck`
+
+Machine-readable twin: `prototype/src/data/ia.json`, typed by `prototype/src/data/ia-types.ts` and exported as `IA` by `prototype/src/data/ia.ts`. Verification: `python -I -X utf8 scripts/validate_ia.py` writes `docs/ia-verification.md`.
 
 ---
 
@@ -841,7 +845,7 @@ Phase 4 is the heart of the plan. Each section below describes one area from the
 
 **Seed state.** Ten active rules across four categories (Appendix A.5), two pending company-wide suggestions, and an activity log of 32 events from 9–21 Dec (including 1 rule learned and 2 suggestions raised on 21 Dec).
 
-**Layout.** Page title "Memory" with the subtitle "What I've learned from you and your team. Turn anything off, change it, or teach me something new." Top-right buttons: "Teach ProcWing" (primary) and "Test a rule". Below, filter chips: All, Payment matching, Customers and contacts, Replies, Follow-ups, Suggestions (1), Activity. A search field. Then the list of `RuleCard`s grouped by category when All is selected.
+**Layout.** Page title "Memory" with the subtitle "What I've learned from you and your team. Turn anything off, change it, or teach me something new." Top-right buttons: "Teach ProcWing" (primary) and "Test a rule". Below, filter chips: All, Payment matching, Customers and contacts, Replies, Follow-ups, Suggestions (2), Activity. A search field. Then the list of `RuleCard`s grouped by category when All is selected.
 
 **Rule card anatomy.** Each card is a white panel with:
 
@@ -1077,11 +1081,14 @@ procwing-agent-ux-assignment/
     validate_seed.py       (Phase 0: 77 independent checks, writes docs/phase0-verification.md)
     check_docs_consistency.py (Phase 0: checks docs/data-notes.md tables against the seed)
     validate_behaviour.py  (Phase 1: checks the behaviour model against the seed, writes docs/phase1-verification.md)
+    validate_ia.py         (Phase 2: checks the information architecture against the seed, behaviour and docs, writes docs/ia-verification.md)
   docs/
     data-notes.md          (Phase 0 output, also summarised as Appendix A)
     phase0-verification.md (generated report from validate_seed.py)
     behaviour-model.md     (Phase 1 output: autonomy, bands, voice, pause reasons, lifecycles, outlook, attention)
     phase1-verification.md (generated report from validate_behaviour.py)
+    information-architecture.md (Phase 2 output: objects, shell, routes, cross-links, story of the day, Today's seed state)
+    ia-verification.md     (generated report from validate_ia.py)
     deep-dive.md           (Phase 8 output: demo script, rationale, Q&A)
     issues.md              (Phase 7 bug and feedback log)
   prototype/
@@ -1114,6 +1121,9 @@ procwing-agent-ux-assignment/
         behaviour.json   (Phase 1 behaviour model: authored rules applied to the seed)
         behaviour-types.ts (TypeScript contract for behaviour.json)
         behaviour.ts     (typed export BEHAVIOUR)
+        ia.json          (Phase 2 information architecture: objects, shell, routes, cross-links, story, Today's queue)
+        ia-types.ts      (TypeScript contract for ia.json)
+        ia.ts            (typed export IA)
         seed/            meta.json, customers.json, invoices.json, replies.json, payments.json,
                          promises.json, playbook.json, rules.json, activity.json, sequences.json,
                          scenarios.json (all generated by scripts/build_seed.py in Phase 0)

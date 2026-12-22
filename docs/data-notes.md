@@ -429,11 +429,12 @@ python -I -X utf8 scripts/build_seed.py            # rewrites prototype/src/data
 python -I -X utf8 scripts/validate_seed.py         # 77 checks, rewrites docs/phase0-verification.md
 python -I -X utf8 scripts/check_docs_consistency.py # this file's tables vs the seed
 python -I -X utf8 scripts/validate_behaviour.py    # Phase 1: behaviour model vs the seed and docs, rewrites docs/phase1-verification.md
+python -I -X utf8 scripts/validate_ia.py           # Phase 2: information architecture vs seed, behaviour and docs, rewrites docs/ia-verification.md
 ```
 
 The builder reads `invoices.csv`, `bank_transactions.csv`, `sample_replies.md` and `playbook.json` directly; the bodies, narrations, dates and amounts are never retyped in the script. The validator re-reads the source files independently and compares them with the generated JSON, recomputes every total, applies the sequence derivation rule, and checks cross-references, dates and the storyline relationships. The docs check catches drift if this file is edited after the seed changes.
 
-Latest run: **77 of 77 checks passed** (`docs/phase0-verification.md`); Phase 1 behaviour model: **110 of 110 checks passed** (`docs/phase1-verification.md`); docs tables in sync.
+Latest run: **77 of 77 checks passed** (`docs/phase0-verification.md`); Phase 1 behaviour model: **110 of 110 checks passed** (`docs/phase1-verification.md`); Phase 2 information architecture: **96 of 96 checks passed** (`docs/ia-verification.md`); docs tables in sync.
 
 ---
 
@@ -463,6 +464,9 @@ Building the seed surfaced a few places where the narrative in `plan.md` needed 
 | **Phase 1** · Promise lifecycle | `Active` → `Kept`/`Kept early`/… with "Vague and Conditional sit in Likely" (plan §1.5) | Added `Received` for a payment awaiting review; `likely` and `at_risk` are display qualifiers on Active (vague and conditional); Conditional shows as At risk and is not counted in Promised or Likely; Kept early = paid 6+ days ahead, Kept = on the date or up to 5 days ahead. Fixed in plan §1.5 and `docs/behaviour-model.md` §5.4. |
 | **Phase 1** · Invoice flags — payment in review | §5.3 listed 13 invoices including INV-132 | 12 invoices: TXN90006's recommended proposal allocates only to INV-133 and INV-134. INV-132 is paused by promise P18 (see §5.4). |
 | **Phase 1** · Open dispute flag list | §5.3 listed "INV-106, 113, 116, 123, 135, 139 (+ INV-103 likely settled)" | INV-106, 113, 116, 135, 139 open; INV-103 (R-03) and INV-123 (R-23) are both `likely_settled_by_payment` per §5.2. |
+| **Phase 2** · Today's queue headline in §2.6 | §2.6 fixed the 6 cards and 4 groups but not the headline sentence or the ₹6,97,470 total fixed in behaviour.json | §2.6 states the behaviour.json headline, total label and ₹6,97,470 total; `ia.json` `todayQueue` and `docs/information-architecture.md` §6 match behaviour.json and §5.5 of this file. |
+| **Phase 2** · Trident split rule in the demo path | §2.5 step 2 showed the learning toast after confirming the recommended exact match while §4.6 says following the recommendation creates no rule; §2.5 step 7 and Appendix B step 4 expect a new Trident rule | §2.5 step 2 now states that the scripted demo records the customer-scoped Trident rule (source TXN90006, scope "Trident only") — the optional new rule in §5.5 — and §4.6's no-rule default remains for routine confirmations. |
+| **Phase 2** · Memory Suggestions chip count | "Suggestions (1)" (plan §4.7) | "Suggestions (2)": the seed has two pending suggestions (SUG-1, SUG-2), matching the Memory sidebar badge of 2 and §10.2 of this file. |
 
 ---
 
