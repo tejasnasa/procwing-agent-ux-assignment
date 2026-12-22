@@ -1,0 +1,434 @@
+{
+  "customers": [
+    {
+      "id": "sharma-traders",
+      "name": "Sharma Traders",
+      "aliases": [
+        "SHARMA TRADERS"
+      ],
+      "contacts": [
+        {
+          "id": "C-SHARMA-TRADERS-1",
+          "name": "Rakesh Sharma",
+          "email": "sharma.traders@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "kaveri-steel-works",
+      "name": "Kaveri Steel Works",
+      "aliases": [
+        "KAVERI STEEL",
+        "KAVERI STEEL WORKS"
+      ],
+      "contacts": [
+        {
+          "id": "C-KAVERI-STEEL-WORKS-1",
+          "name": "Anitha Rao",
+          "email": "accounts.kaveri@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "patel-packaging",
+      "name": "Patel Packaging",
+      "aliases": [
+        "PATEL PACKAGING",
+        "PATEL PACKAGING PVT LTD",
+        "HITESH PATEL"
+      ],
+      "contacts": [
+        {
+          "id": "C-PATEL-PACKAGING-1",
+          "name": "Hitesh Patel",
+          "email": "hitesh.patelpack@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "deccan-agro-exports",
+      "name": "Deccan Agro Exports",
+      "aliases": [
+        "DECCAN AGRO EXPORTS",
+        "DECCAN AGRO EXP"
+      ],
+      "contacts": [
+        {
+          "id": "C-DECCAN-AGRO-EXPORTS-1",
+          "name": "Suresh Naidu",
+          "email": "finance.deccanagro@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "mehta-logistics",
+      "name": "Mehta Logistics",
+      "aliases": [
+        "MEHTA LOGISTICS",
+        "MEHTA"
+      ],
+      "contacts": [
+        {
+          "id": "C-MEHTA-LOGISTICS-1",
+          "name": "Priya Mehta",
+          "email": "ap.mehtalogistics@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "shree-balaji-polymers",
+      "name": "Shree Balaji Polymers",
+      "aliases": [
+        "MANOJ AGARWAL/BALAJI",
+        "BALAJI",
+        "MANOJ AGARWAL",
+        "SHREE BALAJI POLYMERS"
+      ],
+      "contacts": [
+        {
+          "id": "C-SHREE-BALAJI-POLYMERS-1",
+          "name": "Manoj Agarwal",
+          "email": "accounts.balajipoly@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "coastal-cold-chain",
+      "name": "Coastal Cold Chain",
+      "aliases": [
+        "COASTAL COLD CHAIN"
+      ],
+      "contacts": [
+        {
+          "id": "C-COASTAL-COLD-CHAIN-1",
+          "name": "Joseph Fernandes",
+          "email": "finance.coastalcc@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "sai-krishna-textiles",
+      "name": "Sai Krishna Textiles",
+      "aliases": [
+        "SKT PVT LTD",
+        "SAI KRISHNA TEX",
+        "SAI KRISHNA TEXTILES"
+      ],
+      "contacts": [
+        {
+          "id": "C-SAI-KRISHNA-TEXTILES-1",
+          "name": "Lakshmi Reddy",
+          "email": "ap.saikrishnatex@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        },
+        {
+          "id": "C-SAIRISHNA-2",
+          "name": "Accounts Payable team",
+          "email": "payables@saikrishnatex.example.com",
+          "phone": null,
+          "role": "ap",
+          "status": "pending",
+          "flags": [
+            "requested_in_reply"
+          ],
+          "sourceReplyId": "R-15"
+        }
+      ]
+    },
+    {
+      "id": "vardhman-auto-components",
+      "name": "Vardhman Auto Components",
+      "aliases": [
+        "VARDHMAN AUTO COMP",
+        "VARDHMAN AUTO COMPONENTS"
+      ],
+      "contacts": [
+        {
+          "id": "C-VARDHMAN-AUTO-COMPONENTS-1",
+          "name": "Gurpreet Singh",
+          "email": "payables.vardhmanauto@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "ganga-fertilisers",
+      "name": "Ganga Fertilisers",
+      "aliases": [
+        "GANGA FERTILISERS",
+        "GANGA FERTILISERS LTD",
+        "GANGA FERT LTD"
+      ],
+      "contacts": [
+        {
+          "id": "C-GANGA-FERTILISERS-1",
+          "name": "Alok Mishra",
+          "email": "accounts.gangafert@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "nilgiri-tea-estates",
+      "name": "Nilgiri Tea Estates",
+      "aliases": [
+        "NILGIRI TEA ESTATES",
+        "NILGIRI TEA ESTATES P LTD",
+        "NILGIRI TEA"
+      ],
+      "contacts": [
+        {
+          "id": "C-NILGIRI-TEA-ESTATES-1",
+          "name": "Arun Menon",
+          "email": "finance.nilgiritea@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "indus-pharma-distributors",
+      "name": "Indus Pharma Distributors",
+      "aliases": [
+        "INDUS PHARMA DIST",
+        "INDUS PHARMA DISTRIBUTORS"
+      ],
+      "contacts": [
+        {
+          "id": "C-INDUS-PHARMA-DISTRIBUTORS-1",
+          "name": "Farah Khan",
+          "email": "ap.induspharma@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "konkan-seafoods",
+      "name": "Konkan Seafoods",
+      "aliases": [
+        "KONKAN SEAFOODS",
+        "KONKAN SEAFOODS PVT LTD"
+      ],
+      "contacts": [
+        {
+          "id": "C-KONKAN-SEAFOODS-1",
+          "name": "Vinayak Sawant",
+          "email": "accounts.konkansea@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "rajdhani-electricals",
+      "name": "Rajdhani Electricals",
+      "aliases": [
+        "RAJDHANI ELECTRICALS"
+      ],
+      "contacts": [
+        {
+          "id": "C-RAJDHANI-ELECTRICALS-1",
+          "name": "Sanjay Gupta",
+          "email": "rajdhani.elec@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        },
+        {
+          "id": "C-RAJDHANI-2",
+          "name": "Mr. Verma",
+          "email": null,
+          "phone": "98xxxxxx21",
+          "role": "payments",
+          "status": "pending",
+          "flags": [
+            "requested_in_reply",
+            "phone_only"
+          ],
+          "sourceReplyId": "R-29"
+        }
+      ]
+    },
+    {
+      "id": "mysore-spices-co",
+      "name": "Mysore Spices Co",
+      "aliases": [
+        "MYSORE SPICES CO"
+      ],
+      "contacts": [
+        {
+          "id": "C-MYSORE-SPICES-CO-1",
+          "name": "Kavya Shetty",
+          "email": "finance.mysorespices@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "trident-hardware-mart",
+      "name": "Trident Hardware Mart",
+      "aliases": [
+        "TRIDENT HW MART",
+        "TRIDENT HW",
+        "TRIDENT HARDWARE MART"
+      ],
+      "contacts": [
+        {
+          "id": "C-TRIDENT-HARDWARE-MART-1",
+          "name": "Imran Shaikh",
+          "email": "trident.hardware@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "bharat-glass-industries",
+      "name": "Bharat Glass Industries",
+      "aliases": [
+        "BHARAT GLASS IND",
+        "BHARAT GLASS INDUSTRIES"
+      ],
+      "contacts": [
+        {
+          "id": "C-BHARAT-GLASS-INDUSTRIES-1",
+          "name": "Deepak Joshi",
+          "email": "ap.bharatglass@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "eastern-jute-mills",
+      "name": "Eastern Jute Mills",
+      "aliases": [
+        "EASTERN JUTE MILLS",
+        "EASTERN JUTE MILLS LTD"
+      ],
+      "contacts": [
+        {
+          "id": "C-EASTERN-JUTE-MILLS-1",
+          "name": "Subhashis Das",
+          "email": "accounts.easternjute@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "annapurna-foods",
+      "name": "Annapurna Foods",
+      "aliases": [
+        "ANNAPURNA FOODS",
+        "ANNAPURNA F&B"
+      ],
+      "contacts": [
+        {
+          "id": "C-ANNAPURNA-FOODS-1",
+          "name": "Meena Iyer",
+          "email": "payables.annapurna@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [],
+          "sourceReplyId": null
+        }
+      ]
+    },
+    {
+      "id": "highway-freight-carriers",
+      "name": "Highway Freight Carriers",
+      "aliases": [
+        "HIGHWAY FREIGHT CARRIERS",
+        "HIGHWAY FRT CARRIERS"
+      ],
+      "contacts": [
+        {
+          "id": "C-HIGHWAY-FREIGHT-CARRIERS-1",
+          "name": "Ramesh Yadav",
+          "email": "billing.highwayfreight@example.com",
+          "phone": null,
+          "role": "primary",
+          "status": "active",
+          "flags": [
+            "do_not_email"
+          ],
+          "sourceReplyId": "R-40"
+        }
+      ]
+    }
+  ]
+}

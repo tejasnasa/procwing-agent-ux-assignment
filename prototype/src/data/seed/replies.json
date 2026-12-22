@@ -1,0 +1,1441 @@
+{
+  "replies": [
+    {
+      "id": "R-01",
+      "number": 1,
+      "threadId": "sharma-traders::INV-101",
+      "customerId": "sharma-traders",
+      "customerName": "Sharma Traders",
+      "invoiceNos": [
+        "INV-101"
+      ],
+      "receivedAt": "2026-12-09T11:20:00+05:30",
+      "subject": "Re: Payment reminder: INV-101",
+      "body": "Hi, we will release the payment for INV-101 by 30th December. Please bear with us.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "clear",
+      "conflict": false,
+      "state": "auto_closed",
+      "gist": "Will release payment for INV-101 in full by 30 Dec.",
+      "reading": {
+        "summary": "Sharma Traders will release payment for INV-101 in full by 30 Dec 2026.",
+        "promiseIds": [
+          "P1"
+        ],
+        "basis": "Stated date: 'by 30th December' → 30 Dec 2026."
+      },
+      "resolution": {
+        "type": "closed_by_match",
+        "txnId": "TXN90021",
+        "closedAt": "2026-12-20T10:40:00+05:30",
+        "note": "Paid early. TXN90021 (₹1,74,130) settles INV-101 and INV-102."
+      },
+      "draft": null
+    },
+    {
+      "id": "R-02",
+      "number": 2,
+      "threadId": "sharma-traders::INV-102",
+      "customerId": "sharma-traders",
+      "customerName": "Sharma Traders",
+      "invoiceNos": [
+        "INV-102"
+      ],
+      "receivedAt": "2026-12-09T11:24:00+05:30",
+      "subject": "Re: Payment reminder: INV-102",
+      "body": "Will clear this along with the other one.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "clear",
+      "conflict": false,
+      "state": "auto_closed",
+      "gist": "'Along with the other one' reads as INV-102 in full, by 30 Dec.",
+      "reading": {
+        "summary": "'Along with the other one' reads as INV-102 in full, on the same date as INV-101 (30 Dec 2026).",
+        "promiseIds": [
+          "P2"
+        ],
+        "basis": "Cross-invoice reference to reply 1 on INV-101, received the same day.",
+        "crossInvoiceNote": "Linked to INV-101."
+      },
+      "resolution": {
+        "type": "closed_by_match",
+        "txnId": "TXN90021",
+        "closedAt": "2026-12-20T10:40:00+05:30",
+        "note": "Paid early. TXN90021 (₹1,74,130) settles INV-101 and INV-102."
+      },
+      "draft": null
+    },
+    {
+      "id": "R-03",
+      "number": 3,
+      "threadId": "kaveri-steel-works::INV-103",
+      "customerId": "kaveri-steel-works",
+      "customerName": "Kaveri Steel Works",
+      "invoiceNos": [
+        "INV-103"
+      ],
+      "receivedAt": "2026-12-12T15:10:00+05:30",
+      "subject": "Re: Payment reminder: INV-103",
+      "body": "We have not processed INV-103 because 2 of the 10 coils delivered were damaged. Please raise a credit note for the damaged quantity and we will clear the balance.",
+      "attachments": [],
+      "intent": "dispute",
+      "intentLabel": "Dispute",
+      "band": "call",
+      "conflict": true,
+      "state": "needs_review",
+      "gist": "2 of 10 coils damaged; asks for a credit note.",
+      "reading": {
+        "disputeType": "damaged_goods",
+        "disputeTypeLabel": "Damaged goods",
+        "whatTheySay": "2 of the 10 coils delivered were damaged. They have not processed INV-103 and want a credit note for the damaged quantity.",
+        "amountDisputed": null,
+        "amountNote": "Not stated. 2 of 10 coils are damaged — ask for the damaged quantity and value.",
+        "theyAskFor": "Credit note for the damaged quantity; balance to be cleared after.",
+        "suggestedNextStep": "Get the damaged quantity and value from dispatch, then raise a credit note.",
+        "owner": "Meera",
+        "conflictNote": "On 21 Dec Kaveri wrote 'Already paid' and ₹78,110 arrived the same day — in full.",
+        "outlookTreatment": "likely_settled_by_payment"
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-04",
+      "number": 4,
+      "threadId": "kaveri-steel-works::INV-103",
+      "customerId": "kaveri-steel-works",
+      "customerName": "Kaveri Steel Works",
+      "invoiceNos": [
+        "INV-103"
+      ],
+      "receivedAt": "2026-12-21T09:15:00+05:30",
+      "subject": "Re: Payment reminder: INV-103",
+      "body": "Already paid, please check your account.",
+      "attachments": [],
+      "intent": "already_paid",
+      "intentLabel": "Already paid",
+      "band": "call",
+      "conflict": true,
+      "state": "needs_review",
+      "gist": "Says already paid; ₹78,110 arrived today.",
+      "reading": {
+        "claimedAmount": 78110,
+        "claimedDate": null,
+        "claimedDateBasis": "No date given.",
+        "reference": null,
+        "referenceType": null,
+        "bankMatch": {
+          "txnId": "TXN90022",
+          "status": "matched",
+          "note": "₹78,110 from KAVERI STEEL arrived on 21 Dec, the day after this reply."
+        },
+        "conflictNote": "Earlier reply (12 Dec) asked for a credit note for damaged coils."
+      },
+      "resolution": null,
+      "draft": {
+        "to": "Anitha Rao <accounts.kaveri@example.com>",
+        "subject": "Re: INV-103 – payment received",
+        "body": "Dear Anitha Rao,\n\nThank you. We've received Rs 78,110 and it settles INV-103 in full.\n\nYou mentioned earlier that 2 of the 10 coils were damaged. Would you like us to keep that claim open for a credit note, or was the payment made after the issue was resolved?\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    {
+      "id": "R-05",
+      "number": 5,
+      "threadId": "patel-packaging::INV-104",
+      "customerId": "patel-packaging",
+      "customerName": "Patel Packaging",
+      "invoiceNos": [
+        "INV-104"
+      ],
+      "receivedAt": "2026-12-11T10:05:00+05:30",
+      "subject": "Re: Payment reminder: INV-104",
+      "body": "Payment done yesterday via NEFT. UTR: HDFCN52026122104471. Please check.",
+      "attachments": [],
+      "intent": "already_paid",
+      "intentLabel": "Already paid",
+      "band": "clear",
+      "conflict": false,
+      "state": "auto_closed",
+      "gist": "Paid yesterday by NEFT; UTR matches TXN90002.",
+      "reading": {
+        "claimedAmount": 130280,
+        "claimedDate": "2026-12-10",
+        "claimedDateBasis": "'Yesterday' = 10 Dec, the day before the reply.",
+        "reference": "HDFCN52026122104471",
+        "referenceType": "UTR",
+        "bankMatch": {
+          "txnId": "TXN90002",
+          "status": "matched",
+          "note": "UTR HDFCN52026122104471 in the reply appears in the bank narration (10 Dec)."
+        }
+      },
+      "resolution": {
+        "type": "closed_by_match",
+        "txnId": "TXN90002",
+        "closedAt": "2026-12-11T10:20:00+05:30",
+        "note": "UTR matched TXN90002; INV-104 closed."
+      },
+      "draft": null
+    },
+    {
+      "id": "R-06",
+      "number": 6,
+      "threadId": "patel-packaging::INV-105",
+      "customerId": "patel-packaging",
+      "customerName": "Patel Packaging",
+      "invoiceNos": [
+        "INV-105"
+      ],
+      "receivedAt": "2026-12-11T10:12:00+05:30",
+      "subject": "Re: Payment reminder: INV-105",
+      "body": "Can you resend the invoice copy? We can't find it in our system.",
+      "attachments": [],
+      "intent": "request",
+      "intentLabel": "Request",
+      "band": "clear",
+      "conflict": false,
+      "state": "auto_closed",
+      "gist": "Asks for a copy of INV-105.",
+      "reading": {
+        "requestType": "resend_invoice",
+        "document": "Invoice copy · INV-105 (₹31,710)",
+        "autoAllowed": true,
+        "note": "I sent the invoice copy on 12 Dec under Act-and-tell. INV-105 was paid on 16 Dec."
+      },
+      "resolution": {
+        "type": "closed_by_match",
+        "txnId": "TXN90013",
+        "closedAt": "2026-12-16T11:30:00+05:30",
+        "note": "Invoice copy sent 12 Dec; INV-105 paid 16 Dec (TXN90013)."
+      },
+      "draft": null
+    },
+    {
+      "id": "R-07",
+      "number": 7,
+      "threadId": "deccan-agro-exports::INV-106",
+      "customerId": "deccan-agro-exports",
+      "customerName": "Deccan Agro Exports",
+      "invoiceNos": [
+        "INV-106"
+      ],
+      "receivedAt": "2026-12-09T16:40:00+05:30",
+      "subject": "Re: Payment reminder: INV-106",
+      "body": "The rate on INV-106 does not match our PO. PO says Rs 48/kg, invoice is at Rs 52/kg. Please send a revised invoice.",
+      "attachments": [],
+      "intent": "dispute",
+      "intentLabel": "Dispute",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "PO rate ₹48/kg vs invoice ₹52/kg; wants a revised invoice.",
+      "reading": {
+        "disputeType": "pricing_po_mismatch",
+        "disputeTypeLabel": "Pricing or PO mismatch",
+        "whatTheySay": "The rate on INV-106 doesn't match their PO: PO says ₹48/kg, the invoice says ₹52/kg. They want a revised invoice.",
+        "amountDisputed": 78730,
+        "amountNote": "Whole invoice in question. If the whole invoice is at ₹52/kg, a revised invoice at ₹48/kg would be about ₹72,674 (a reduction of about ₹6,055). Confirm the quantity on the invoice first.",
+        "theyAskFor": "Revised invoice at the PO rate.",
+        "suggestedNextStep": "Check the PO copy; if it matches their reading, send a revised invoice.",
+        "owner": "Meera",
+        "outlookTreatment": "open_dispute"
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-08",
+      "number": 8,
+      "threadId": "deccan-agro-exports::INV-107",
+      "customerId": "deccan-agro-exports",
+      "customerName": "Deccan Agro Exports",
+      "invoiceNos": [
+        "INV-107"
+      ],
+      "receivedAt": "2026-12-20T12:30:00+05:30",
+      "subject": "Re: Payment reminder: INV-107",
+      "body": "We'll pay Rs 20,000 this Friday and the rest by mid-January.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "₹20,000 on Fri 25 Dec; balance ₹18,470 by mid-January.",
+      "reading": {
+        "summary": "₹20,000 on Fri 25 Dec 2026; balance ₹18,470 by mid-January (assumed 15 Jan 2027).",
+        "promiseIds": [
+          "P3",
+          "P4"
+        ],
+        "basis": "'This Friday' from a 20 Dec email → Fri 25 Dec 2026. 'Mid-January' → 15 Jan 2027 (assumed).",
+        "note": "I think the ₹20,000 credit received on 16 Dec (narration 'ADVANCE') is this first installment, paid early. It's waiting in Payments."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-09",
+      "number": 9,
+      "threadId": "mehta-logistics::INV-108",
+      "customerId": "mehta-logistics",
+      "customerName": "Mehta Logistics",
+      "invoiceNos": [
+        "INV-108"
+      ],
+      "receivedAt": "2026-12-15T09:40:00+05:30",
+      "subject": "Re: Payment reminder: INV-108",
+      "body": "Thanks for the reminder. Forwarding to our finance team.",
+      "attachments": [],
+      "intent": "acknowledgement",
+      "intentLabel": "Acknowledgement",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "Forwarded to their finance team. No date promised.",
+      "reading": {
+        "subtype": "ack",
+        "waitDays": 3,
+        "note": "Forwarded to finance. No date or amount promised. Wait 3 days before following up."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-10",
+      "number": 10,
+      "threadId": "mehta-logistics::INV-108",
+      "customerId": "mehta-logistics",
+      "customerName": "Mehta Logistics",
+      "invoiceNos": [
+        "INV-108"
+      ],
+      "receivedAt": "2026-12-21T14:15:00+05:30",
+      "subject": "Re: Payment reminder: INV-108",
+      "body": "I am out of office until 2nd January with limited access to email.",
+      "attachments": [],
+      "intent": "out_of_office",
+      "intentLabel": "Out of office",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "Out of office until 2 Jan 2027.",
+      "reading": {
+        "subtype": "ooo",
+        "returnDate": "2027-01-02",
+        "until": "2027-01-02",
+        "note": "Sequence paused until 2 Jan 2027. Priya also has a broken promise of ₹50,000 (due 15 Dec) — see the nudge draft."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-11",
+      "number": 11,
+      "threadId": "shree-balaji-polymers::INV-109,INV-110,INV-111",
+      "customerId": "shree-balaji-polymers",
+      "customerName": "Shree Balaji Polymers",
+      "invoiceNos": [
+        "INV-109",
+        "INV-110",
+        "INV-111"
+      ],
+      "receivedAt": "2026-12-14T11:00:00+05:30",
+      "subject": "Re: Payment reminder: INV-109",
+      "body": "Sir, all three invoices are approved. Payment will be done in next payment run on 5th Jan.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "call",
+      "conflict": true,
+      "state": "needs_review",
+      "gist": "All three invoices approved; payment run on 5 Jan 2027.",
+      "reading": {
+        "summary": "All three invoices approved; ₹9,55,330 in the 5 Jan 2027 payment run.",
+        "promiseIds": [
+          "P5"
+        ],
+        "basis": "Stated date: '5th Jan' → 5 Jan 2027.",
+        "conflictNote": "₹1,26,100 arrived on 11 Dec — exactly INV-110. Confirm whether INV-110 is already paid."
+      },
+      "resolution": null,
+      "draft": {
+        "to": "Manoj Agarwal <accounts.balajipoly@example.com>",
+        "subject": "Re: Payment received on 11 Dec",
+        "body": "Dear Manoj Agarwal,\n\nThank you for confirming the 5 Jan payment run for INV-109, INV-110 and INV-111. We also received Rs 1,26,100 on 11 Dec, which matches INV-110 exactly. Could you confirm whether that credit is for INV-110, so we don't collect it twice?\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    {
+      "id": "R-12",
+      "number": 12,
+      "threadId": "coastal-cold-chain::INV-112",
+      "customerId": "coastal-cold-chain",
+      "customerName": "Coastal Cold Chain",
+      "invoiceNos": [
+        "INV-112"
+      ],
+      "receivedAt": "2026-11-19T10:15:00+05:30",
+      "subject": "Re: Payment reminder: INV-112",
+      "body": "This was paid on 18 Nov itself. Attaching screenshot.",
+      "attachments": [
+        {
+          "id": "ATT-01",
+          "filename": "payment-screenshot.png",
+          "mime": "image/png",
+          "sizeKb": 240,
+          "kind": "placeholder-screenshot"
+        }
+      ],
+      "intent": "already_paid",
+      "intentLabel": "Already paid",
+      "band": "clear",
+      "conflict": false,
+      "state": "auto_closed",
+      "gist": "Says paid on 18 Nov; screenshot attached. Credit came 17 Dec.",
+      "reading": {
+        "claimedAmount": 90960,
+        "claimedDate": "2026-11-18",
+        "claimedDateBasis": "'Paid on 18 Nov itself'.",
+        "reference": null,
+        "referenceType": null,
+        "bankMatch": {
+          "txnId": "TXN90015",
+          "status": "matched",
+          "note": "Credit arrived 17 Dec — 29 days after the claimed date."
+        }
+      },
+      "resolution": {
+        "type": "closed_by_match",
+        "txnId": "TXN90015",
+        "closedAt": "2026-12-17T12:10:00+05:30",
+        "note": "Credit TXN90015 arrived 17 Dec and closed INV-112."
+      },
+      "draft": null
+    },
+    {
+      "id": "R-13",
+      "number": 13,
+      "threadId": "coastal-cold-chain::INV-113",
+      "customerId": "coastal-cold-chain",
+      "customerName": "Coastal Cold Chain",
+      "invoiceNos": [
+        "INV-113"
+      ],
+      "receivedAt": "2026-12-04T15:30:00+05:30",
+      "subject": "Re: Payment reminder: INV-113",
+      "body": "Temperature logs show the reefer was above -18°C for 6 hours during transit. We are holding payment until this is resolved.",
+      "attachments": [],
+      "intent": "dispute",
+      "intentLabel": "Dispute",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "Reefer above −18 °C for 6 hours; holding payment on INV-113.",
+      "reading": {
+        "disputeType": "temperature_breach",
+        "disputeTypeLabel": "Temperature breach in transit",
+        "whatTheySay": "Temperature logs show the reefer was above −18 °C for 6 hours during transit. They are holding payment until it is resolved.",
+        "amountDisputed": 400050,
+        "amountNote": "Whole invoice held.",
+        "theyAskFor": "Resolution of the temperature issue before payment.",
+        "suggestedNextStep": "Get the temperature logs from ops and reply with what happened.",
+        "owner": "Ops",
+        "outlookTreatment": "open_dispute"
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-14",
+      "number": 14,
+      "threadId": "sai-krishna-textiles::INV-114",
+      "customerId": "sai-krishna-textiles",
+      "customerName": "Sai Krishna Textiles",
+      "invoiceNos": [
+        "INV-114"
+      ],
+      "receivedAt": "2026-12-11T12:10:00+05:30",
+      "subject": "Re: Payment reminder: INV-114",
+      "body": "Payment kal tak ho jayega. Sorry for the delay.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "clear",
+      "conflict": false,
+      "state": "auto_closed",
+      "gist": "'Kal tak' = by tomorrow (12 Dec). Kept late on 13 Dec.",
+      "reading": {
+        "summary": "₹5,05,760 by tomorrow.",
+        "promiseIds": [
+          "P21"
+        ],
+        "basis": "'Kal' means 'tomorrow' in Hindi/Urdu. Reply received 11 Dec → promised for 12 Dec 2026.",
+        "translation": "'Payment kal tak ho jayega' = 'Payment will be done by tomorrow.'",
+        "note": "Paid 13 Dec (TXN90007) — one day after the promised date."
+      },
+      "resolution": {
+        "type": "closed_by_match",
+        "txnId": "TXN90007",
+        "closedAt": "2026-12-13T10:25:00+05:30",
+        "note": "Paid 13 Dec (TXN90007) — promise kept late by one day."
+      },
+      "draft": null
+    },
+    {
+      "id": "R-15",
+      "number": 15,
+      "threadId": "sai-krishna-textiles::INV-115",
+      "customerId": "sai-krishna-textiles",
+      "customerName": "Sai Krishna Textiles",
+      "invoiceNos": [
+        "INV-115"
+      ],
+      "receivedAt": "2026-12-17T11:45:00+05:30",
+      "subject": "Re: Payment reminder: INV-115",
+      "body": "Please send this to our new AP email: payables@saikrishnatex.example.com. The old one is not monitored.",
+      "attachments": [],
+      "intent": "request",
+      "intentLabel": "Request",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "New AP email: payables@saikrishnatex.example.com. Old one not monitored.",
+      "reading": {
+        "requestType": "contact_change",
+        "autoAllowed": false,
+        "newContact": {
+          "name": "Accounts Payable team",
+          "email": "payables@saikrishnatex.example.com",
+          "role": "ap"
+        },
+        "oldContactNote": "Old address ap.saikrishnatex@example.com is not monitored.",
+        "note": "Updating a contact needs your OK. After the update I'll resend the last reminder to the new address."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-16",
+      "number": 16,
+      "threadId": "vardhman-auto-components::INV-116",
+      "customerId": "vardhman-auto-components",
+      "customerName": "Vardhman Auto Components",
+      "invoiceNos": [
+        "INV-116"
+      ],
+      "receivedAt": "2026-10-30T16:20:00+05:30",
+      "subject": "Re: Payment reminder: INV-116",
+      "body": "This invoice is not on our books. We never received the GRN for this delivery. Please share the signed delivery challan.",
+      "attachments": [],
+      "intent": "dispute",
+      "intentLabel": "Dispute",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "Not on their books; no GRN. Wants the signed delivery challan.",
+      "reading": {
+        "disputeType": "no_grn_delivery_proof",
+        "disputeTypeLabel": "No GRN or proof of delivery",
+        "whatTheySay": "The invoice is not on their books. They never received the GRN for this delivery and want the signed delivery challan.",
+        "amountDisputed": 509820,
+        "amountNote": "Whole invoice.",
+        "theyAskFor": "Signed delivery challan / GRN.",
+        "suggestedNextStep": "Share the signed delivery challan from dispatch records.",
+        "owner": "Dispatch",
+        "outlookTreatment": "open_dispute"
+      },
+      "resolution": null,
+      "draft": {
+        "to": "Gurpreet Singh <payables.vardhmanauto@example.com>",
+        "subject": "Re: INV-116 – delivery challan",
+        "body": "Dear Gurpreet Singh,\n\nThank you for flagging this. We're checking the signed delivery challan for INV-116 (Rs 5,09,820) and will share it shortly. If you can send the PO or GRN reference you have, that will help us match it faster.\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    {
+      "id": "R-17",
+      "number": 17,
+      "threadId": "vardhman-auto-components::INV-117",
+      "customerId": "vardhman-auto-components",
+      "customerName": "Vardhman Auto Components",
+      "invoiceNos": [
+        "INV-117"
+      ],
+      "receivedAt": "2026-12-10T09:50:00+05:30",
+      "subject": "Re: Payment reminder: INV-117",
+      "body": "Will be paid on 31st.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "clear",
+      "conflict": false,
+      "state": "auto_closed",
+      "gist": "'Will be paid on 31st' = 31 Dec. Paid early on 15 Dec.",
+      "reading": {
+        "summary": "₹4,92,020 on 31 Dec 2026.",
+        "promiseIds": [
+          "P7"
+        ],
+        "basis": "'On 31st' → 31 Dec 2026.",
+        "note": "I think this refers to INV-117 (₹4,92,020, due 28 Nov). TXN90011 arrived on 15 Dec — kept early."
+      },
+      "resolution": {
+        "type": "closed_by_match",
+        "txnId": "TXN90011",
+        "closedAt": "2026-12-15T11:05:00+05:30",
+        "note": "Paid 15 Dec (TXN90011) — 16 days before the promised date."
+      },
+      "draft": null
+    },
+    {
+      "id": "R-18",
+      "number": 18,
+      "threadId": "vardhman-auto-components::INV-118",
+      "customerId": "vardhman-auto-components",
+      "customerName": "Vardhman Auto Components",
+      "invoiceNos": [
+        "INV-118"
+      ],
+      "receivedAt": "2026-12-15T17:00:00+05:30",
+      "subject": "Re: Payment reminder: INV-118",
+      "body": "Noted.",
+      "attachments": [],
+      "intent": "unclear",
+      "intentLabel": "Not sure",
+      "band": "unsure",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "'Noted.' — not sure if this is an acknowledgement, a promise or a refusal.",
+      "reading": {
+        "options": [
+          {
+            "id": "ack_only",
+            "label": "Acknowledges the reminder only",
+            "recommended": true,
+            "reason": "Short replies like 'Noted.' usually mean they read it.",
+            "consequence": "I'll keep the sequence running and send the final notice for your OK."
+          },
+          {
+            "id": "promise_no_date",
+            "label": "Promises to pay, but gives no date",
+            "recommended": false,
+            "reason": "Possible, but there is no amount or date to record.",
+            "consequence": "I'll draft a one-line reply asking for the payment date and keep reminders paused until they answer."
+          },
+          {
+            "id": "refusal",
+            "label": "Declining to engage",
+            "recommended": false,
+            "reason": "Nothing in the words suggests refusal, but it follows a missed promise.",
+            "consequence": "I'll pause reminders and suggest a phone call."
+          }
+        ],
+        "note": "Gurpreet promised ₹2,09,070 by 19 Dec on a call on 8 Dec — now 3 days late."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-19",
+      "number": 19,
+      "threadId": "ganga-fertilisers::INV-119",
+      "customerId": "ganga-fertilisers",
+      "customerName": "Ganga Fertilisers",
+      "invoiceNos": [
+        "INV-119"
+      ],
+      "receivedAt": "2026-12-15T10:20:00+05:30",
+      "subject": "Re: Payment reminder: INV-119",
+      "body": "We have deducted TDS of 2% and paid the balance Rs 40,670 on 15 Dec.",
+      "attachments": [],
+      "intent": "already_paid",
+      "intentLabel": "Already paid",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "2% TDS (₹830) deducted; paid ₹40,670 on 15 Dec.",
+      "reading": {
+        "claimedAmount": 40670,
+        "claimedDate": "2026-12-15",
+        "claimedDateBasis": "Stated: 'paid ... on 15 Dec'.",
+        "reference": null,
+        "referenceType": null,
+        "taxDeduction": {
+          "type": "TDS",
+          "ratePercent": 2,
+          "amount": 830,
+          "invoiceAmount": 41500
+        },
+        "bankMatch": {
+          "txnId": "TXN90004",
+          "status": "matched",
+          "note": "Bank credit of ₹40,670 is dated 11 Dec, four days before the date they gave. The amount matches to the rupee after 2% TDS of ₹830 on ₹41,500."
+        },
+        "settledPromiseIds": [
+          "P9"
+        ]
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-20",
+      "number": 20,
+      "threadId": "ganga-fertilisers::INV-120",
+      "customerId": "ganga-fertilisers",
+      "customerName": "Ganga Fertilisers",
+      "invoiceNos": [
+        "INV-120"
+      ],
+      "receivedAt": "2026-12-15T10:25:00+05:30",
+      "subject": "Re: Payment reminder: INV-120",
+      "body": "Our MD is travelling. Cheque will be signed once he is back next week.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "call",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "Cheque signed when MD is back next week (week of 28 Dec). Vague.",
+      "reading": {
+        "summary": "Cheque will be signed when their MD returns next week — week of 28 Dec 2026. ₹3,79,700.",
+        "promiseIds": [
+          "P10"
+        ],
+        "basis": "'Next week' from a 15 Dec email → week beginning Mon 28 Dec. No fixed day.",
+        "firmness": "vague",
+        "note": "Vague. I count it as Likely, not Promised, and I'll hold reminders until 4 Jan unless you say otherwise."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-21",
+      "number": 21,
+      "threadId": "nilgiri-tea-estates::INV-121",
+      "customerId": "nilgiri-tea-estates",
+      "customerName": "Nilgiri Tea Estates",
+      "invoiceNos": [
+        "INV-121"
+      ],
+      "receivedAt": "2026-12-12T14:05:00+05:30",
+      "subject": "Re: Payment reminder: INV-121",
+      "body": "Paid Rs 2,00,000 against INV-121 today. Balance will follow by month end.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "₹2,00,000 paid today against INV-121; balance ₹1,70,900 by 31 Dec.",
+      "reading": {
+        "summary": "₹2,00,000 paid today (12 Dec) against INV-121; balance ₹1,70,900 by 31 Dec 2026.",
+        "promiseIds": [
+          "P11",
+          "P12"
+        ],
+        "basis": "'Today' = 12 Dec. 'Month end' = 31 Dec 2026.",
+        "note": "The ₹2,00,000 credit received on 12 Dec (TXN90005) matches the first part and is waiting in Payments."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-22",
+      "number": 22,
+      "threadId": "nilgiri-tea-estates::INV-122",
+      "customerId": "nilgiri-tea-estates",
+      "customerName": "Nilgiri Tea Estates",
+      "invoiceNos": [
+        "INV-122"
+      ],
+      "receivedAt": "2026-12-18T16:30:00+05:30",
+      "subject": "Re: Payment reminder: INV-122",
+      "body": "Who is this? Please stop emailing this address.",
+      "attachments": [],
+      "intent": "stop",
+      "intentLabel": "Wrong contact",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "'Who is this? Please stop emailing this address.'",
+      "reading": {
+        "subtype": "wrong_contact_stop",
+        "contactEmail": "finance.nilgiritea@example.com",
+        "affectedInvoices": [
+          "INV-121",
+          "INV-122"
+        ],
+        "note": "They asked us to stop emailing this address. I'll pause emails to it and need a working contact from you."
+      },
+      "resolution": null,
+      "draft": {
+        "to": "Arun Menon <finance.nilgiritea@example.com>",
+        "subject": "Re: Our emails to this address",
+        "body": "Dear Arun Menon,\n\nApologies for the trouble. We've stopped sending emails to this address. Could you confirm the right contact for invoices INV-121 and INV-122? We'll update our records straight away.\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    {
+      "id": "R-23",
+      "number": 23,
+      "threadId": "indus-pharma-distributors::INV-123",
+      "customerId": "indus-pharma-distributors",
+      "customerName": "Indus Pharma Distributors",
+      "invoiceNos": [
+        "INV-123"
+      ],
+      "receivedAt": "2026-12-21T11:10:00+05:30",
+      "subject": "Re: Payment reminder: INV-123",
+      "body": "Short shipment. We ordered 500 units and received 460. Please correct the invoice to 460 units.",
+      "attachments": [],
+      "intent": "dispute",
+      "intentLabel": "Dispute",
+      "band": "call",
+      "conflict": true,
+      "state": "needs_review",
+      "gist": "Short shipment: 460 of 500 units. Wants the invoice corrected to 460 units.",
+      "reading": {
+        "disputeType": "short_shipment",
+        "disputeTypeLabel": "Short shipment",
+        "whatTheySay": "They ordered 500 units and received 460. They want the invoice corrected to 460 units.",
+        "amountDisputed": 4320.8,
+        "amountNote": "₹54,010 ÷ 500 = ₹108.02 per unit. 460 units = ₹49,689.20. Reduction requested: ₹4,320.80.",
+        "theyAskFor": "Revised invoice for 460 units (₹49,689.20).",
+        "suggestedNextStep": "Confirm the short shipment with dispatch before revising the invoice.",
+        "owner": "Dispatch",
+        "conflictNote": "Indus paid INV-123 in full (₹54,010) on 21 Dec, the same day as this email.",
+        "outlookTreatment": "likely_settled_by_payment"
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-24",
+      "number": 24,
+      "threadId": "indus-pharma-distributors::INV-124",
+      "customerId": "indus-pharma-distributors",
+      "customerName": "Indus Pharma Distributors",
+      "invoiceNos": [
+        "INV-124"
+      ],
+      "receivedAt": "2026-12-11T15:00:00+05:30",
+      "subject": "Re: Payment reminder: INV-124",
+      "body": "Payment processed. Should reflect in 2-3 working days.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "clear",
+      "conflict": false,
+      "state": "auto_closed",
+      "gist": "Payment processed; should reflect in 2–3 working days. Arrived 14 Dec.",
+      "reading": {
+        "summary": "Payment processed; should reflect in 2–3 working days (by about 17 Dec). ₹61,530.",
+        "promiseIds": [
+          "P13"
+        ],
+        "basis": "'2–3 working days' from 11 Dec → 15–16 Dec; I assumed 17 Dec to be safe.",
+        "note": "Credit arrived 14 Dec (TXN90008) — kept early."
+      },
+      "resolution": {
+        "type": "closed_by_match",
+        "txnId": "TXN90008",
+        "closedAt": "2026-12-14T10:35:00+05:30",
+        "note": "Paid 14 Dec (TXN90008)."
+      },
+      "draft": null
+    },
+    {
+      "id": "R-25",
+      "number": 25,
+      "threadId": "indus-pharma-distributors::INV-125",
+      "customerId": "indus-pharma-distributors",
+      "customerName": "Indus Pharma Distributors",
+      "invoiceNos": [
+        "INV-125"
+      ],
+      "receivedAt": "2026-12-20T11:20:00+05:30",
+      "subject": "Re: Payment reminder: INV-125",
+      "body": "Can we get 15 more days on this one? Cash flow is tight this month.",
+      "attachments": [],
+      "intent": "request",
+      "intentLabel": "Request",
+      "band": "call",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "Asks for 15 more days: cash flow is tight.",
+      "reading": {
+        "requestType": "extension_request",
+        "daysRequested": 15,
+        "currentDueDate": "2026-11-21",
+        "proposedNewDate": "2027-01-06",
+        "amount": 97880,
+        "reason": "Cash flow is tight this month.",
+        "proposalBasis": "INV-125 was due 21 Nov, so '15 more days' can't run from the due date. I read it as 15 days from today → Wed 6 Jan 2027.",
+        "note": "Approving pauses reminders to 6 Jan 2027 and moves ₹97,880 out of the December outlook."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-26",
+      "number": 26,
+      "threadId": "konkan-seafoods::INV-126",
+      "customerId": "konkan-seafoods",
+      "customerName": "Konkan Seafoods",
+      "invoiceNos": [
+        "INV-126"
+      ],
+      "receivedAt": "2026-11-27T12:00:00+05:30",
+      "subject": "Re: Payment reminder: INV-126",
+      "body": "We will pay once our buyer in Dubai pays us. Expecting that in January.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "call",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "Will pay once their Dubai buyer pays; expecting January. No date.",
+      "reading": {
+        "summary": "Will pay once their buyer in Dubai pays; expecting that in January. No date. ₹5,95,500.",
+        "promiseIds": [
+          "P14"
+        ],
+        "firmness": "conditional",
+        "conditions": "Customer's buyer in Dubai remits.",
+        "basis": "No specific date given.",
+        "note": "Conditional. Not counted in December or January promises. Rule R7: no final notice for Konkan."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-27",
+      "number": 27,
+      "threadId": "konkan-seafoods::INV-127",
+      "customerId": "konkan-seafoods",
+      "customerName": "Konkan Seafoods",
+      "invoiceNos": [
+        "INV-127"
+      ],
+      "receivedAt": "2026-12-18T10:05:00+05:30",
+      "subject": "Re: Payment reminder: INV-127",
+      "body": "Ok",
+      "attachments": [],
+      "intent": "unclear",
+      "intentLabel": "Not sure",
+      "band": "unsure",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "'Ok' — could be agreeing to pay, acknowledging, or brushing us off.",
+      "reading": {
+        "options": [
+          {
+            "id": "agrees_no_date",
+            "label": "Agrees to pay, but no date",
+            "recommended": true,
+            "reason": "'Ok' after a follow-up often means yes. There's no date or amount to hold them to.",
+            "consequence": "I'll ask when they'll pay and set a soft follow-up for 28 Dec."
+          },
+          {
+            "id": "ack_only",
+            "label": "Acknowledges the reminder only",
+            "recommended": false,
+            "reason": "They may just be confirming they received it.",
+            "consequence": "I'll keep the sequence running and check in on 28 Dec."
+          },
+          {
+            "id": "annoyed",
+            "label": "Annoyed or refusing",
+            "recommended": false,
+            "reason": "Short replies can also mean irritation, but there's no clear signal here.",
+            "consequence": "I'll pause reminders and flag INV-126 and INV-127 for a call."
+          }
+        ]
+      },
+      "resolution": null,
+      "draft": {
+        "to": "Vinayak Sawant <accounts.konkansea@example.com>",
+        "subject": "Re: INV-127 – expected payment date",
+        "body": "Dear Vinayak Sawant,\n\nThank you for your reply. Could you share the expected payment date for INV-127 (Rs 4,74,070)? We'll note it on our side and follow up only if we don't hear back.\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    {
+      "id": "R-28",
+      "number": 28,
+      "threadId": "rajdhani-electricals::INV-128",
+      "customerId": "rajdhani-electricals",
+      "customerName": "Rajdhani Electricals",
+      "invoiceNos": [
+        "INV-128"
+      ],
+      "receivedAt": "2026-12-09T14:40:00+05:30",
+      "subject": "Re: Payment reminder: INV-128",
+      "body": "Paid. UTR ICICR52026120998812.",
+      "attachments": [],
+      "intent": "already_paid",
+      "intentLabel": "Already paid",
+      "band": "clear",
+      "conflict": false,
+      "state": "auto_closed",
+      "gist": "Paid; UTR ICICR52026120998812. Matches TXN90001.",
+      "reading": {
+        "claimedAmount": 51140,
+        "claimedDate": "2026-12-09",
+        "claimedDateBasis": "Reply received same day as credit.",
+        "reference": "ICICR52026120998812",
+        "referenceType": "UTR",
+        "bankMatch": {
+          "txnId": "TXN90001",
+          "status": "matched",
+          "note": "Bank narration says 'RAJDHANI ELECTRICALS-INV 128'. The bank feed has no reference column, so the UTR itself isn't cross-checked."
+        },
+        "settledPromiseIds": [
+          "P15"
+        ]
+      },
+      "resolution": {
+        "type": "closed_by_match",
+        "txnId": "TXN90001",
+        "closedAt": "2026-12-09T15:00:00+05:30",
+        "note": "Matched TXN90001 (narration INV 128); INV-128 closed."
+      },
+      "draft": null
+    },
+    {
+      "id": "R-29",
+      "number": 29,
+      "threadId": "rajdhani-electricals::INV-129",
+      "customerId": "rajdhani-electricals",
+      "customerName": "Rajdhani Electricals",
+      "invoiceNos": [
+        "INV-129"
+      ],
+      "receivedAt": "2026-12-18T12:15:00+05:30",
+      "subject": "Re: Payment reminder: INV-129",
+      "body": "Please talk to Mr. Verma for this, he handles payments now. His number is 98xxxxxx21.",
+      "attachments": [],
+      "intent": "request",
+      "intentLabel": "Request",
+      "band": "call",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "Mr. Verma handles payments now; phone 98xxxxxx21. No email given.",
+      "reading": {
+        "requestType": "contact_change",
+        "autoAllowed": false,
+        "newContact": {
+          "name": "Mr. Verma",
+          "email": null,
+          "phone": "98xxxxxx21",
+          "role": "payments"
+        },
+        "note": "Mr. Verma handles payments now. No email was given. Options: add him as a contact with phone only, create a call task, or keep emailing Sanjay Gupta."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-30",
+      "number": 30,
+      "threadId": "mysore-spices-co::INV-130",
+      "customerId": "mysore-spices-co",
+      "customerName": "Mysore Spices Co",
+      "invoiceNos": [
+        "INV-130"
+      ],
+      "receivedAt": "2026-12-18T10:50:00+05:30",
+      "subject": "Re: Payment reminder: INV-130",
+      "body": "This invoice was already settled against the advance we paid in October. Please check your ledger.",
+      "attachments": [],
+      "intent": "already_paid",
+      "intentLabel": "Already paid",
+      "band": "call",
+      "conflict": true,
+      "state": "needs_review",
+      "gist": "Says INV-130 was settled by an October advance. No advance on record.",
+      "reading": {
+        "claimedAmount": 103260,
+        "claimedDate": null,
+        "claimedDateBasis": "Claims an advance paid in October; no date.",
+        "reference": null,
+        "referenceType": null,
+        "bankMatch": {
+          "txnId": "TXN90014",
+          "status": "matched",
+          "note": "Exact amount arrived 17 Dec. The ledger shows no advance from Mysore Spices, so don't treat it as settled twice."
+        },
+        "conflictNote": "No October advance exists in your ledger."
+      },
+      "resolution": null,
+      "draft": {
+        "to": "Kavya Shetty <finance.mysorespices@example.com>",
+        "subject": "Re: INV-130 – advance reference",
+        "body": "Dear Kavya Shetty,\n\nThank you for your note. We don't have an October advance recorded against Mysore Spices Co. A credit of Rs 1,03,260 arrived on 17 Dec, which matches INV-130. Could you share the advance reference or UTR so we can check our ledger?\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    {
+      "id": "R-31",
+      "number": 31,
+      "threadId": "mysore-spices-co::INV-131",
+      "customerId": "mysore-spices-co",
+      "customerName": "Mysore Spices Co",
+      "invoiceNos": [
+        "INV-131"
+      ],
+      "receivedAt": "2026-12-18T10:55:00+05:30",
+      "subject": "Re: Payment reminder: INV-131",
+      "body": "Will pay on 2nd Jan for sure.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "₹2,79,770 on 2 Jan 2027, 'for sure'.",
+      "reading": {
+        "summary": "₹2,79,770 on 2 Jan 2027.",
+        "promiseIds": [
+          "P16"
+        ],
+        "basis": "Stated date: 'on 2nd Jan for sure' → 2 Jan 2027."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-32",
+      "number": 32,
+      "threadId": "trident-hardware-mart::INV-132,INV-133,INV-134",
+      "customerId": "trident-hardware-mart",
+      "customerName": "Trident Hardware Mart",
+      "invoiceNos": [
+        "INV-132",
+        "INV-133",
+        "INV-134"
+      ],
+      "receivedAt": "2026-12-12T15:20:00+05:30",
+      "subject": "Re: Payment reminder: INV-132",
+      "body": "Hi team, we have released Rs 1,67,610 today. Remaining by end of January.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "Released ₹1,67,610 today; remaining by end of January.",
+      "reading": {
+        "summary": "₹1,67,610 released on 12 Dec; balance ₹5,84,590 by end of January (31 Jan 2027).",
+        "promiseIds": [
+          "P17",
+          "P18"
+        ],
+        "basis": "'Today' = 12 Dec. 'End of January' → 31 Jan 2027.",
+        "note": "₹1,67,610 arrived on 12 Dec (TXN90006) and is waiting in Payments. It equals INV-133 + INV-134 exactly, though the email says 'all three invoices'."
+      },
+      "resolution": null,
+      "draft": {
+        "to": "Imran Shaikh <trident.hardware@example.com>",
+        "subject": "Re: Payment of Rs 1,67,610 – allocation",
+        "body": "Dear Imran Shaikh,\n\nThank you for the payment of Rs 1,67,610. We've applied it to INV-133 and INV-134, which closes both. The balance on INV-132 is Rs 5,84,590, which we've noted for the end of January — please confirm that works.\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    {
+      "id": "R-33",
+      "number": 33,
+      "threadId": "bharat-glass-industries::INV-135",
+      "customerId": "bharat-glass-industries",
+      "customerName": "Bharat Glass Industries",
+      "invoiceNos": [
+        "INV-135"
+      ],
+      "receivedAt": "2026-12-20T13:10:00+05:30",
+      "subject": "Re: Payment reminder: INV-135",
+      "body": "There is a pending credit note of Rs 35,000 from your side for the broken sheets in September. Adjust that and we will pay the balance.",
+      "attachments": [],
+      "intent": "dispute",
+      "intentLabel": "Dispute",
+      "band": "call",
+      "conflict": true,
+      "state": "needs_review",
+      "gist": "₹35,000 credit note pending from September; paid the balance net of it.",
+      "reading": {
+        "disputeType": "pending_credit_note",
+        "disputeTypeLabel": "Pending credit note",
+        "whatTheySay": "There is a pending credit note of ₹35,000 from your side for broken sheets in September. They want it adjusted and will pay the balance.",
+        "amountDisputed": 35000,
+        "amountNote": "Credit note for broken sheets in September.",
+        "theyAskFor": "Adjust the ₹35,000 credit note and pay the balance.",
+        "suggestedNextStep": "Raise the credit note for ₹35,000 (broken sheets, September) or confirm it with your team.",
+        "owner": "Meera",
+        "conflictNote": "₹3,85,180 arrived on 20 Dec with narration 'NET OF CN' = ₹4,20,180 − ₹35,000. No credit note is on record.",
+        "outlookTreatment": "open_dispute_deduction"
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-34",
+      "number": 34,
+      "threadId": "bharat-glass-industries::INV-136",
+      "customerId": "bharat-glass-industries",
+      "customerName": "Bharat Glass Industries",
+      "invoiceNos": [
+        "INV-136"
+      ],
+      "receivedAt": "2026-12-15T16:00:00+05:30",
+      "subject": "Re: Payment reminder: INV-136",
+      "body": "Received your reminder. We will check and revert.",
+      "attachments": [],
+      "intent": "acknowledgement",
+      "intentLabel": "Acknowledgement",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "'Will check and revert.' No date.",
+      "reading": {
+        "subtype": "ack",
+        "waitDays": 3,
+        "note": "No date or amount. Keep the sequence running; follow up in 3 days."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-35",
+      "number": 35,
+      "threadId": "eastern-jute-mills::INV-137",
+      "customerId": "eastern-jute-mills",
+      "customerName": "Eastern Jute Mills",
+      "invoiceNos": [
+        "INV-137"
+      ],
+      "receivedAt": "2026-12-21T09:31:00+05:30",
+      "subject": "Auto-Reply: Re: Following up: INV-137",
+      "body": "Thank you for your email. This is an automated response. Your query has been logged with ticket number EJM-44817.",
+      "attachments": [],
+      "intent": "auto_reply",
+      "intentLabel": "Auto-reply",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "Automated response, ticket EJM-44817. Not a real reply.",
+      "reading": {
+        "subtype": "auto_reply",
+        "ticket": "EJM-44817",
+        "resumeOn": "2026-12-23",
+        "note": "Automated response — not counted as a reply. Pause 2 working days (resume Wed 23 Dec), then continue."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-36",
+      "number": 36,
+      "threadId": "eastern-jute-mills::INV-138",
+      "customerId": "eastern-jute-mills",
+      "customerName": "Eastern Jute Mills",
+      "invoiceNos": [
+        "INV-138"
+      ],
+      "receivedAt": "2026-12-10T11:30:00+05:30",
+      "subject": "Re: Payment reminder: INV-138",
+      "body": "Payment for INV-138 is scheduled for 24th December.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "clear",
+      "conflict": false,
+      "state": "auto_closed",
+      "gist": "Payment scheduled for 24 Dec. Arrived early on 18 Dec.",
+      "reading": {
+        "summary": "₹1,06,300 scheduled for 24 Dec 2026.",
+        "promiseIds": [
+          "P19"
+        ],
+        "basis": "Stated date: 24 December.",
+        "note": "Credit arrived 18 Dec (TXN90017) — kept early."
+      },
+      "resolution": {
+        "type": "closed_by_match",
+        "txnId": "TXN90017",
+        "closedAt": "2026-12-18T10:40:00+05:30",
+        "note": "Paid 18 Dec (TXN90017) — six days before the promised date."
+      },
+      "draft": null
+    },
+    {
+      "id": "R-37",
+      "number": 37,
+      "threadId": "annapurna-foods::INV-139",
+      "customerId": "annapurna-foods",
+      "customerName": "Annapurna Foods",
+      "invoiceNos": [
+        "INV-139"
+      ],
+      "receivedAt": "2026-12-11T10:40:00+05:30",
+      "subject": "Re: Payment reminder: INV-139",
+      "body": "We are disputing the freight charges added on this invoice. Freight was supposed to be on your account as per our agreement.",
+      "attachments": [],
+      "intent": "dispute",
+      "intentLabel": "Dispute",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "Disputing freight charges; says freight is on your account per the agreement.",
+      "reading": {
+        "disputeType": "freight_charges",
+        "disputeTypeLabel": "Freight charges",
+        "whatTheySay": "They are disputing the freight charges added to INV-139. Freight was supposed to be on your account as per the agreement.",
+        "amountDisputed": 415450,
+        "amountNote": "Whole invoice held pending the freight dispute. The freight amount itself isn't stated.",
+        "theyAskFor": "Freight charges removed or credited.",
+        "suggestedNextStep": "Check the agreement to confirm who bears freight before replying.",
+        "owner": "Meera",
+        "outlookTreatment": "open_dispute"
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-38",
+      "number": 38,
+      "threadId": "annapurna-foods::INV-140",
+      "customerId": "annapurna-foods",
+      "customerName": "Annapurna Foods",
+      "invoiceNos": [
+        "INV-140"
+      ],
+      "receivedAt": "2026-12-14T12:00:00+05:30",
+      "subject": "Re: Payment reminder: INV-140",
+      "body": "Sorry for the delay. Paying this week.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "call",
+      "conflict": false,
+      "state": "auto_closed",
+      "gist": "'Paying this week' — vague, week ends Sun 20 Dec. Paid 15 Dec.",
+      "reading": {
+        "summary": "Will pay 'this week' — week ending Sun 20 Dec 2026. ₹2,93,330.",
+        "promiseIds": [
+          "P20"
+        ],
+        "firmness": "vague",
+        "basis": "Reply received 14 Dec (Mon); 'this week' → by Sun 20 Dec.",
+        "note": "Credit arrived 15 Dec (TXN90010) — kept."
+      },
+      "resolution": {
+        "type": "closed_by_match",
+        "txnId": "TXN90010",
+        "closedAt": "2026-12-15T10:15:00+05:30",
+        "note": "Paid 15 Dec (TXN90010)."
+      },
+      "draft": null
+    },
+    {
+      "id": "R-39",
+      "number": 39,
+      "threadId": "annapurna-foods::INV-141",
+      "customerId": "annapurna-foods",
+      "customerName": "Annapurna Foods",
+      "invoiceNos": [
+        "INV-141"
+      ],
+      "receivedAt": "2026-12-21T15:10:00+05:30",
+      "subject": "Re: Payment reminder: INV-141",
+      "body": "Paid.",
+      "attachments": [],
+      "intent": "already_paid",
+      "intentLabel": "Already paid",
+      "band": "call",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "'Paid.' No credit of ₹5,63,460 in the bank yet.",
+      "reading": {
+        "claimedAmount": 563460,
+        "claimedDate": null,
+        "claimedDateBasis": "No date given.",
+        "reference": null,
+        "referenceType": null,
+        "bankMatch": {
+          "txnId": null,
+          "status": "none",
+          "note": "No credit of ₹5,63,460 in the bank feed up to 21 Dec, 11:59 pm."
+        },
+        "watchUntil": "2026-12-24",
+        "note": "I'll keep watching the bank feed for 3 working days. If nothing arrives, I'll ask for the date and UTR."
+      },
+      "resolution": null,
+      "draft": {
+        "to": "Meena Iyer <payables.annapurna@example.com>",
+        "subject": "Re: INV-141 – payment details",
+        "body": "Dear Meena Iyer,\n\nThank you for letting us know. We can't trace the credit for INV-141 (Rs 5,63,460) yet. Could you share the payment date, mode and UTR so we can find it quickly?\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    {
+      "id": "R-40",
+      "number": 40,
+      "threadId": "highway-freight-carriers::INV-142",
+      "customerId": "highway-freight-carriers",
+      "customerName": "Highway Freight Carriers",
+      "invoiceNos": [
+        "INV-142"
+      ],
+      "receivedAt": "2026-12-19T16:20:00+05:30",
+      "subject": "Re: Payment reminder: INV-142",
+      "body": "Unsubscribe",
+      "attachments": [],
+      "intent": "stop",
+      "intentLabel": "Unsubscribe",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "'Unsubscribe' — stop emailing this address.",
+      "reading": {
+        "subtype": "unsubscribe",
+        "contactEmail": "billing.highwayfreight@example.com",
+        "affectedInvoices": [
+          "INV-142",
+          "INV-143"
+        ],
+        "note": "Asked to unsubscribe. Emails to this address are stopped (rule R10: phone only). After the 19 Dec credit is applied, ₹3,02,860 is still open across INV-142 and INV-143."
+      },
+      "resolution": null,
+      "draft": null
+    },
+    {
+      "id": "R-41",
+      "number": 41,
+      "threadId": "highway-freight-carriers::INV-143",
+      "customerId": "highway-freight-carriers",
+      "customerName": "Highway Freight Carriers",
+      "invoiceNos": [
+        "INV-143"
+      ],
+      "receivedAt": "2026-12-10T14:30:00+05:30",
+      "subject": "Re: Payment reminder: INV-143",
+      "body": "We will pay Rs 50,000 on 28th December and close the balance on 10th January.",
+      "attachments": [],
+      "intent": "promise",
+      "intentLabel": "Promise to pay",
+      "band": "clear",
+      "conflict": false,
+      "state": "needs_review",
+      "gist": "₹50,000 on 28 Dec; balance ₹36,610 on 10 Jan 2027.",
+      "reading": {
+        "summary": "₹50,000 on 28 Dec 2026; balance ₹36,610 on 10 Jan 2027.",
+        "promiseIds": [
+          "P22",
+          "P23"
+        ],
+        "basis": "Stated dates: 28 Dec 2026 and 10 Jan 2027.",
+        "note": "₹50,000 arrived on 19 Dec (TXN90018) — nine days early. The promise was made on the INV-143 thread, so I'd apply it there rather than oldest-first."
+      },
+      "resolution": null,
+      "draft": null
+    }
+  ]
+}

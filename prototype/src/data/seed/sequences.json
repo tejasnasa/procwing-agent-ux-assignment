@@ -1,0 +1,118 @@
+{
+  "activeRuns": [
+    {
+      "invoiceNo": "INV-115",
+      "customerId": "sai-krishna-textiles",
+      "playbookId": "standard-3-step",
+      "version": 3,
+      "startedAt": "2026-12-16",
+      "stepsSent": [
+        {
+          "step": 1,
+          "name": "Reminder",
+          "sentAt": "2026-12-16"
+        }
+      ],
+      "status": "on_track",
+      "nextStep": 2,
+      "nextStepName": "Follow-up",
+      "nextSendDate": "2026-12-28",
+      "note": "Reply 15 asks for a new AP email. Next follow-up is held to 28 Dec while the contact update waits for you."
+    },
+    {
+      "invoiceNo": "INV-129",
+      "customerId": "rajdhani-electricals",
+      "playbookId": "standard-3-step",
+      "version": 3,
+      "startedAt": "2026-12-17",
+      "stepsSent": [
+        {
+          "step": 1,
+          "name": "Reminder",
+          "sentAt": "2026-12-17"
+        }
+      ],
+      "status": "on_track",
+      "nextStep": 2,
+      "nextStepName": "Follow-up",
+      "nextSendDate": "2026-12-29",
+      "note": "Reply 29 names Mr. Verma as the payments contact. Follow-up waits until you decide how to reach him."
+    },
+    {
+      "invoiceNo": "INV-118",
+      "customerId": "vardhman-auto-components",
+      "playbookId": "standard-3-step",
+      "version": 3,
+      "startedAt": "2026-12-14",
+      "stepsSent": [
+        {
+          "step": 1,
+          "name": "Reminder",
+          "sentAt": "2026-12-14"
+        },
+        {
+          "step": 2,
+          "name": "Follow-up",
+          "sentAt": "2026-12-17"
+        }
+      ],
+      "status": "awaiting_approval",
+      "nextStep": 3,
+      "nextStepName": "Final notice",
+      "nextSendDate": "2026-12-21",
+      "approvalDueDate": "2026-12-21",
+      "note": "Final notice drafted after the promise of ₹2,09,070 was missed on 19 Dec. Waiting for your OK since Mon 21 Dec."
+    },
+    {
+      "invoiceNo": "INV-136",
+      "customerId": "bharat-glass-industries",
+      "playbookId": "standard-3-step",
+      "version": 3,
+      "startedAt": "2026-12-17",
+      "stepsSent": [
+        {
+          "step": 1,
+          "name": "Reminder",
+          "sentAt": "2026-12-17"
+        },
+        {
+          "step": 2,
+          "name": "Follow-up",
+          "sentAt": "2026-12-21"
+        }
+      ],
+      "status": "awaiting_approval",
+      "nextStep": 3,
+      "nextStepName": "Final notice",
+      "nextSendDate": "2026-12-24",
+      "approvalDueDate": "2026-12-24",
+      "note": "Reply 34 ('will check and revert') was an acknowledgement, so the sequence continues. Final notice due Thu 24 Dec."
+    },
+    {
+      "invoiceNo": "INV-137",
+      "customerId": "eastern-jute-mills",
+      "playbookId": "standard-3-step",
+      "version": 3,
+      "startedAt": "2026-12-17",
+      "stepsSent": [
+        {
+          "step": 1,
+          "name": "Reminder",
+          "sentAt": "2026-12-17"
+        },
+        {
+          "step": 2,
+          "name": "Follow-up",
+          "sentAt": "2026-12-21"
+        }
+      ],
+      "status": "awaiting_approval",
+      "nextStep": 3,
+      "nextStepName": "Final notice",
+      "nextSendDate": "2026-12-24",
+      "approvalDueDate": "2026-12-24",
+      "note": "Auto-reply on 21 Dec (ticket EJM-44817) is not a real reply; 2-working-day pause ends Wed 23 Dec. Final notice due Thu 24 Dec."
+    }
+  ],
+  "derivationRule": "Open invoices not in activeRuns are assigned: stopped (do_not_email contact) > paused_dispute (open dispute flag) > paused_ooo > paused_claimed_paid > paused_payment_review (payment in needs_review) > paused_extension (extension request awaiting decision) > paused_unclear_reply > paused_vague_promise > paused_promise (active firm promise) > on_track. See docs/data-notes.md §5."
+}

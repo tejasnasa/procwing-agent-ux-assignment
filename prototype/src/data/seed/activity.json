@@ -1,0 +1,353 @@
+{
+  "events": [
+    {
+      "id": "A-01",
+      "at": "2026-12-09T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent reminder for INV-113 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-113",
+        "step": "Reminder"
+      }
+    },
+    {
+      "id": "A-02",
+      "at": "2026-12-09T15:10:00+05:30",
+      "actor": "procwing",
+      "type": "payment_applied",
+      "text": "Applied ₹51,140 from Rajdhani Electricals to INV-128.",
+      "refs": {
+        "txnId": "TXN90001",
+        "invoiceNo": "INV-128"
+      }
+    },
+    {
+      "id": "A-03",
+      "at": "2026-12-10T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent follow-up for INV-116 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-116",
+        "step": "Follow-up"
+      }
+    },
+    {
+      "id": "A-04",
+      "at": "2026-12-10T10:30:00+05:30",
+      "actor": "procwing",
+      "type": "payment_applied",
+      "text": "Applied ₹1,30,280 from Patel Packaging to INV-104.",
+      "refs": {
+        "txnId": "TXN90002",
+        "invoiceNo": "INV-104"
+      }
+    },
+    {
+      "id": "A-05",
+      "at": "2026-12-11T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent reminder for INV-125 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-125",
+        "step": "Reminder"
+      }
+    },
+    {
+      "id": "A-06",
+      "at": "2026-12-13T10:20:00+05:30",
+      "actor": "procwing",
+      "type": "payment_applied",
+      "text": "Applied ₹5,05,760 from Sai Krishna Textiles to INV-114.",
+      "refs": {
+        "txnId": "TXN90007",
+        "invoiceNo": "INV-114"
+      }
+    },
+    {
+      "id": "A-07",
+      "at": "2026-12-14T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent reminder for INV-118 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-118",
+        "step": "Reminder"
+      }
+    },
+    {
+      "id": "A-08",
+      "at": "2026-12-14T10:35:00+05:30",
+      "actor": "procwing",
+      "type": "payment_applied",
+      "text": "Applied ₹61,530 from Indus Pharma Distributors to INV-124.",
+      "refs": {
+        "txnId": "TXN90008",
+        "invoiceNo": "INV-124"
+      }
+    },
+    {
+      "id": "A-09",
+      "at": "2026-12-15T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent reminder for INV-131 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-131",
+        "step": "Reminder"
+      }
+    },
+    {
+      "id": "A-10",
+      "at": "2026-12-15T10:15:00+05:30",
+      "actor": "procwing",
+      "type": "payment_applied",
+      "text": "Applied ₹2,93,330 from Annapurna Foods to INV-140.",
+      "refs": {
+        "txnId": "TXN90010",
+        "invoiceNo": "INV-140"
+      }
+    },
+    {
+      "id": "A-11",
+      "at": "2026-12-15T11:05:00+05:30",
+      "actor": "procwing",
+      "type": "payment_applied",
+      "text": "Applied ₹4,92,020 from Vardhman Auto Components to INV-117.",
+      "refs": {
+        "txnId": "TXN90011",
+        "invoiceNo": "INV-117"
+      }
+    },
+    {
+      "id": "A-12",
+      "at": "2026-12-16T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent reminder for INV-120 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-120",
+        "step": "Reminder"
+      }
+    },
+    {
+      "id": "A-13",
+      "at": "2026-12-16T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent reminder for INV-115 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-115",
+        "step": "Reminder"
+      }
+    },
+    {
+      "id": "A-14",
+      "at": "2026-12-16T11:20:00+05:30",
+      "actor": "procwing",
+      "type": "payment_applied",
+      "text": "Applied ₹31,710 from Patel Packaging to INV-105.",
+      "refs": {
+        "txnId": "TXN90013",
+        "invoiceNo": "INV-105"
+      }
+    },
+    {
+      "id": "A-15",
+      "at": "2026-12-17T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent reminder for INV-129 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-129",
+        "step": "Reminder"
+      }
+    },
+    {
+      "id": "A-16",
+      "at": "2026-12-17T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent reminder for INV-136 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-136",
+        "step": "Reminder"
+      }
+    },
+    {
+      "id": "A-17",
+      "at": "2026-12-17T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent reminder for INV-137 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-137",
+        "step": "Reminder"
+      }
+    },
+    {
+      "id": "A-18",
+      "at": "2026-12-17T12:05:00+05:30",
+      "actor": "procwing",
+      "type": "payment_applied",
+      "text": "Applied ₹90,960 from Coastal Cold Chain to INV-112.",
+      "refs": {
+        "txnId": "TXN90015",
+        "invoiceNo": "INV-112"
+      }
+    },
+    {
+      "id": "A-19",
+      "at": "2026-12-18T10:40:00+05:30",
+      "actor": "procwing",
+      "type": "payment_applied",
+      "text": "Applied ₹1,06,300 from Eastern Jute Mills to INV-138.",
+      "refs": {
+        "txnId": "TXN90017",
+        "invoiceNo": "INV-138"
+      }
+    },
+    {
+      "id": "A-20",
+      "at": "2026-12-20T10:40:00+05:30",
+      "actor": "procwing",
+      "type": "payment_applied",
+      "text": "Applied ₹1,74,130 from Sharma Traders to INV-101 and INV-102.",
+      "refs": {
+        "txnId": "TXN90021",
+        "invoiceNo": "INV-101"
+      }
+    },
+    {
+      "id": "A-21",
+      "at": "2026-12-21T09:16:00+05:30",
+      "actor": "procwing",
+      "type": "reply_recorded",
+      "text": "Recorded Kaveri Steel Works' reply on INV-103: 'Already paid, please check your account.'",
+      "refs": {
+        "replyId": "R-04",
+        "invoiceNo": "INV-103"
+      }
+    },
+    {
+      "id": "A-22",
+      "at": "2026-12-21T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent follow-up for INV-120 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-120",
+        "step": "Follow-up"
+      }
+    },
+    {
+      "id": "A-23",
+      "at": "2026-12-21T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent follow-up for INV-136 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-136",
+        "step": "Follow-up"
+      }
+    },
+    {
+      "id": "A-24",
+      "at": "2026-12-21T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent follow-up for INV-137 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-137",
+        "step": "Follow-up"
+      }
+    },
+    {
+      "id": "A-25",
+      "at": "2026-12-21T09:30:00+05:30",
+      "actor": "procwing",
+      "type": "followup_sent",
+      "text": "Sent reminder for INV-108 (Standard 3-step, v3).",
+      "refs": {
+        "invoiceNo": "INV-108",
+        "step": "Reminder"
+      }
+    },
+    {
+      "id": "A-26",
+      "at": "2026-12-21T09:32:00+05:30",
+      "actor": "procwing",
+      "type": "reply_recorded",
+      "text": "Eastern Jute Mills auto-reply on INV-137 (ticket EJM-44817) — not counted as a reply; paused 2 working days.",
+      "refs": {
+        "replyId": "R-35",
+        "invoiceNo": "INV-137"
+      }
+    },
+    {
+      "id": "A-27",
+      "at": "2026-12-21T11:05:00+05:30",
+      "actor": "meera",
+      "type": "rule_learned",
+      "text": "Rule R3 added from your correction: cash deposits and interest credits are not customer payments.",
+      "refs": {
+        "ruleId": "R3"
+      }
+    },
+    {
+      "id": "A-28",
+      "at": "2026-12-21T11:11:00+05:30",
+      "actor": "procwing",
+      "type": "reply_recorded",
+      "text": "Recorded Indus Pharma Distributors' reply on INV-123: short shipment, asks for a 460-unit invoice.",
+      "refs": {
+        "replyId": "R-23",
+        "invoiceNo": "INV-123"
+      }
+    },
+    {
+      "id": "A-29",
+      "at": "2026-12-21T14:16:00+05:30",
+      "actor": "procwing",
+      "type": "reply_recorded",
+      "text": "Recorded Mehta Logistics' out-of-office reply on INV-108: away until 2 Jan 2027.",
+      "refs": {
+        "replyId": "R-10",
+        "invoiceNo": "INV-108"
+      }
+    },
+    {
+      "id": "A-30",
+      "at": "2026-12-21T15:11:00+05:30",
+      "actor": "procwing",
+      "type": "reply_recorded",
+      "text": "Recorded Annapurna Foods' reply on INV-141: 'Paid.' No matching bank credit found yet.",
+      "refs": {
+        "replyId": "R-39",
+        "invoiceNo": "INV-141"
+      }
+    },
+    {
+      "id": "A-31",
+      "at": "2026-12-21T18:05:00+05:30",
+      "actor": "procwing",
+      "type": "suggestion_raised",
+      "text": "Suggestion raised: prefer exact invoice-amount matches before oldest-first?",
+      "refs": {
+        "suggestionId": "SUG-1"
+      }
+    },
+    {
+      "id": "A-32",
+      "at": "2026-12-21T18:06:00+05:30",
+      "actor": "procwing",
+      "type": "suggestion_raised",
+      "text": "Suggestion raised: ask for payment date and UTR when a customer says 'paid'.",
+      "refs": {
+        "suggestionId": "SUG-2"
+      }
+    }
+  ]
+}

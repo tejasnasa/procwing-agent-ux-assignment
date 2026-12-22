@@ -1,0 +1,1553 @@
+{
+  "payments": [
+    {
+      "txnId": "TXN90001",
+      "date": "2026-12-09",
+      "narration": "NEFT CR-ICIC0000123-RAJDHANI ELECTRICALS-INV 128",
+      "amount": 51140,
+      "currency": "INR",
+      "state": "applied",
+      "band": "clear",
+      "conflict": false,
+      "proposedCustomerId": "rajdhani-electricals",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-128 in full",
+          "recommended": true,
+          "summary": "INV-128 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-128",
+              "amount": 51140,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'RAJDHANI ELECTRICALS' matches Rajdhani Electricals",
+          "strength": "strong"
+        },
+        {
+          "signal": "Invoice number in narration",
+          "finding": "Narration includes 'INV 128'",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹51,140 equals INV-128 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Rajdhani's reply (9 Dec) says paid, quoting UTR ICICR52026120998812",
+          "strength": "medium"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": {
+        "by": "procwing",
+        "at": "2026-12-09T15:10:00+05:30",
+        "ruleId": null,
+        "note": "Narration names the customer and the invoice; amount matches exactly.",
+        "allocations": [
+          {
+            "invoiceNo": "INV-128",
+            "amount": 51140,
+            "type": "settlement"
+          }
+        ],
+        "deductions": [],
+        "advance": 0
+      }
+    },
+    {
+      "txnId": "TXN90002",
+      "date": "2026-12-10",
+      "narration": "NEFT CR-HDFC0004521-PATEL PACKAGING PVT LTD-HDFCN52026122104471",
+      "amount": 130280,
+      "currency": "INR",
+      "state": "applied",
+      "band": "clear",
+      "conflict": false,
+      "proposedCustomerId": "patel-packaging",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-104 in full",
+          "recommended": true,
+          "summary": "INV-104 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-104",
+              "amount": 130280,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'PATEL PACKAGING PVT LTD' matches Patel Packaging",
+          "strength": "strong"
+        },
+        {
+          "signal": "UTR",
+          "finding": "UTR HDFCN52026122104471 in the narration matches the UTR in Patel's reply",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹1,30,280 equals INV-104 exactly",
+          "strength": "strong"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": {
+        "by": "procwing",
+        "at": "2026-12-10T10:30:00+05:30",
+        "ruleId": null,
+        "note": "UTR and exact amount.",
+        "allocations": [
+          {
+            "invoiceNo": "INV-104",
+            "amount": 130280,
+            "type": "settlement"
+          }
+        ],
+        "deductions": [],
+        "advance": 0
+      }
+    },
+    {
+      "txnId": "TXN90003",
+      "date": "2026-12-11",
+      "narration": "IMPS/P2A/634512298811/MANOJ AGARWAL/BALAJI",
+      "amount": 126100,
+      "currency": "INR",
+      "state": "needs_review",
+      "band": "call",
+      "conflict": true,
+      "proposedCustomerId": "shree-balaji-polymers",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-110 in full",
+          "recommended": true,
+          "summary": "INV-110 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-110",
+              "amount": 126100,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Contact name",
+          "finding": "Payer 'MANOJ AGARWAL' matches Shree Balaji's contact Manoj Agarwal",
+          "strength": "strong"
+        },
+        {
+          "signal": "Narration",
+          "finding": "'BALAJI' matches the customer's short name",
+          "strength": "medium"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹1,26,100 equals INV-110 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (14 Dec) promises all three invoices in the 5 Jan 2027 run — it doesn't mention this credit",
+          "strength": "negative"
+        },
+        {
+          "signal": "Memory rule",
+          "finding": "R2: Shree Balaji pays from 'MANOJ AGARWAL/BALAJI'",
+          "strength": "medium"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": "₹1,26,100 is exactly INV-110, but on 14 Dec Shree Balaji said all three invoices would be paid in their 5 Jan payment run. Confirm whether this credit settles INV-110 on its own.",
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90004",
+      "date": "2026-12-11",
+      "narration": "NEFT CR-SBIN0007788-GANGA FERTILISERS LTD-DEC PAYMENT",
+      "amount": 40670,
+      "currency": "INR",
+      "state": "needs_review",
+      "band": "call",
+      "conflict": false,
+      "proposedCustomerId": "ganga-fertilisers",
+      "proposals": [
+        {
+          "id": "tds",
+          "label": "Close with 2% TDS · ₹830",
+          "recommended": true,
+          "summary": "INV-119 closes in full. ₹830 is tracked as TDS receivable.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-119",
+              "amount": 40670,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [
+            {
+              "type": "tds",
+              "label": "TDS (2%)",
+              "amount": 830,
+              "status": "approved_now",
+              "note": "2% TDS on ₹41,500. Collect the TDS certificate separately.",
+              "invoiceNo": "INV-119"
+            }
+          ],
+          "advance": 0
+        },
+        {
+          "id": "partial",
+          "label": "Part payment only · no TDS line",
+          "recommended": false,
+          "summary": "INV-119 stays open with ₹830 outstanding until you record the TDS.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-119",
+              "amount": 40670,
+              "type": "partial"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'GANGA FERTILISERS LTD' matches Ganga Fertilisers",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount after TDS",
+          "finding": "₹40,670 = ₹41,500 − 2% TDS (₹830)",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (15 Dec) says 2% TDS was deducted and ₹40,670 paid",
+          "strength": "strong"
+        },
+        {
+          "signal": "Date",
+          "finding": "Bank credit is dated 11 Dec; the customer says paid on 15 Dec",
+          "strength": "weak"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": "The amount matches to the rupee after 2% TDS. The bank date is four days earlier than the date the customer gave, so confirm before closing.",
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90005",
+      "date": "2026-12-12",
+      "narration": "RTGS CR-UTIB0000045-NILGIRI TEA ESTATES P LTD-PART PMT",
+      "amount": 200000,
+      "currency": "INR",
+      "state": "needs_review",
+      "band": "call",
+      "conflict": false,
+      "proposedCustomerId": "nilgiri-tea-estates",
+      "proposals": [
+        {
+          "id": "partial",
+          "label": "Part payment against INV-121",
+          "recommended": true,
+          "summary": "INV-121 becomes Part-paid; ₹1,70,900 stays open, promised by 31 Dec.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-121",
+              "amount": 200000,
+              "type": "partial"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'NILGIRI TEA ESTATES P LTD' matches Nilgiri Tea Estates",
+          "strength": "strong"
+        },
+        {
+          "signal": "Narration",
+          "finding": "'PART PMT' says part payment",
+          "strength": "medium"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (12 Dec): 'Paid Rs 2,00,000 against INV-121 today. Balance will follow by month end.'",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹2,00,000 is part of INV-121 (₹3,70,900); ₹1,70,900 remains",
+          "strength": "strong"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90006",
+      "date": "2026-12-12",
+      "narration": "NEFT CR-KKBK0000960-TRIDENT HW MART-",
+      "amount": 167610,
+      "currency": "INR",
+      "state": "needs_review",
+      "band": "call",
+      "conflict": false,
+      "proposedCustomerId": "trident-hardware-mart",
+      "proposals": [
+        {
+          "id": "exact",
+          "label": "Exact match · INV-133 + INV-134",
+          "recommended": true,
+          "summary": "Closes 2 invoices; INV-132 stays open. Their email also mentioned INV-132, so I'd ask them to confirm.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-133",
+              "amount": 35950,
+              "type": "settlement"
+            },
+            {
+              "invoiceNo": "INV-134",
+              "amount": 131660,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        },
+        {
+          "id": "fifo",
+          "label": "Oldest first · all to INV-132",
+          "recommended": false,
+          "summary": "Closes nothing; INV-133 and INV-134 stay overdue.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-132",
+              "amount": 167610,
+              "type": "partial"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'TRIDENT HW MART' matches Trident Hardware Mart",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹1,67,610 = INV-133 ₹35,950 + INV-134 ₹1,31,660 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (12 Dec): 'we have released Rs 1,67,610 today. Remaining by end of January.'",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "The same reply mentions all three invoices, including INV-132 (₹5,84,590)",
+          "strength": "weak"
+        },
+        {
+          "signal": "Memory rule",
+          "finding": "R1: 'TRIDENT HW' narrations are Trident Hardware Mart",
+          "strength": "medium"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": "The reply mentions all three invoices, but ₹1,67,610 only covers INV-133 and INV-134. Applying it oldest-first would leave both of those overdue.",
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90007",
+      "date": "2026-12-13",
+      "narration": "UPI/CR/634719920014/SKT PVT LTD/payment",
+      "amount": 505760,
+      "currency": "INR",
+      "state": "applied",
+      "band": "clear",
+      "conflict": false,
+      "proposedCustomerId": "sai-krishna-textiles",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-114 in full",
+          "recommended": true,
+          "summary": "INV-114 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-114",
+              "amount": 505760,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Narration",
+          "finding": "'SKT PVT LTD' matches Sai Krishna Textiles' initials",
+          "strength": "medium"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹5,05,760 equals INV-114 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (11 Dec): 'Payment kal tak ho jayega' (payment by tomorrow)",
+          "strength": "strong"
+        },
+        {
+          "signal": "Memory rule",
+          "finding": "R6: for Sai Krishna, 'kal' means tomorrow",
+          "strength": "medium"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": {
+        "by": "procwing",
+        "at": "2026-12-13T10:20:00+05:30",
+        "ruleId": "R6",
+        "note": "Exact amount, initials in narration, and the promised date had just passed.",
+        "allocations": [
+          {
+            "invoiceNo": "INV-114",
+            "amount": 505760,
+            "type": "settlement"
+          }
+        ],
+        "deductions": [],
+        "advance": 0
+      }
+    },
+    {
+      "txnId": "TXN90008",
+      "date": "2026-12-14",
+      "narration": "NEFT CR-HDFC0000331-INDUS PHARMA DIST-INVOICE PAYMENT",
+      "amount": 61530,
+      "currency": "INR",
+      "state": "applied",
+      "band": "clear",
+      "conflict": false,
+      "proposedCustomerId": "indus-pharma-distributors",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-124 in full",
+          "recommended": true,
+          "summary": "INV-124 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-124",
+              "amount": 61530,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'INDUS PHARMA DIST' matches Indus Pharma Distributors",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹61,530 equals INV-124 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (11 Dec): 'Payment processed. Should reflect in 2-3 working days.'",
+          "strength": "strong"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": {
+        "by": "procwing",
+        "at": "2026-12-14T10:35:00+05:30",
+        "ruleId": null,
+        "note": "Exact amount and a matching payment advice.",
+        "allocations": [
+          {
+            "invoiceNo": "INV-124",
+            "amount": 61530,
+            "type": "settlement"
+          }
+        ],
+        "deductions": [],
+        "advance": 0
+      }
+    },
+    {
+      "txnId": "TXN90009",
+      "date": "2026-12-14",
+      "narration": "NEFT CR-BARB0VJANDH-SHREE ENTERPRISES-",
+      "amount": 75000,
+      "currency": "INR",
+      "state": "unidentified",
+      "band": "unsure",
+      "conflict": false,
+      "proposedCustomerId": null,
+      "proposals": [],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'SHREE ENTERPRISES' is not a customer",
+          "strength": "negative"
+        },
+        {
+          "signal": "Name similarity",
+          "finding": "Closest name is Shree Balaji Polymers, but they pay as 'MANOJ AGARWAL/BALAJI'",
+          "strength": "weak"
+        },
+        {
+          "signal": "Amount",
+          "finding": "No invoice or combination of open invoices equals ₹75,000",
+          "strength": "none"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "No customer has mentioned ₹75,000",
+          "strength": "none"
+        }
+      ],
+      "alternatives": [
+        {
+          "customerId": "shree-balaji-polymers",
+          "label": "Shree Balaji Polymers",
+          "reason": "Name similarity only. They pay as MANOJ AGARWAL/BALAJI and no invoice is ₹75,000.",
+          "strength": "weak"
+        }
+      ],
+      "verificationNote": null,
+      "unidentified": {
+        "reason": "unknown_party",
+        "label": "Unknown payer",
+        "suggestedReason": null,
+        "note": "There's no customer called Shree Enterprises."
+      },
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90010",
+      "date": "2026-12-15",
+      "narration": "NEFT CR-ICIC0000456-ANNAPURNA FOODS-INV140",
+      "amount": 293330,
+      "currency": "INR",
+      "state": "applied",
+      "band": "clear",
+      "conflict": false,
+      "proposedCustomerId": "annapurna-foods",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-140 in full",
+          "recommended": true,
+          "summary": "INV-140 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-140",
+              "amount": 293330,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'ANNAPURNA FOODS' matches Annapurna Foods",
+          "strength": "strong"
+        },
+        {
+          "signal": "Invoice number in narration",
+          "finding": "Narration includes 'INV140'",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹2,93,330 equals INV-140 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (14 Dec): 'Sorry for the delay. Paying this week.'",
+          "strength": "strong"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": {
+        "by": "procwing",
+        "at": "2026-12-15T10:15:00+05:30",
+        "ruleId": null,
+        "note": "Exact amount and invoice number in the narration.",
+        "allocations": [
+          {
+            "invoiceNo": "INV-140",
+            "amount": 293330,
+            "type": "settlement"
+          }
+        ],
+        "deductions": [],
+        "advance": 0
+      }
+    },
+    {
+      "txnId": "TXN90011",
+      "date": "2026-12-15",
+      "narration": "RTGS CR-PUNB0123400-VARDHMAN AUTO COMP-NOV BILLS",
+      "amount": 492020,
+      "currency": "INR",
+      "state": "applied",
+      "band": "clear",
+      "conflict": false,
+      "proposedCustomerId": "vardhman-auto-components",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-117 in full",
+          "recommended": true,
+          "summary": "INV-117 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-117",
+              "amount": 492020,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'VARDHMAN AUTO COMP' matches Vardhman Auto Components",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹4,92,020 equals INV-117 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (10 Dec): 'Will be paid on 31st.'",
+          "strength": "strong"
+        },
+        {
+          "signal": "Narration",
+          "finding": "'NOV BILLS' fits INV-117, which was due 28 Nov",
+          "strength": "medium"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": {
+        "by": "procwing",
+        "at": "2026-12-15T11:05:00+05:30",
+        "ruleId": null,
+        "note": "Exact amount and name; arrived 16 days before the promised date.",
+        "allocations": [
+          {
+            "invoiceNo": "INV-117",
+            "amount": 492020,
+            "type": "settlement"
+          }
+        ],
+        "deductions": [],
+        "advance": 0
+      }
+    },
+    {
+      "txnId": "TXN90012",
+      "date": "2026-12-16",
+      "narration": "NEFT CR-YESB0000012-DECCAN AGRO EXPORTS-ADVANCE",
+      "amount": 20000,
+      "currency": "INR",
+      "state": "needs_review",
+      "band": "call",
+      "conflict": false,
+      "proposedCustomerId": "deccan-agro-exports",
+      "proposals": [
+        {
+          "id": "invoice",
+          "label": "Apply to INV-107 (reply evidence)",
+          "recommended": true,
+          "summary": "INV-107 becomes Part-paid; ₹18,470 stays open, promised by 15 Jan 2027. Reply evidence beats the word 'advance'.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-107",
+              "amount": 20000,
+              "type": "partial"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        },
+        {
+          "id": "advance",
+          "label": "Hold as advance on account",
+          "recommended": false,
+          "summary": "No invoice changes. ₹20,000 sits on Deccan's account for a future invoice.",
+          "allocations": [],
+          "deductions": [],
+          "advance": 20000
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'DECCAN AGRO EXPORTS' matches Deccan Agro Exports",
+          "strength": "strong"
+        },
+        {
+          "signal": "Narration",
+          "finding": "'ADVANCE' suggests an on-account credit",
+          "strength": "medium"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (20 Dec): 'We'll pay Rs 20,000 this Friday' — made on the INV-107 thread",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹20,000 is part of INV-107 (₹38,470)",
+          "strength": "medium"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": "The bank called it an ADVANCE. The customer's reply names INV-107 and the same amount, so I'd apply it there — or hold it as an advance if you prefer.",
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90013",
+      "date": "2026-12-16",
+      "narration": "IMPS/P2A/634811122233/HITESH PATEL/",
+      "amount": 31710,
+      "currency": "INR",
+      "state": "applied",
+      "band": "clear",
+      "conflict": false,
+      "proposedCustomerId": "patel-packaging",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-105 in full",
+          "recommended": true,
+          "summary": "INV-105 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-105",
+              "amount": 31710,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Contact name",
+          "finding": "'HITESH PATEL' matches Patel Packaging's contact Hitesh Patel",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹31,710 equals INV-105 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "History",
+          "finding": "Patel Packaging paid INV-104 from the same bank on 10 Dec",
+          "strength": "medium"
+        },
+        {
+          "signal": "Narration",
+          "finding": "No company name in the narration",
+          "strength": "weak"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": {
+        "by": "procwing",
+        "at": "2026-12-16T11:20:00+05:30",
+        "ruleId": null,
+        "note": "Contact name and exact amount.",
+        "allocations": [
+          {
+            "invoiceNo": "INV-105",
+            "amount": 31710,
+            "type": "settlement"
+          }
+        ],
+        "deductions": [],
+        "advance": 0
+      }
+    },
+    {
+      "txnId": "TXN90014",
+      "date": "2026-12-17",
+      "narration": "NEFT CR-CNRB0001122-MYSORE SPICES CO-",
+      "amount": 103260,
+      "currency": "INR",
+      "state": "needs_review",
+      "band": "call",
+      "conflict": true,
+      "proposedCustomerId": "mysore-spices-co",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-130 in full",
+          "recommended": true,
+          "summary": "INV-130 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-130",
+              "amount": 103260,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'MYSORE SPICES CO' matches Mysore Spices Co",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹1,03,260 equals INV-130 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (18 Dec) says INV-130 was settled against an October advance",
+          "strength": "negative"
+        },
+        {
+          "signal": "Ledger",
+          "finding": "No advance from Mysore Spices exists in the ledger",
+          "strength": "negative"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": "Mysore says INV-130 was settled by an October advance, but you have no advance on record — and ₹1,03,260 arrived on 17 Dec, exactly. Confirm the payment and ask for the advance reference.",
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90015",
+      "date": "2026-12-17",
+      "narration": "NEFT CR-HDFC0004521-COASTAL COLD CHAIN-",
+      "amount": 90960,
+      "currency": "INR",
+      "state": "applied",
+      "band": "clear",
+      "conflict": false,
+      "proposedCustomerId": "coastal-cold-chain",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-112 in full",
+          "recommended": true,
+          "summary": "INV-112 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-112",
+              "amount": 90960,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'COASTAL COLD CHAIN' matches Coastal Cold Chain",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹90,960 equals INV-112 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (19 Nov) claimed INV-112 was paid on 18 Nov, with a screenshot",
+          "strength": "medium"
+        },
+        {
+          "signal": "Date",
+          "finding": "Credit arrived 29 days after the claimed date",
+          "strength": "weak"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": {
+        "by": "procwing",
+        "at": "2026-12-17T12:05:00+05:30",
+        "ruleId": null,
+        "note": "Exact amount and name; resolves the customer's earlier 'already paid' claim.",
+        "allocations": [
+          {
+            "invoiceNo": "INV-112",
+            "amount": 90960,
+            "type": "settlement"
+          }
+        ],
+        "deductions": [],
+        "advance": 0
+      }
+    },
+    {
+      "txnId": "TXN90016",
+      "date": "2026-12-18",
+      "narration": "CASH DEPOSIT-BRANCH 0451-",
+      "amount": 35000,
+      "currency": "INR",
+      "state": "unidentified",
+      "band": "unsure",
+      "conflict": false,
+      "proposedCustomerId": null,
+      "proposals": [],
+      "evidence": [
+        {
+          "signal": "Narration",
+          "finding": "'CASH DEPOSIT-BRANCH 0451' has no payer name",
+          "strength": "negative"
+        },
+        {
+          "signal": "Credit type",
+          "finding": "A cash deposit is not a customer transfer",
+          "strength": "negative"
+        },
+        {
+          "signal": "Amount",
+          "finding": "No invoice or pair of invoices equals ₹35,000",
+          "strength": "none"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": {
+        "reason": "not_customer_payment",
+        "label": "Not a customer payment",
+        "suggestedReason": "cash_deposit",
+        "note": "Cash deposit at branch 0451. No payer name and no matching invoice."
+      },
+      "ruleHint": {
+        "ruleId": "R3",
+        "text": "Cash deposits and interest credits are not customer payments."
+      },
+      "applied": null
+    },
+    {
+      "txnId": "TXN90017",
+      "date": "2026-12-18",
+      "narration": "NEFT CR-SBIN0004433-EASTERN JUTE MILLS LTD-INV 138",
+      "amount": 106300,
+      "currency": "INR",
+      "state": "applied",
+      "band": "clear",
+      "conflict": false,
+      "proposedCustomerId": "eastern-jute-mills",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-138 in full",
+          "recommended": true,
+          "summary": "INV-138 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-138",
+              "amount": 106300,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'EASTERN JUTE MILLS LTD' matches Eastern Jute Mills",
+          "strength": "strong"
+        },
+        {
+          "signal": "Invoice number in narration",
+          "finding": "Narration includes 'INV 138'",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹1,06,300 equals INV-138 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (10 Dec): payment scheduled for 24 Dec",
+          "strength": "medium"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": {
+        "by": "procwing",
+        "at": "2026-12-18T10:40:00+05:30",
+        "ruleId": null,
+        "note": "Exact amount and invoice number; arrived 6 days before the promised date.",
+        "allocations": [
+          {
+            "invoiceNo": "INV-138",
+            "amount": 106300,
+            "type": "settlement"
+          }
+        ],
+        "deductions": [],
+        "advance": 0
+      }
+    },
+    {
+      "txnId": "TXN90018",
+      "date": "2026-12-19",
+      "narration": "NEFT CR-UBIN0532101-HIGHWAY FREIGHT CARRIERS-",
+      "amount": 50000,
+      "currency": "INR",
+      "state": "needs_review",
+      "band": "call",
+      "conflict": false,
+      "proposedCustomerId": "highway-freight-carriers",
+      "proposals": [
+        {
+          "id": "inv143",
+          "label": "Apply to INV-143 (reply evidence)",
+          "recommended": true,
+          "summary": "INV-143 becomes Part-paid; ₹36,610 stays open, promised for 10 Jan 2027. INV-142 (₹2,66,250) stays as it is.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-143",
+              "amount": 50000,
+              "type": "partial"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        },
+        {
+          "id": "fifo",
+          "label": "Oldest first · apply to INV-142",
+          "recommended": false,
+          "summary": "INV-142 becomes Part-paid (₹2,16,250 open). INV-143 stays at ₹86,610.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-142",
+              "amount": 50000,
+              "type": "partial"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'HIGHWAY FREIGHT CARRIERS' matches Highway Freight Carriers",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (10 Dec) on INV-143: 'We will pay Rs 50,000 on 28th December and close the balance on 10th January.'",
+          "strength": "strong"
+        },
+        {
+          "signal": "Timing",
+          "finding": "Money arrived 19 Dec — nine days before the promised date",
+          "strength": "medium"
+        },
+        {
+          "signal": "Narration",
+          "finding": "No invoice number or 'part payment' note",
+          "strength": "weak"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": "Their reply promised ₹50,000 on the INV-143 thread. Oldest-first would put it against INV-142 instead. Both are defensible; the reply evidence points to INV-143.",
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90019",
+      "date": "2026-12-19",
+      "narration": "RTGS CR-HDFC0000876-KONKAN SEAFOODS PVT LTD-ON A/C",
+      "amount": 300000,
+      "currency": "INR",
+      "state": "needs_review",
+      "band": "call",
+      "conflict": false,
+      "proposedCustomerId": "konkan-seafoods",
+      "proposals": [
+        {
+          "id": "fifo126",
+          "label": "Oldest first · apply to INV-126",
+          "recommended": true,
+          "summary": "INV-126 becomes Part-paid; ₹2,95,500 stays open. INV-127 (₹4,74,070) is untouched.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-126",
+              "amount": 300000,
+              "type": "partial"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        },
+        {
+          "id": "inv127",
+          "label": "Apply to INV-127 instead",
+          "recommended": false,
+          "summary": "INV-127 becomes Part-paid (₹1,74,070 open). INV-126 stays at ₹5,95,500.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-127",
+              "amount": 300000,
+              "type": "partial"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'KONKAN SEAFOODS PVT LTD' matches Konkan Seafoods",
+          "strength": "strong"
+        },
+        {
+          "signal": "Narration",
+          "finding": "'ON A/C' means the payment is on account, not against a named invoice",
+          "strength": "medium"
+        },
+        {
+          "signal": "Amount",
+          "finding": "No invoice is ₹3,00,000; INV-126 (₹5,95,500, due 26 Nov) is the oldest open invoice",
+          "strength": "medium"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (27 Nov) gives no amount or date",
+          "strength": "weak"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": "Nothing in the narration or replies says which invoice this covers. Oldest-first is the standard choice; you can switch to INV-127 if the customer told you by phone.",
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90020",
+      "date": "2026-12-20",
+      "narration": "NEFT CR-ICIC0000789-BHARAT GLASS IND-NET OF CN",
+      "amount": 385180,
+      "currency": "INR",
+      "state": "needs_review",
+      "band": "call",
+      "conflict": true,
+      "proposedCustomerId": "bharat-glass-industries",
+      "proposals": [
+        {
+          "id": "cn_pending",
+          "label": "Close with ₹35,000 credit note pending",
+          "recommended": true,
+          "summary": "INV-135 closes with ₹35,000 tagged 'deduction pending credit note'. I'll create a task to raise the credit note by Tue 29 Dec.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-135",
+              "amount": 385180,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [
+            {
+              "type": "credit_note",
+              "label": "Credit note (pending)",
+              "amount": 35000,
+              "status": "pending_document",
+              "note": "Broken sheets, September. No credit note on record.",
+              "invoiceNo": "INV-135"
+            }
+          ],
+          "advance": 0
+        },
+        {
+          "id": "partial",
+          "label": "Apply ₹3,85,180 only · leave ₹35,000 open",
+          "recommended": false,
+          "summary": "INV-135 stays Part-paid with ₹35,000 outstanding until the credit note is raised.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-135",
+              "amount": 385180,
+              "type": "partial"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'BHARAT GLASS IND' matches Bharat Glass Industries",
+          "strength": "strong"
+        },
+        {
+          "signal": "Narration",
+          "finding": "'NET OF CN' means net of a credit note",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹4,20,180 − ₹35,000 = ₹3,85,180 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (20 Dec): ₹35,000 credit note pending for broken sheets in September",
+          "strength": "strong"
+        },
+        {
+          "signal": "Ledger",
+          "finding": "No credit note for ₹35,000 exists in the ledger",
+          "strength": "negative"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": "Bharat Glass said they paid 'net of CN' for a ₹35,000 credit note. I can't find that credit note in the ledger.",
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90021",
+      "date": "2026-12-20",
+      "narration": "NEFT CR-SBIN0000011-SHARMA TRADERS-",
+      "amount": 174130,
+      "currency": "INR",
+      "state": "applied",
+      "band": "clear",
+      "conflict": false,
+      "proposedCustomerId": "sharma-traders",
+      "proposals": [
+        {
+          "id": "sum",
+          "label": "INV-101 + INV-102 in full",
+          "recommended": true,
+          "summary": "Both invoices close in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-101",
+              "amount": 75090,
+              "type": "settlement"
+            },
+            {
+              "invoiceNo": "INV-102",
+              "amount": 99040,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'SHARMA TRADERS' matches Sharma Traders",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹1,74,130 = INV-101 ₹75,090 + INV-102 ₹99,040 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer replies",
+          "finding": "Replies (9 Dec) promised both invoices by 30 Dec",
+          "strength": "medium"
+        },
+        {
+          "signal": "Timing",
+          "finding": "Arrived 20 Dec — ten days early",
+          "strength": "medium"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": {
+        "by": "procwing",
+        "at": "2026-12-20T10:40:00+05:30",
+        "ruleId": null,
+        "note": "Exact sum of the two open invoices, customer name in narration.",
+        "allocations": [
+          {
+            "invoiceNo": "INV-101",
+            "amount": 75090,
+            "type": "settlement"
+          },
+          {
+            "invoiceNo": "INV-102",
+            "amount": 99040,
+            "type": "settlement"
+          }
+        ],
+        "deductions": [],
+        "advance": 0
+      }
+    },
+    {
+      "txnId": "TXN90022",
+      "date": "2026-12-21",
+      "narration": "NEFT CR-KKBK0000555-KAVERI STEEL-",
+      "amount": 78110,
+      "currency": "INR",
+      "state": "needs_review",
+      "band": "call",
+      "conflict": true,
+      "proposedCustomerId": "kaveri-steel-works",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-103 in full",
+          "recommended": true,
+          "summary": "INV-103 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-103",
+              "amount": 78110,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'KAVERI STEEL' matches Kaveri Steel Works",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹78,110 equals INV-103 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (21 Dec): 'Already paid, please check your account.'",
+          "strength": "medium"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Earlier reply (12 Dec) disputes 2 damaged coils and asks for a credit note",
+          "strength": "negative"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": "Kaveri disputed damaged coils on 12 Dec, then wrote 'Already paid' on 21 Dec. ₹78,110 arrived the same day, in full. Close it as paid, or keep the damage claim open for a credit note.",
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90023",
+      "date": "2026-12-21",
+      "narration": "UPI/CR/635011223344/9876543210@ybl/NA",
+      "amount": 12500,
+      "currency": "INR",
+      "state": "unidentified",
+      "band": "unsure",
+      "conflict": false,
+      "proposedCustomerId": null,
+      "proposals": [],
+      "evidence": [
+        {
+          "signal": "Narration",
+          "finding": "UPI handle 9876543210@ybl gives no company name",
+          "strength": "negative"
+        },
+        {
+          "signal": "Amount",
+          "finding": "No invoice or combination of invoices equals ₹12,500",
+          "strength": "none"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "No customer has mentioned ₹12,500",
+          "strength": "none"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": null,
+      "unidentified": {
+        "reason": "unknown_party",
+        "label": "Unknown payer",
+        "suggestedReason": null,
+        "note": "UPI transfer from 9876543210@ybl. No name, no reference, no matching amount."
+      },
+      "ruleHint": null,
+      "applied": null
+    },
+    {
+      "txnId": "TXN90024",
+      "date": "2026-12-21",
+      "narration": "NEFT CR-HDFC0000331-INDUS PHARMA DIST-",
+      "amount": 54010,
+      "currency": "INR",
+      "state": "needs_review",
+      "band": "call",
+      "conflict": true,
+      "proposedCustomerId": "indus-pharma-distributors",
+      "proposals": [
+        {
+          "id": "full",
+          "label": "INV-123 in full",
+          "recommended": true,
+          "summary": "INV-123 closes in full.",
+          "allocations": [
+            {
+              "invoiceNo": "INV-123",
+              "amount": 54010,
+              "type": "settlement"
+            }
+          ],
+          "deductions": [],
+          "advance": 0
+        }
+      ],
+      "evidence": [
+        {
+          "signal": "Name in narration",
+          "finding": "'INDUS PHARMA DIST' matches Indus Pharma Distributors",
+          "strength": "strong"
+        },
+        {
+          "signal": "Amount",
+          "finding": "₹54,010 equals INV-123 exactly",
+          "strength": "strong"
+        },
+        {
+          "signal": "Customer reply",
+          "finding": "Reply (21 Dec) disputes a short shipment and asks for the invoice to be reduced to 460 units (₹49,689)",
+          "strength": "negative"
+        },
+        {
+          "signal": "History",
+          "finding": "The same narration pattern paid INV-124 on 14 Dec",
+          "strength": "medium"
+        }
+      ],
+      "alternatives": [],
+      "verificationNote": "Indus asked you to reduce INV-123 for a short shipment, then paid the full ₹54,010. Close the dispute as paid in full, or hold it until the short shipment is confirmed.",
+      "unidentified": null,
+      "ruleHint": null,
+      "applied": null
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "standard-3-step",
+  "name": "Standard 3-step",
+  "isDefault": true,
+  "version": 3,
+  "tone": "standard",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Reminder",
+      "day": 0,
+      "subject": "Payment reminder: {invoice_no}",
+      "body": "Dear {contact_name},\n\nThis is a friendly reminder that invoice {invoice_no} for Rs {amount_inr}, due on {due_date}, is still outstanding.\n\nCould you please share the expected payment date?\n\nRegards,\nAccounts Receivable",
+      "tone": "standard"
+    },
+    {
+      "step": 2,
+      "name": "Follow-up",
+      "day": 3,
+      "subject": "Following up: {invoice_no}",
+      "body": "Dear {contact_name},\n\nFollowing up on invoice {invoice_no} for Rs {amount_inr}, which was due on {due_date}. We have not yet received payment or a response.\n\nPlease let us know when we can expect payment, or if there is any issue with the invoice.\n\nRegards,\nAccounts Receivable",
+      "tone": "standard"
+    },
+    {
+      "step": 3,
+      "name": "Final notice",
+      "day": 7,
+      "subject": "Final notice: {invoice_no} overdue",
+      "body": "Dear {contact_name},\n\nInvoice {invoice_no} for Rs {amount_inr} remains unpaid since {due_date}. This is our final reminder before the matter is escalated internally.\n\nPlease arrange payment or reply with the status at the earliest.\n\nRegards,\nAccounts Receivable",
+      "tone": "standard"
+    }
+  ],
+  "toneVariants": {
+    "1": {
+      "friendly": {
+        "subject": "A gentle reminder: {invoice_no}",
+        "body": "Dear {contact_name},\n\nJust a gentle nudge that invoice {invoice_no} for Rs {amount_inr}, due on {due_date}, is still open. Whenever you get a moment, could you let us know the likely payment date?\n\nWarm regards,\nAccounts Receivable"
+      },
+      "standard": {
+        "subject": "Payment reminder: {invoice_no}",
+        "body": "Dear {contact_name},\n\nThis is a friendly reminder that invoice {invoice_no} for Rs {amount_inr}, due on {due_date}, is still outstanding.\n\nCould you please share the expected payment date?\n\nRegards,\nAccounts Receivable"
+      },
+      "firm": {
+        "subject": "Payment due: {invoice_no}",
+        "body": "Dear {contact_name},\n\nInvoice {invoice_no} for Rs {amount_inr}, due on {due_date}, is now overdue. Please arrange payment, or reply with the payment date and reference, within three working days.\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    "2": {
+      "friendly": {
+        "subject": "Checking in on invoice {invoice_no}",
+        "body": "Dear {contact_name},\n\nI hope you're well. I wanted to check in on invoice {invoice_no} for Rs {amount_inr}, due on {due_date}. If payment is already on its way, please ignore this note. Otherwise, could you share when we might expect it, or let us know if anything is holding it up?\n\nWarm regards,\nAccounts Receivable"
+      },
+      "standard": {
+        "subject": "Following up: {invoice_no}",
+        "body": "Dear {contact_name},\n\nFollowing up on invoice {invoice_no} for Rs {amount_inr}, which was due on {due_date}. We have not yet received payment or a response.\n\nPlease let us know when we can expect payment, or if there is any issue with the invoice.\n\nRegards,\nAccounts Receivable"
+      },
+      "firm": {
+        "subject": "Overdue: invoice {invoice_no}",
+        "body": "Dear {contact_name},\n\nInvoice {invoice_no} for Rs {amount_inr}, due on {due_date}, remains unpaid and we have not received a response to our earlier reminder. Please confirm today when payment will be made, or tell us immediately if there is an issue with the invoice.\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    "3": {
+      "friendly": {
+        "subject": "A friendly reminder: invoice {invoice_no} is overdue",
+        "body": "Dear {contact_name},\n\nInvoice {invoice_no} for Rs {amount_inr}, due on {due_date}, is still unpaid. We'd like to resolve this with you directly — could you reply with the payment date, or let us know if there's anything we should know?\n\nWarm regards,\nAccounts Receivable"
+      },
+      "standard": {
+        "subject": "Final notice: {invoice_no} overdue",
+        "body": "Dear {contact_name},\n\nInvoice {invoice_no} for Rs {amount_inr} remains unpaid since {due_date}. This is our final reminder before the matter is escalated internally.\n\nPlease arrange payment or reply with the status at the earliest.\n\nRegards,\nAccounts Receivable"
+      },
+      "firm": {
+        "subject": "Final notice: {invoice_no} overdue",
+        "body": "Dear {contact_name},\n\nInvoice {invoice_no} for Rs {amount_inr}, due on {due_date}, remains unpaid and is now significantly overdue. Please arrange payment within three working days, or reply today with the payment date and reference. If we do not hear from you, we will escalate the matter internally.\n\nRegards,\nAccounts Receivable"
+      }
+    }
+  },
+  "versions": [
+    {
+      "version": 1,
+      "savedAt": "2026-09-15T11:00:00+05:30",
+      "savedBy": "Meera",
+      "summary": "Original playbook: Reminder, Follow-up, Final notice",
+      "steps": [
+        {
+          "step": 1,
+          "name": "Reminder",
+          "day": 0,
+          "subject": "Payment reminder: {invoice_no}",
+          "body": "Dear {contact_name},\n\nThis is a friendly reminder that invoice {invoice_no} for Rs {amount_inr}, due on {due_date}, is still outstanding.\n\nCould you please share the expected payment date?\n\nRegards,\nAccounts Receivable",
+          "tone": "standard"
+        },
+        {
+          "step": 2,
+          "name": "Follow-up",
+          "day": 4,
+          "subject": "Following up: {invoice_no}",
+          "body": "Dear {contact_name},\n\nFollowing up on invoice {invoice_no} for Rs {amount_inr}, which was due on {due_date}. We have not yet received payment or a response.\n\nPlease let us know when we can expect payment, or if there is any issue with the invoice.\n\nRegards,\nAccounts Receivable",
+          "tone": "standard"
+        },
+        {
+          "step": 3,
+          "name": "Final notice",
+          "day": 8,
+          "subject": "Final notice: {invoice_no} overdue",
+          "body": "Dear {contact_name},\n\nInvoice {invoice_no} for Rs {amount_inr} remains unpaid since {due_date}. This is our final reminder before the matter is escalated internally.\n\nPlease arrange payment or reply with the status at the earliest.\n\nRegards,\nAccounts Receivable",
+          "tone": "standard"
+        }
+      ]
+    },
+    {
+      "version": 2,
+      "savedAt": "2026-10-20T15:20:00+05:30",
+      "savedBy": "Meera",
+      "summary": "Final notice moved from Day 8 to Day 7",
+      "steps": [
+        {
+          "step": 1,
+          "name": "Reminder",
+          "day": 0,
+          "subject": "Payment reminder: {invoice_no}",
+          "body": "Dear {contact_name},\n\nThis is a friendly reminder that invoice {invoice_no} for Rs {amount_inr}, due on {due_date}, is still outstanding.\n\nCould you please share the expected payment date?\n\nRegards,\nAccounts Receivable",
+          "tone": "standard"
+        },
+        {
+          "step": 2,
+          "name": "Follow-up",
+          "day": 4,
+          "subject": "Following up: {invoice_no}",
+          "body": "Dear {contact_name},\n\nFollowing up on invoice {invoice_no} for Rs {amount_inr}, which was due on {due_date}. We have not yet received payment or a response.\n\nPlease let us know when we can expect payment, or if there is any issue with the invoice.\n\nRegards,\nAccounts Receivable",
+          "tone": "standard"
+        },
+        {
+          "step": 3,
+          "name": "Final notice",
+          "day": 7,
+          "subject": "Final notice: {invoice_no} overdue",
+          "body": "Dear {contact_name},\n\nInvoice {invoice_no} for Rs {amount_inr} remains unpaid since {due_date}. This is our final reminder before the matter is escalated internally.\n\nPlease arrange payment or reply with the status at the earliest.\n\nRegards,\nAccounts Receivable",
+          "tone": "standard"
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "savedAt": "2026-12-02T16:40:00+05:30",
+      "savedBy": "Meera",
+      "summary": "Follow-up moved from Day 4 to Day 3",
+      "steps": [
+        {
+          "step": 1,
+          "name": "Reminder",
+          "day": 0,
+          "subject": "Payment reminder: {invoice_no}",
+          "body": "Dear {contact_name},\n\nThis is a friendly reminder that invoice {invoice_no} for Rs {amount_inr}, due on {due_date}, is still outstanding.\n\nCould you please share the expected payment date?\n\nRegards,\nAccounts Receivable",
+          "tone": "standard"
+        },
+        {
+          "step": 2,
+          "name": "Follow-up",
+          "day": 3,
+          "subject": "Following up: {invoice_no}",
+          "body": "Dear {contact_name},\n\nFollowing up on invoice {invoice_no} for Rs {amount_inr}, which was due on {due_date}. We have not yet received payment or a response.\n\nPlease let us know when we can expect payment, or if there is any issue with the invoice.\n\nRegards,\nAccounts Receivable",
+          "tone": "standard"
+        },
+        {
+          "step": 3,
+          "name": "Final notice",
+          "day": 7,
+          "subject": "Final notice: {invoice_no} overdue",
+          "body": "Dear {contact_name},\n\nInvoice {invoice_no} for Rs {amount_inr} remains unpaid since {due_date}. This is our final reminder before the matter is escalated internally.\n\nPlease arrange payment or reply with the status at the earliest.\n\nRegards,\nAccounts Receivable",
+          "tone": "standard"
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "activeRuns": 5,
+    "onTrack": 2,
+    "awaitingApproval": 3,
+    "pausedRuns": 25,
+    "stoppedRuns": 2
+  }
+}

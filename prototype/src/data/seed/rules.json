@@ -1,0 +1,264 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "category": "payment_matching",
+      "statement": "When a bank narration mentions \"TRIDENT HW\" or \"TRIDENT HARDWARE MART\", it's Trident Hardware Mart.",
+      "scope": {
+        "type": "customer",
+        "customerId": "trident-hardware-mart"
+      },
+      "scopeLabel": "Trident only",
+      "status": "on",
+      "source": {
+        "type": "pattern",
+        "label": "From 6 confirmed matches · last 2 weeks"
+      },
+      "usage": {
+        "count": 2,
+        "lastUsed": "2026-12-18"
+      },
+      "learnedOn": "2026-12-08",
+      "keepPrompt": false,
+      "consequenceNote": null
+    },
+    {
+      "id": "R2",
+      "category": "payment_matching",
+      "statement": "Shree Balaji Polymers pays from \"MANOJ AGARWAL/BALAJI\" — match on the contact name when the amount fits.",
+      "scope": {
+        "type": "customer",
+        "customerId": "shree-balaji-polymers"
+      },
+      "scopeLabel": "Shree Balaji only",
+      "status": "on",
+      "source": {
+        "type": "correction",
+        "label": "From your correction on 14 Oct"
+      },
+      "usage": {
+        "count": 1,
+        "lastUsed": "2026-12-11"
+      },
+      "learnedOn": "2026-10-14",
+      "keepPrompt": false,
+      "consequenceNote": null
+    },
+    {
+      "id": "R3",
+      "category": "payment_matching",
+      "statement": "Cash deposits and interest credits are not customer payments.",
+      "scope": {
+        "type": "all"
+      },
+      "scopeLabel": "All customers",
+      "status": "on",
+      "source": {
+        "type": "correction",
+        "label": "From your correction on 21 Dec"
+      },
+      "usage": {
+        "count": 1,
+        "lastUsed": "2026-12-21"
+      },
+      "learnedOn": "2026-12-21",
+      "keepPrompt": false,
+      "consequenceNote": null
+    },
+    {
+      "id": "R4",
+      "category": "payment_matching",
+      "statement": "Cheque deposits (CHQ DEP … CLG) only count as customer payments once they are cleared and identified.",
+      "scope": {
+        "type": "all"
+      },
+      "scopeLabel": "All customers",
+      "status": "on",
+      "source": {
+        "type": "correction",
+        "label": "From your correction on 2 Oct"
+      },
+      "usage": {
+        "count": 0,
+        "lastUsed": null
+      },
+      "learnedOn": "2026-10-02",
+      "keepPrompt": true,
+      "consequenceNote": null
+    },
+    {
+      "id": "R5",
+      "category": "payment_matching",
+      "statement": "\"CCC LOGISTICS\" is a different company from Coastal Cold Chain. Do not match on similar names alone.",
+      "scope": {
+        "type": "all"
+      },
+      "scopeLabel": "All customers",
+      "status": "on",
+      "source": {
+        "type": "correction",
+        "label": "From your correction on 14 Aug"
+      },
+      "usage": {
+        "count": 0,
+        "lastUsed": null
+      },
+      "learnedOn": "2026-08-14",
+      "keepPrompt": false,
+      "consequenceNote": null
+    },
+    {
+      "id": "R6",
+      "category": "replies",
+      "statement": "Sai Krishna Textiles writes in Hinglish: \"kal\" means tomorrow, so \"payment kal tak\" means by tomorrow.",
+      "scope": {
+        "type": "customer",
+        "customerId": "sai-krishna-textiles"
+      },
+      "scopeLabel": "This customer",
+      "status": "on",
+      "source": {
+        "type": "correction",
+        "label": "From your confirmation on reply 14 · 11 Dec"
+      },
+      "usage": {
+        "count": 2,
+        "lastUsed": "2026-12-11"
+      },
+      "learnedOn": "2026-12-11",
+      "keepPrompt": false,
+      "consequenceNote": null
+    },
+    {
+      "id": "R7",
+      "category": "follow_ups",
+      "statement": "Never send Konkan Seafoods a final notice. They pay after their Dubai buyer remits; flag for a call instead.",
+      "scope": {
+        "type": "customer",
+        "customerId": "konkan-seafoods"
+      },
+      "scopeLabel": "Konkan only",
+      "status": "on",
+      "source": {
+        "type": "note",
+        "label": "From your note on 22 Oct"
+      },
+      "usage": {
+        "count": 3,
+        "lastUsed": "2026-12-19"
+      },
+      "learnedOn": "2026-10-22",
+      "keepPrompt": false,
+      "consequenceNote": "2 active Konkan sequences would become eligible for a final notice once their replies are resolved."
+    },
+    {
+      "id": "R8",
+      "category": "replies",
+      "statement": "Eastern Jute Mills auto-replies contain a ticket number. Don't count them as a reply; wait 2 working days and continue.",
+      "scope": {
+        "type": "contact",
+        "customerId": "eastern-jute-mills",
+        "contactId": "C-EASTERN-JUTE-MILLS-1"
+      },
+      "scopeLabel": "This contact",
+      "status": "on",
+      "source": {
+        "type": "pattern",
+        "label": "From 4 auto-replies in November"
+      },
+      "usage": {
+        "count": 2,
+        "lastUsed": "2026-12-21"
+      },
+      "learnedOn": "2026-11-30",
+      "keepPrompt": false,
+      "consequenceNote": null
+    },
+    {
+      "id": "R9",
+      "category": "follow_ups",
+      "statement": "Shree Balaji Polymers pays all invoices together in their payment run on the 5th. Hold reminders until the 6th.",
+      "scope": {
+        "type": "customer",
+        "customerId": "shree-balaji-polymers"
+      },
+      "scopeLabel": "Shree Balaji only",
+      "status": "on",
+      "source": {
+        "type": "pattern",
+        "label": "From 3 payment runs (Oct, Nov, Dec)"
+      },
+      "usage": {
+        "count": 3,
+        "lastUsed": "2026-12-01"
+      },
+      "learnedOn": "2026-10-06",
+      "keepPrompt": false,
+      "consequenceNote": null
+    },
+    {
+      "id": "R10",
+      "category": "customers_contacts",
+      "statement": "Highway Freight Carriers asked us to stop emailing billing.highwayfreight@example.com. Use phone only.",
+      "scope": {
+        "type": "contact",
+        "customerId": "highway-freight-carriers",
+        "contactId": "C-HIGHWAY-FREIGHT-CARRIERS-1"
+      },
+      "scopeLabel": "This contact",
+      "status": "on",
+      "source": {
+        "type": "reply",
+        "replyId": "R-40",
+        "label": "From reply 40 · 19 Dec"
+      },
+      "usage": {
+        "count": 0,
+        "lastUsed": null
+      },
+      "learnedOn": "2026-12-19",
+      "keepPrompt": false,
+      "consequenceNote": null
+    }
+  ],
+  "suggestions": [
+    {
+      "id": "SUG-1",
+      "raisedOn": "2026-12-21T18:05:00+05:30",
+      "statement": "You changed Trident's allocation from oldest-first to an exact-amount match on 12 Dec (INV-133 + INV-134). Should I try exact invoice-amount matches before oldest-first whenever an amount fits two or more invoices to the rupee?",
+      "reason": "You overrode oldest-first on Trident's ₹1,67,610 on 12 Dec.",
+      "options": [
+        {
+          "id": "global",
+          "label": "Yes, for all customers"
+        },
+        {
+          "id": "customer",
+          "label": "Only for Trident"
+        },
+        {
+          "id": "no",
+          "label": "No thanks"
+        }
+      ],
+      "impact": "Trident is the only payment in review today where this applies."
+    },
+    {
+      "id": "SUG-2",
+      "raisedOn": "2026-12-21T18:06:00+05:30",
+      "statement": "Three customers wrote that an invoice was already paid before we could find the credit in the bank (Coastal, Kaveri, Mysore). Should I add a line to your reply drafts asking for the payment date and UTR whenever someone says 'paid'?",
+      "reason": "Coastal (18 Nov claim, credit 17 Dec), Kaveri (21 Dec claim), Mysore (advance claim, credit 17 Dec).",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, update drafts"
+        },
+        {
+          "id": "no",
+          "label": "No thanks"
+        }
+      ],
+      "impact": "Affects drafts for 'already paid' replies such as Annapurna INV-141 (open now)."
+    }
+  ]
+}

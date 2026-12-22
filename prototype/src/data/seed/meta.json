@@ -1,0 +1,45 @@
+{
+  "seedVersion": "phase0-1.0",
+  "builtBy": "scripts/build_seed.py",
+  "scriptedNow": "2026-12-22T09:30:00+05:30",
+  "scriptedDate": "2026-12-22",
+  "timezone": "Asia/Kolkata",
+  "currency": "INR",
+  "sourceFiles": [
+    "README.md",
+    "invoices.csv",
+    "bank_transactions.csv",
+    "sample_replies.md",
+    "playbook.json",
+    "examples.xlsx"
+  ],
+  "excludedFromMainSeed": [
+    {
+      "file": "examples.xlsx",
+      "sheet": "Bank payments",
+      "reason": "Alternate extract that disagrees with bank_transactions.csv (dates, narrations, amounts). See docs/data-notes.md §3."
+    }
+  ],
+  "sendingWindow": {
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "start": "09:30",
+    "end": "18:00"
+  },
+  "holidays": [
+    "2026-12-25",
+    "2027-01-01"
+  ],
+  "followupInFlight": {
+    "active": 5,
+    "onTrack": 2,
+    "awaitingApproval": 3,
+    "paused": 25,
+    "stopped": 2
+  }
+}

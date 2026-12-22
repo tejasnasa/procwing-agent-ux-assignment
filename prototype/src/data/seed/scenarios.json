@@ -1,0 +1,276 @@
+{
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Trident ₹1,67,610 covers INV-133 + INV-134 exactly while the reply mentions all three",
+      "sourceRefs": [
+        "R-32",
+        "TXN90006",
+        "P17",
+        "P18",
+        "INV-132",
+        "INV-133",
+        "INV-134",
+        "SUG-1"
+      ],
+      "homes": [
+        "Today",
+        "Payments",
+        "Split allocator",
+        "Customer: Trident",
+        "Memory",
+        "Ask: Trident's full position"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Ganga paid ₹40,670 after 2% TDS on ₹41,500",
+      "sourceRefs": [
+        "R-19",
+        "TXN90004",
+        "P9",
+        "INV-119"
+      ],
+      "homes": [
+        "Today",
+        "Payments",
+        "Split allocator (deduction line)",
+        "Invoice: INV-119"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Bharat Glass paid ₹3,85,180 net of a ₹35,000 credit note not on record",
+      "sourceRefs": [
+        "R-33",
+        "TXN90020",
+        "INV-135"
+      ],
+      "homes": [
+        "Today",
+        "Payments",
+        "Split allocator",
+        "Ask: open disputes"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Nilgiri part payment ₹2,00,000 against INV-121; balance promised by month end",
+      "sourceRefs": [
+        "R-21",
+        "TXN90005",
+        "P11",
+        "P12",
+        "INV-121",
+        "INV-122"
+      ],
+      "homes": [
+        "Payments",
+        "Split allocator",
+        "Ask: next week"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Deccan ₹20,000 'ADVANCE' credit vs reply naming INV-107",
+      "sourceRefs": [
+        "R-08",
+        "TXN90012",
+        "P3",
+        "P4",
+        "INV-107"
+      ],
+      "homes": [
+        "Payments",
+        "Split allocator (apply vs advance)"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Konkan ₹3,00,000 on account; conditional promise on INV-126; 'Ok' on INV-127",
+      "sourceRefs": [
+        "R-26",
+        "R-27",
+        "TXN90019",
+        "P14",
+        "R7",
+        "INV-126",
+        "INV-127"
+      ],
+      "homes": [
+        "Ask: broken promises",
+        "Replies: Not sure",
+        "Split allocator",
+        "Memory: R7"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "Highway ₹50,000 arrived early; reply named INV-143; separate 'Unsubscribe' on INV-142",
+      "sourceRefs": [
+        "R-40",
+        "R-41",
+        "TXN90018",
+        "P22",
+        "P23",
+        "R10",
+        "INV-142",
+        "INV-143"
+      ],
+      "homes": [
+        "Payments",
+        "Split allocator",
+        "Replies",
+        "Memory: R10"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "Shree Balaji promised all three for 5 Jan; ₹1,26,100 arrived 11 Dec, exactly INV-110",
+      "sourceRefs": [
+        "R-11",
+        "TXN90003",
+        "P5",
+        "R9",
+        "INV-109",
+        "INV-110",
+        "INV-111"
+      ],
+      "homes": [
+        "Today: Also waiting",
+        "Payments",
+        "Replies",
+        "Ask"
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "Mysore claims an October advance; no advance on record; exact credit on 17 Dec",
+      "sourceRefs": [
+        "R-30",
+        "TXN90014",
+        "INV-130"
+      ],
+      "homes": [
+        "Payments",
+        "Replies",
+        "Memory",
+        "Ask"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Indus short-shipment claim and extension request, then paid INV-123 in full",
+      "sourceRefs": [
+        "R-23",
+        "R-25",
+        "TXN90024",
+        "INV-123",
+        "INV-125"
+      ],
+      "homes": [
+        "Today",
+        "Replies",
+        "Ask: open disputes"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "Kaveri disputed damaged coils, then wrote 'Already paid'; ₹78,110 arrived 21 Dec",
+      "sourceRefs": [
+        "R-03",
+        "R-04",
+        "TXN90022",
+        "INV-103"
+      ],
+      "homes": [
+        "Today: changed since yesterday",
+        "Replies thread",
+        "Payments"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Three unidentified credits: Shree Enterprises ₹75,000, UPI ₹12,500, cash deposit ₹35,000",
+      "sourceRefs": [
+        "TXN90009",
+        "TXN90016",
+        "TXN90023",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "homes": [
+        "Payments: Unidentified",
+        "Memory"
+      ]
+    },
+    {
+      "id": "S13",
+      "title": "Four open disputes: Coastal (temperature), Deccan (PO rate), Vardhman (no GRN), Annapurna (freight)",
+      "sourceRefs": [
+        "R-13",
+        "R-07",
+        "R-16",
+        "R-37",
+        "INV-113",
+        "INV-106",
+        "INV-116",
+        "INV-139"
+      ],
+      "homes": [
+        "Replies",
+        "Ask: open disputes",
+        "Today: Also waiting"
+      ]
+    },
+    {
+      "id": "S14",
+      "title": "Annapurna wrote 'Paid.' for INV-141; no matching credit in the bank feed",
+      "sourceRefs": [
+        "R-39",
+        "INV-141"
+      ],
+      "homes": [
+        "Replies: claimed paid, not in bank",
+        "Ask: open disputes"
+      ]
+    },
+    {
+      "id": "S15",
+      "title": "Contact and channel changes: Sai Krishna new AP email, Rajdhani Mr. Verma, Nilgiri stop, Highway unsubscribe",
+      "sourceRefs": [
+        "R-15",
+        "R-29",
+        "R-22",
+        "R-40",
+        "R10"
+      ],
+      "homes": [
+        "Replies",
+        "Customer page",
+        "Follow-ups suppression",
+        "Memory"
+      ]
+    },
+    {
+      "id": "S16",
+      "title": "Language and vagueness: 'kal tak', 'Ok', 'Noted.', 'Paying this week', auto-reply, 'along with the other one'",
+      "sourceRefs": [
+        "R-14",
+        "R-27",
+        "R-18",
+        "R-38",
+        "R-35",
+        "R-02",
+        "R6",
+        "R8"
+      ],
+      "homes": [
+        "Replies: Not sure / auto-reply",
+        "Ask",
+        "Memory"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "promises": [
+    {
+      "id": "P1",
+      "customerId": "sharma-traders",
+      "invoiceNos": [
+        "INV-101"
+      ],
+      "amount": 75090,
+      "currency": "INR",
+      "promisedFor": "2026-12-30",
+      "firmness": "firm",
+      "status": "kept_early",
+      "source": {
+        "type": "reply",
+        "replyId": "R-01"
+      },
+      "keptOn": "2026-12-20",
+      "txnId": "TXN90021",
+      "note": "Paid with INV-102 in one credit of ₹1,74,130."
+    },
+    {
+      "id": "P2",
+      "customerId": "sharma-traders",
+      "invoiceNos": [
+        "INV-102"
+      ],
+      "amount": 99040,
+      "currency": "INR",
+      "promisedFor": "2026-12-30",
+      "firmness": "firm",
+      "status": "kept_early",
+      "source": {
+        "type": "reply",
+        "replyId": "R-02"
+      },
+      "keptOn": "2026-12-20",
+      "txnId": "TXN90021",
+      "note": "Paid with INV-101 in one credit of ₹1,74,130."
+    },
+    {
+      "id": "P3",
+      "customerId": "deccan-agro-exports",
+      "invoiceNos": [
+        "INV-107"
+      ],
+      "amount": 20000,
+      "currency": "INR",
+      "promisedFor": "2026-12-25",
+      "firmness": "firm",
+      "status": "received",
+      "source": {
+        "type": "reply",
+        "replyId": "R-08"
+      },
+      "txnId": "TXN90012",
+      "note": "Installment 1 of 2. Looks like the ₹20,000 'ADVANCE' credit received 16 Dec, paid early; awaiting confirmation in Payments."
+    },
+    {
+      "id": "P4",
+      "customerId": "deccan-agro-exports",
+      "invoiceNos": [
+        "INV-107"
+      ],
+      "amount": 18470,
+      "currency": "INR",
+      "promisedFor": "2027-01-15",
+      "firmness": "firm",
+      "status": "active",
+      "source": {
+        "type": "reply",
+        "replyId": "R-08"
+      },
+      "note": "Installment 2 of 2. 'Mid-January' assumed to be 15 Jan 2027."
+    },
+    {
+      "id": "P5",
+      "customerId": "shree-balaji-polymers",
+      "invoiceNos": [
+        "INV-109",
+        "INV-110",
+        "INV-111"
+      ],
+      "amount": 955330,
+      "currency": "INR",
+      "promisedFor": "2027-01-05",
+      "firmness": "firm",
+      "status": "active",
+      "source": {
+        "type": "reply",
+        "replyId": "R-11"
+      },
+      "note": "One payment run covering all three invoices. See TXN90003 (₹1,26,100) conflict."
+    },
+    {
+      "id": "P6",
+      "customerId": "mehta-logistics",
+      "invoiceNos": [
+        "INV-108"
+      ],
+      "amount": 50000,
+      "currency": "INR",
+      "promisedFor": "2026-12-15",
+      "firmness": "firm",
+      "status": "broken",
+      "source": {
+        "type": "call_log",
+        "date": "2026-12-04",
+        "label": "Call with Priya Mehta, logged by Meera"
+      },
+      "brokenDays": 7,
+      "note": "Partial promise: ₹50,000 of the ₹97,630 invoice. Priya is out of office until 2 Jan 2027.",
+      "draftNudge": {
+        "to": "ap.mehtalogistics@example.com",
+        "subject": "INV-108 – payment of Rs 50,000",
+        "body": "Hello,\n\nPriya mentioned on 4 Dec that Rs 50,000 against INV-108 (Rs 97,630) would be released by 15 Dec. We haven't received it yet. Since Priya is away until 2 Jan, could your finance team let us know the status?\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    {
+      "id": "P7",
+      "customerId": "vardhman-auto-components",
+      "invoiceNos": [
+        "INV-117"
+      ],
+      "amount": 492020,
+      "currency": "INR",
+      "promisedFor": "2026-12-31",
+      "firmness": "firm",
+      "status": "kept_early",
+      "source": {
+        "type": "reply",
+        "replyId": "R-17"
+      },
+      "keptOn": "2026-12-15",
+      "txnId": "TXN90011",
+      "note": "Paid 16 days before the promised date."
+    },
+    {
+      "id": "P8",
+      "customerId": "vardhman-auto-components",
+      "invoiceNos": [
+        "INV-118"
+      ],
+      "amount": 209070,
+      "currency": "INR",
+      "promisedFor": "2026-12-19",
+      "firmness": "firm",
+      "status": "broken",
+      "source": {
+        "type": "call_log",
+        "date": "2026-12-08",
+        "label": "Call with Gurpreet Singh, logged by Meera"
+      },
+      "brokenDays": 3,
+      "note": "Followed by 'Noted.' on 15 Dec (reply 18). Their dispute is on INV-116, a different invoice.",
+      "draftNudge": {
+        "to": "payables.vardhmanauto@example.com",
+        "subject": "INV-118 – payment of Rs 2,09,070",
+        "body": "Dear Gurpreet Singh,\n\nYou mentioned on 8 Dec that INV-118 (Rs 2,09,070) would be paid by 19 Dec. We haven't received it yet. Please share the payment date and reference so we can update our records.\n\nRegards,\nAccounts Receivable"
+      }
+    },
+    {
+      "id": "P9",
+      "customerId": "ganga-fertilisers",
+      "invoiceNos": [
+        "INV-119"
+      ],
+      "amount": 40670,
+      "currency": "INR",
+      "promisedFor": "2026-12-15",
+      "firmness": "firm",
+      "status": "received",
+      "source": {
+        "type": "reply",
+        "replyId": "R-19"
+      },
+      "txnId": "TXN90004",
+      "note": "Net of ₹830 TDS (2% of ₹41,500). Bank credit is dated 11 Dec."
+    },
+    {
+      "id": "P10",
+      "customerId": "ganga-fertilisers",
+      "invoiceNos": [
+        "INV-120"
+      ],
+      "amount": 379700,
+      "currency": "INR",
+      "promisedFor": "2026-12-28",
+      "firmness": "vague",
+      "status": "likely",
+      "source": {
+        "type": "reply",
+        "replyId": "R-20"
+      },
+      "weekOf": "2026-12-28",
+      "note": "Cheque to be signed when their MD returns 'next week' — week beginning Mon 28 Dec."
+    },
+    {
+      "id": "P11",
+      "customerId": "nilgiri-tea-estates",
+      "invoiceNos": [
+        "INV-121"
+      ],
+      "amount": 200000,
+      "currency": "INR",
+      "promisedFor": "2026-12-12",
+      "firmness": "firm",
+      "status": "received",
+      "source": {
+        "type": "reply",
+        "replyId": "R-21"
+      },
+      "txnId": "TXN90005",
+      "note": "Paid 'today' (12 Dec) against INV-121. Awaiting partial allocation."
+    },
+    {
+      "id": "P12",
+      "customerId": "nilgiri-tea-estates",
+      "invoiceNos": [
+        "INV-121"
+      ],
+      "amount": 170900,
+      "currency": "INR",
+      "promisedFor": "2026-12-31",
+      "firmness": "firm",
+      "status": "active",
+      "source": {
+        "type": "reply",
+        "replyId": "R-21"
+      },
+      "note": "Balance after the ₹2,00,000 part payment. Promised 'by month end'."
+    },
+    {
+      "id": "P13",
+      "customerId": "indus-pharma-distributors",
+      "invoiceNos": [
+        "INV-124"
+      ],
+      "amount": 61530,
+      "currency": "INR",
+      "promisedFor": "2026-12-17",
+      "firmness": "firm",
+      "status": "kept",
+      "source": {
+        "type": "reply",
+        "replyId": "R-24"
+      },
+      "keptOn": "2026-12-14",
+      "txnId": "TXN90008",
+      "note": "Payment advice: 'should reflect in 2-3 working days'."
+    },
+    {
+      "id": "P14",
+      "customerId": "konkan-seafoods",
+      "invoiceNos": [
+        "INV-126"
+      ],
+      "amount": 595500,
+      "currency": "INR",
+      "promisedFor": null,
+      "firmness": "conditional",
+      "status": "at_risk",
+      "source": {
+        "type": "reply",
+        "replyId": "R-26"
+      },
+      "conditions": "Customer's buyer in Dubai remits.",
+      "note": "Expected in January; no date. Not counted as firm."
+    },
+    {
+      "id": "P15",
+      "customerId": "rajdhani-electricals",
+      "invoiceNos": [
+        "INV-128"
+      ],
+      "amount": 51140,
+      "currency": "INR",
+      "promisedFor": "2026-12-09",
+      "firmness": "firm",
+      "status": "kept",
+      "source": {
+        "type": "reply",
+        "replyId": "R-28"
+      },
+      "keptOn": "2026-12-09",
+      "txnId": "TXN90001",
+      "note": "Same-day payment with UTR quoted."
+    },
+    {
+      "id": "P16",
+      "customerId": "mysore-spices-co",
+      "invoiceNos": [
+        "INV-131"
+      ],
+      "amount": 279770,
+      "currency": "INR",
+      "promisedFor": "2027-01-02",
+      "firmness": "firm",
+      "status": "active",
+      "source": {
+        "type": "reply",
+        "replyId": "R-31"
+      },
+      "note": "'On 2nd Jan for sure.'"
+    },
+    {
+      "id": "P17",
+      "customerId": "trident-hardware-mart",
+      "invoiceNos": [
+        "INV-132",
+        "INV-133",
+        "INV-134"
+      ],
+      "amount": 167610,
+      "currency": "INR",
+      "promisedFor": "2026-12-12",
+      "firmness": "firm",
+      "status": "received",
+      "source": {
+        "type": "reply",
+        "replyId": "R-32"
+      },
+      "txnId": "TXN90006",
+      "note": "Released 12 Dec; awaiting exact-match allocation to INV-133 + INV-134."
+    },
+    {
+      "id": "P18",
+      "customerId": "trident-hardware-mart",
+      "invoiceNos": [
+        "INV-132",
+        "INV-133",
+        "INV-134"
+      ],
+      "amount": 584590,
+      "currency": "INR",
+      "promisedFor": "2027-01-31",
+      "firmness": "firm",
+      "status": "active",
+      "source": {
+        "type": "reply",
+        "replyId": "R-32"
+      },
+      "note": "Balance 'by end of January'. If the exact-match split is applied, this is the outstanding balance on INV-132."
+    },
+    {
+      "id": "P19",
+      "customerId": "eastern-jute-mills",
+      "invoiceNos": [
+        "INV-138"
+      ],
+      "amount": 106300,
+      "currency": "INR",
+      "promisedFor": "2026-12-24",
+      "firmness": "firm",
+      "status": "kept_early",
+      "source": {
+        "type": "reply",
+        "replyId": "R-36"
+      },
+      "keptOn": "2026-12-18",
+      "txnId": "TXN90017",
+      "note": "Paid 6 days before the scheduled date."
+    },
+    {
+      "id": "P20",
+      "customerId": "annapurna-foods",
+      "invoiceNos": [
+        "INV-140"
+      ],
+      "amount": 293330,
+      "currency": "INR",
+      "promisedFor": "2026-12-20",
+      "firmness": "vague",
+      "status": "kept",
+      "source": {
+        "type": "reply",
+        "replyId": "R-38"
+      },
+      "keptOn": "2026-12-15",
+      "txnId": "TXN90010",
+      "note": "'Paying this week' (received Mon 14 Dec → week ending Sun 20 Dec). Paid next day."
+    },
+    {
+      "id": "P21",
+      "customerId": "sai-krishna-textiles",
+      "invoiceNos": [
+        "INV-114"
+      ],
+      "amount": 505760,
+      "currency": "INR",
+      "promisedFor": "2026-12-12",
+      "firmness": "firm",
+      "status": "kept_late",
+      "source": {
+        "type": "reply",
+        "replyId": "R-14"
+      },
+      "keptOn": "2026-12-13",
+      "lateDays": 1,
+      "txnId": "TXN90007",
+      "note": "'Kal tak' = by tomorrow. Paid one day after the promised date."
+    },
+    {
+      "id": "P22",
+      "customerId": "highway-freight-carriers",
+      "invoiceNos": [
+        "INV-143"
+      ],
+      "amount": 50000,
+      "currency": "INR",
+      "promisedFor": "2026-12-28",
+      "firmness": "firm",
+      "status": "received",
+      "source": {
+        "type": "reply",
+        "replyId": "R-41"
+      },
+      "txnId": "TXN90018",
+      "note": "Installment 1 of 2. Arrived 19 Dec, nine days early; awaiting allocation (I suggest INV-143)."
+    },
+    {
+      "id": "P23",
+      "customerId": "highway-freight-carriers",
+      "invoiceNos": [
+        "INV-143"
+      ],
+      "amount": 36610,
+      "currency": "INR",
+      "promisedFor": "2027-01-10",
+      "firmness": "firm",
+      "status": "active",
+      "source": {
+        "type": "reply",
+        "replyId": "R-41"
+      },
+      "note": "Installment 2 of 2: 'close the balance on 10th January'."
+    }
+  ]
+}
