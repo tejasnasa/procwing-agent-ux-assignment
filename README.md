@@ -53,6 +53,8 @@ A deep dive into your submission. You'll walk us through the experience and why 
 
 The clickable mockup lives in `prototype/` (Next.js 16, React 19, TypeScript, Tailwind CSS v4 tokens + hand-written component CSS, Zustand). Everything runs on one scripted day: **Tuesday 22 December 2026, 9:30 am IST**.
 
+A hosted copy of the static export is at **https://procwing-agent-ux.vercel.app/today?fresh=1**; the commands below run it locally.
+
 ```bash
 cd prototype
 npm install        # once

@@ -8,7 +8,7 @@ This is the preparation pack for the next round: a narrative, a timed script, th
 
 | What | Where |
 |---|---|
-| Clickable prototype (Next.js source) | `prototype/` — `npm run dev`, or serve the static export in `prototype/out/` |
+| Clickable prototype (Next.js source) | `prototype/` — `npm run dev`, or serve the static export in `prototype/out/`. Hosted copy: https://procwing-agent-ux.vercel.app/today?fresh=1 |
 | Plan and reasoning journals | `plan.md` |
 | Data decisions, arithmetic and reconciliations | `docs/data-notes.md` (build decisions are §16) |
 | Behaviour model, information architecture, design system | `docs/behaviour-model.md`, `docs/information-architecture.md`, `docs/design-system.md` |
@@ -116,7 +116,7 @@ Today → Trident split (record) → Konkan "Ok" in Replies → Follow-ups playb
 - **Adding another customer's invoice inside the single-customer start sheet**, and editing the sending window or holidays (shown read-only in Follow-ups › Rules and Settings).
 - **A second editor-only path for new playbooks.** "Save as a new playbook" creates a copy that opens in the same editor (`?copy=…`); there is no blank-playbook builder.
 - **"Send next step now" on an awaiting-approval run.** Final notices are approved (or the sequence stopped) rather than sent on demand.
-- **Guided tour, presenter mode and a hosted URL.** The demo path in this document and the `?fresh=1` link stand in for them.
+- **Guided tour and presenter mode.** The demo path in this document and the `?fresh=1` link stand in for them. The hosted copy (https://procwing-agent-ux.vercel.app) is a static export of `prototype/` and stores state in each visitor's browser only.
 
 ---
 
