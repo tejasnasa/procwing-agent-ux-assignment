@@ -430,11 +430,13 @@ python -I -X utf8 scripts/validate_seed.py         # 77 checks, rewrites docs/ph
 python -I -X utf8 scripts/check_docs_consistency.py # this file's tables vs the seed
 python -I -X utf8 scripts/validate_behaviour.py    # Phase 1: behaviour model vs the seed and docs, rewrites docs/phase1-verification.md
 python -I -X utf8 scripts/validate_ia.py           # Phase 2: information architecture vs seed, behaviour and docs, rewrites docs/ia-verification.md
+python -I -X utf8 scripts/validate_design.py       # Phase 3: design system vs plan §3, CSS, fonts, gallery and keyboard, rewrites docs/design-verification.md
+node scripts/test_gallery_keyboard.cjs             # Phase 3: keyboard resolver assertions (87/87 keyboard assertions passed)
 ```
 
 The builder reads `invoices.csv`, `bank_transactions.csv`, `sample_replies.md` and `playbook.json` directly; the bodies, narrations, dates and amounts are never retyped in the script. The validator re-reads the source files independently and compares them with the generated JSON, recomputes every total, applies the sequence derivation rule, and checks cross-references, dates and the storyline relationships. The docs check catches drift if this file is edited after the seed changes.
 
-Latest run: **77 of 77 checks passed** (`docs/phase0-verification.md`); Phase 1 behaviour model: **110 of 110 checks passed** (`docs/phase1-verification.md`); Phase 2 information architecture: **96 of 96 checks passed** (`docs/ia-verification.md`); docs tables in sync.
+Latest run: **77 of 77 checks passed** (`docs/phase0-verification.md`); Phase 1 behaviour model: **110 of 110 checks passed** (`docs/phase1-verification.md`); Phase 2 information architecture: **96 of 96 checks passed** (`docs/ia-verification.md`); Phase 3 visual design system: **93 of 93 checks passed** (`docs/design-verification.md`), keyboard map: **87/87 keyboard assertions passed** (`scripts/test_gallery_keyboard.cjs`); docs tables in sync.
 
 ---
 
@@ -467,6 +469,8 @@ Building the seed surfaced a few places where the narrative in `plan.md` needed 
 | **Phase 2** · Today's queue headline in §2.6 | §2.6 fixed the 6 cards and 4 groups but not the headline sentence or the ₹6,97,470 total fixed in behaviour.json | §2.6 states the behaviour.json headline, total label and ₹6,97,470 total; `ia.json` `todayQueue` and `docs/information-architecture.md` §6 match behaviour.json and §5.5 of this file. |
 | **Phase 2** · Trident split rule in the demo path | §2.5 step 2 showed the learning toast after confirming the recommended exact match while §4.6 says following the recommendation creates no rule; §2.5 step 7 and Appendix B step 4 expect a new Trident rule | §2.5 step 2 now states that the scripted demo records the customer-scoped Trident rule (source TXN90006, scope "Trident only") — the optional new rule in §5.5 — and §4.6's no-rule default remains for routine confirmations. |
 | **Phase 2** · Memory Suggestions chip count | "Suggestions (1)" (plan §4.7) | "Suggestions (2)": the seed has two pending suggestions (SUG-1, SUG-2), matching the Memory sidebar badge of 2 and §10.2 of this file. |
+| **Phase 3** · Typography roles | The Phase 3 brief called plan §3.3 "the 6 roles" | Plan §3.3 has seven rows (display, section, body, metadata, amounts, narration, email body). All seven are modelled in `design.json`, rendered in `prototype/design/gallery.html` and specified in `docs/design-system.md`. No plan text changed. |
+| **Phase 3** · next/font checkbox in §3.7 | "Fonts are self-hosted by `next/font`" ticked in Phase 3, before the Next.js app exists (scaffold is Day 5, Phase 5) | `prototype/src/styles/fonts.ts` holds the `next/font/google` config for Fraunces, Inter and IBM Plex Mono; the static gallery makes no external request and renders in the fallback stacks (Georgia, system-ui, Consolas). Self-hosting takes effect when the Phase 5 build applies the font variables in `app/layout.tsx`. §3.7 states this timing explicitly. |
 
 ---
 

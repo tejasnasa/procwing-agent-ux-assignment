@@ -1,0 +1,1533 @@
+{
+  "meta": {
+    "version": "phase3-1.0",
+    "phase": "Phase 3 — Visual design system and interaction patterns",
+    "title": "ProcWing design system — tokens, themes, components and interaction patterns",
+    "scriptedDate": "2026-12-22",
+    "authoredBy": "Hand-authored design system for the ProcWing prototype, written from plan.md §3. It is not derived from the source files; where it quotes figures or copy they come from the Phase 0 seed, behaviour.json or ia.json.",
+    "humanDoc": "docs/design-system.md",
+    "gallery": "prototype/design/gallery.html",
+    "checkedBy": "scripts/validate_design.py -> docs/design-verification.md + scripts/test_gallery_keyboard.cjs",
+    "note": "Single source of truth for the visual language. Phase 4 quotes these classes, states and copy patterns; Phase 5 consumes tokens.css, globals.css, components.css and fonts.ts; the static gallery is the Phase 3 stand-in for the future /settings/components route and is not linked in navigation."
+  },
+  "direction": {
+    "summary": "A well-kept ledger on warm paper with a calm, precise assistant sitting beside it.",
+    "principles": [
+      {
+        "id": "warm-paper-ledger",
+        "title": "Warm-paper ledger, not a dashboard",
+        "detail": "The reference feeling is a well-kept ledger on warm paper. The workspace borrows spreadsheets' virtues (density, alignment, tabular numbers) and removes their vices (no status, no explanation, everything equally loud)."
+      },
+      {
+        "id": "not-these-things",
+        "title": "Not an analytics dashboard, consumer chat or sci-fi AI",
+        "detail": "No wall of KPI tiles, no speech bubbles for emails, no glowing assistant mascot. One clear decision or number leads each screen."
+      },
+      {
+        "id": "desktop-first",
+        "title": "Desktop-first at 1440 × 900",
+        "detail": "Designed at 1440 × 900 and usable down to 1024 px wide. Below 1024 px the sidebar collapses to icons and the Replies context rail moves below the thread. No phone layout is promised."
+      },
+      {
+        "id": "density",
+        "title": "Ledger density",
+        "detail": "14 px base text; table rows 48 px; card padding 20 px. Comfortable enough for reading emails, tight enough for a ledger."
+      },
+      {
+        "id": "flat-surfaces",
+        "title": "Flat surfaces, 1 px warm-grey borders",
+        "detail": "Radius 12 px on cards, 8 px on inputs and buttons. Shadow appears only on overlays, popovers and the active decision card. No gradients, no glassmorphism, no neon."
+      },
+      {
+        "id": "hero-decision-or-number",
+        "title": "The hero is the decision or the number",
+        "detail": "Every screen sets its decision or headline number in the serif display face (Fraunces); everything else stays quiet in Inter."
+      }
+    ],
+    "antiPatterns": ["generic analytics dashboard", "consumer chat app", "sci-fi AI product"],
+    "desktopFirst": {
+      "designWidthPx": 1440,
+      "designHeightPx": 900,
+      "minUsableWidthPx": 1024,
+      "below1024": "Sidebar collapses to icons and the Replies context rail moves below the thread.",
+      "phoneLayoutPromised": false
+    },
+    "density": {
+      "baseFontPx": 14,
+      "tableRowPx": 48,
+      "cardPaddingPx": 20
+    },
+    "surfaces": {
+      "borderPx": 1,
+      "borderToken": "--line",
+      "cardRadiusPx": 12,
+      "controlRadiusPx": 8,
+      "shadowsOnlyOn": ["overlays", "popovers", "active decision card"],
+      "gradients": false,
+      "glassmorphism": false,
+      "neon": false
+    },
+    "hero": {
+      "rule": "The hero of every screen is the decision or the number, set in the serif display face; everything else stays quiet.",
+      "face": "Fraunces",
+      "usedOncePerScreen": true
+    }
+  },
+  "colors": {
+    "tokens": [
+      {
+        "token": "--canvas",
+        "name": "canvas",
+        "hex": "#FAF8F4",
+        "value": [250, 248, 244],
+        "group": "surface",
+        "usedFor": "App background, warm paper"
+      },
+      {
+        "token": "--surface",
+        "name": "surface",
+        "hex": "#FFFFFF",
+        "value": [255, 255, 255],
+        "group": "surface",
+        "usedFor": "Cards, tables, reading pane"
+      },
+      {
+        "token": "--surface-sunk",
+        "name": "surface-sunk",
+        "hex": "#F4F0E8",
+        "value": [244, 240, 232],
+        "group": "surface",
+        "usedFor": "Grouped rows, inset panels, code-like narration"
+      },
+      {
+        "token": "--ink",
+        "name": "ink",
+        "hex": "#1C1917",
+        "value": [28, 25, 23],
+        "group": "ink",
+        "usedFor": "Headings, amounts, primary text"
+      },
+      {
+        "token": "--ink-muted",
+        "name": "ink-muted",
+        "hex": "#6B655D",
+        "value": [107, 101, 93],
+        "group": "ink",
+        "usedFor": "Metadata, labels, secondary text"
+      },
+      {
+        "token": "--line",
+        "name": "line",
+        "hex": "#E7E1D8",
+        "value": [231, 225, 216],
+        "group": "line",
+        "usedFor": "Borders and dividers"
+      },
+      {
+        "token": "--brand",
+        "name": "brand",
+        "hex": "#0E5E45",
+        "value": [14, 94, 69],
+        "group": "brand",
+        "usedFor": "Primary buttons, selected nav, confirmed money",
+        "rules": ["Deep ink green, not purple."]
+      },
+      {
+        "token": "--brand-tint",
+        "name": "brand-tint",
+        "hex": "#E6F1EC",
+        "value": [230, 241, 236],
+        "group": "brand",
+        "usedFor": "Confirmed chips, success toasts",
+        "rules": ["Background fill only; never a text colour on white. Pair with --brand text."]
+      },
+      {
+        "token": "--attention",
+        "name": "attention",
+        "hex": "#A85508",
+        "value": [168, 85, 8],
+        "group": "semantic",
+        "usedFor": "Needs your call, vague promises, soon-due"
+      },
+      {
+        "token": "--attention-tint",
+        "name": "attention-tint",
+        "hex": "#FBF0DD",
+        "value": [251, 240, 221],
+        "group": "semantic",
+        "usedFor": "Needs-review backgrounds and chips",
+        "rules": ["Background fill only; never a text colour on white."]
+      },
+      {
+        "token": "--conflict",
+        "name": "conflict",
+        "hex": "#B42318",
+        "value": [180, 35, 24],
+        "group": "semantic",
+        "usedFor": "Conflicting signals, overdue, broken promise"
+      },
+      {
+        "token": "--conflict-tint",
+        "name": "conflict-tint",
+        "hex": "#FCEBE8",
+        "value": [252, 235, 232],
+        "group": "semantic",
+        "usedFor": "Conflict cards and tags",
+        "rules": ["Background fill only; never a text colour on white."]
+      },
+      {
+        "token": "--unsure",
+        "name": "unsure",
+        "hex": "#5B4BD6",
+        "value": [91, 75, 214],
+        "group": "semantic",
+        "usedFor": "Not sure band, unclear replies, pending suggestions"
+      },
+      {
+        "token": "--unsure-tint",
+        "name": "unsure-tint",
+        "hex": "#EEEBFA",
+        "value": [238, 235, 250],
+        "group": "semantic",
+        "usedFor": "Not-sure panels and chips",
+        "rules": ["Background fill only; never a text colour on white."]
+      },
+      {
+        "token": "--info",
+        "name": "info",
+        "hex": "#1D5FA8",
+        "value": [29, 95, 168],
+        "group": "semantic",
+        "usedFor": "Links, informational chips, ask answers citing sources"
+      },
+      {
+        "token": "--info-tint",
+        "name": "info-tint",
+        "hex": "#E7F0FA",
+        "value": [231, 240, 250],
+        "group": "semantic",
+        "usedFor": "Source chips on hover",
+        "rules": ["Background fill only; never a text colour on white."]
+      }
+    ],
+    "semanticRoles": [
+      {
+        "id": "clear",
+        "name": "Clear / green",
+        "meaning": "Money confirmed or received",
+        "color": "--brand",
+        "background": "--brand-tint",
+        "bands": ["Looks clear"]
+      },
+      {
+        "id": "call",
+        "name": "Call / amber",
+        "meaning": "Attention — Meera's call",
+        "color": "--attention",
+        "background": "--attention-tint",
+        "bands": ["Needs your call"]
+      },
+      {
+        "id": "unsure",
+        "name": "Unsure / violet",
+        "meaning": "The agent is unsure",
+        "color": "--unsure",
+        "background": "--unsure-tint",
+        "bands": ["Not sure"]
+      },
+      {
+        "id": "conflict",
+        "name": "Conflict / red",
+        "meaning": "Conflict, overdue or at risk",
+        "color": "--conflict",
+        "background": "--conflict-tint",
+        "bands": ["Conflicting signals"]
+      },
+      {
+        "id": "info",
+        "name": "Info / blue",
+        "meaning": "Links, informational chips, Ask answers citing sources",
+        "color": "--info",
+        "background": "--info-tint",
+        "bands": []
+      }
+    ],
+    "usageRules": [
+      "Colour carries meaning and is always paired with a word or icon.",
+      "Green means money confirmed or received; amber means Meera's call; violet means the agent is unsure; red means conflict, overdue or at risk.",
+      "Brand is a deep ink green (--brand #0E5E45), not purple.",
+      "Tint tokens (--brand-tint, --attention-tint, --conflict-tint, --unsure-tint, --info-tint) are background fills only and are never used as text colours on white.",
+      "Amber and violet tints are backgrounds only, never text colours on white.",
+      "Status is never colour alone: a dot or tag always sits beside a text label."
+    ],
+    "contrast": [
+      {
+        "id": "brand-on-brand-tint",
+        "foreground": "--brand",
+        "background": "--brand-tint",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 6.71,
+        "passes": true,
+        "usedFor": "Looks clear pill, confirmed chips, success toasts"
+      },
+      {
+        "id": "attention-on-attention-tint",
+        "foreground": "--attention",
+        "background": "--attention-tint",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 4.69,
+        "passes": true,
+        "usedFor": "Needs your call pill, needs-review chips, amber deduction line"
+      },
+      {
+        "id": "conflict-on-conflict-tint",
+        "foreground": "--conflict",
+        "background": "--conflict-tint",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 5.69,
+        "passes": true,
+        "usedFor": "Conflicting signals tag, conflict cards"
+      },
+      {
+        "id": "unsure-on-unsure-tint",
+        "foreground": "--unsure",
+        "background": "--unsure-tint",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 5.23,
+        "passes": true,
+        "usedFor": "Not sure pill, not-sure panels, pending suggestions"
+      },
+      {
+        "id": "info-on-info-tint",
+        "foreground": "--info",
+        "background": "--info-tint",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 5.61,
+        "passes": true,
+        "usedFor": "Source chips on hover, informational chips"
+      },
+      {
+        "id": "ink-on-surface",
+        "foreground": "--ink",
+        "background": "--surface",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 17.49,
+        "passes": true,
+        "usedFor": "Primary text on cards and tables"
+      },
+      {
+        "id": "ink-on-canvas",
+        "foreground": "--ink",
+        "background": "--canvas",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 16.49,
+        "passes": true,
+        "usedFor": "Primary text on the warm-paper canvas"
+      },
+      {
+        "id": "ink-muted-on-surface",
+        "foreground": "--ink-muted",
+        "background": "--surface",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 5.76,
+        "passes": true,
+        "usedFor": "Metadata and labels on cards"
+      },
+      {
+        "id": "ink-muted-on-canvas",
+        "foreground": "--ink-muted",
+        "background": "--canvas",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 5.43,
+        "passes": true,
+        "usedFor": "Metadata and labels on the canvas"
+      },
+      {
+        "id": "surface-on-brand",
+        "foreground": "--surface",
+        "background": "--brand",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 7.76,
+        "passes": true,
+        "usedFor": "Primary button labels and selected nav text"
+      },
+      {
+        "id": "ink-on-surface-sunk",
+        "foreground": "--ink",
+        "background": "--surface-sunk",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 15.39,
+        "passes": true,
+        "usedFor": "Narration pills and inset panels"
+      },
+      {
+        "id": "ink-muted-on-surface-sunk",
+        "foreground": "--ink-muted",
+        "background": "--surface-sunk",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 5.07,
+        "passes": true,
+        "usedFor": "Secondary metadata inside inset panels"
+      },
+      {
+        "id": "info-on-surface",
+        "foreground": "--info",
+        "background": "--surface",
+        "kind": "text",
+        "minRatio": 4.5,
+        "ratio": 6.45,
+        "passes": true,
+        "usedFor": "Inline SourceLinks on cards"
+      }
+    ]
+  },
+  "typography": {
+    "fonts": [
+      {
+        "id": "display",
+        "name": "Fraunces",
+        "kind": "variable serif",
+        "role": "Display and page titles",
+        "fallback": ["Georgia", "serif"],
+        "stack": "var(--font-display, \"Fraunces\"), Georgia, serif",
+        "nextFontImport": "Fraunces",
+        "nextFontVariable": "--font-display",
+        "nextFontModule": "prototype/src/styles/fonts.ts",
+        "note": "next/font/google self-hosts Fraunces at build time. Until the Phase 5 build applies the variable, the fallback stack Georgia, serif applies."
+      },
+      {
+        "id": "sans",
+        "name": "Inter",
+        "kind": "variable sans",
+        "role": "UI, body, titles, metadata and amounts",
+        "fallback": ["system-ui", "sans-serif"],
+        "stack": "var(--font-sans, \"Inter\"), system-ui, sans-serif",
+        "nextFontImport": "Inter",
+        "nextFontVariable": "--font-sans",
+        "nextFontModule": "prototype/src/styles/fonts.ts",
+        "note": "next/font/google self-hosts Inter at build time; the fallback stack system-ui, sans-serif applies until then or if a font file fails to load."
+      },
+      {
+        "id": "mono",
+        "name": "IBM Plex Mono",
+        "kind": "static (fixed weights)",
+        "role": "Bank narration, UTRs and references",
+        "fallback": ["Consolas", "monospace"],
+        "stack": "var(--font-mono, \"IBM Plex Mono\"), Consolas, monospace",
+        "nextFontImport": "IBM_Plex_Mono",
+        "nextFontVariable": "--font-mono",
+        "nextFontModule": "prototype/src/styles/fonts.ts",
+        "note": "IBM Plex Mono is not a variable font, so fonts.ts declares explicit weights. next/font/google self-hosts it at build time; Consolas, monospace applies until then."
+      }
+    ],
+    "selfHosting": "Fonts are loaded with next/font/google, which self-hosts all three at build time and exposes them as CSS variables (--font-display, --font-sans, --font-mono). There is no request to Google at runtime, no layout shift, and the app works fully offline; the fallback stacks still apply if a font file fails to load. The Phase 3 static gallery makes no external request and renders in the fallback stacks.",
+    "roles": [
+      {
+        "id": "display",
+        "name": "Display and page titles",
+        "face": "Fraunces",
+        "font": "display",
+        "sizePx": "26–30",
+        "sizeRange": [26, 30],
+        "weight": 600,
+        "lineHeight": 1.15,
+        "notes": "Used once per screen. Greeting 24 px / 600.",
+        "sample": "Which invoices does Trident's ₹1,67,610 cover?"
+      },
+      {
+        "id": "section-title",
+        "name": "Section and card titles",
+        "face": "Inter",
+        "font": "sans",
+        "sizePx": "15–16",
+        "sizeRange": [15, 16],
+        "weight": 600,
+        "lineHeight": 1.35,
+        "notes": "Sentence case, no all-caps.",
+        "sample": "Also waiting on you"
+      },
+      {
+        "id": "body-ui",
+        "name": "Body and UI",
+        "face": "Inter",
+        "font": "sans",
+        "sizePx": 14,
+        "weight": 400,
+        "labelWeight": 500,
+        "labelSizePx": 13,
+        "lineHeight": 1.5,
+        "uiLineHeight": 1.35,
+        "notes": "14 px / 400; labels 13 px / 500. Line height 1.5 for body, 1.35 for UI.",
+        "sample": "I think it's INV-133 and INV-134: the amount matches to the rupee."
+      },
+      {
+        "id": "metadata",
+        "name": "Metadata and eyebrows",
+        "face": "Inter",
+        "font": "sans",
+        "sizePx": "12–12.5",
+        "sizeRange": [12, 12.5],
+        "weight": 500,
+        "lineHeight": 1.35,
+        "eyebrowSizePx": 11,
+        "eyebrowTrackingEm": 0.04,
+        "notes": "Muted ink; eyebrows can be uppercase 11 px with 0.04em tracking.",
+        "sample": "Payment · Waiting 10 days"
+      },
+      {
+        "id": "amount",
+        "name": "Amounts",
+        "face": "Inter (tabular-nums)",
+        "font": "sans",
+        "sizePx": "inherits",
+        "weight": 400,
+        "totalWeight": 600,
+        "numeric": "tabular-nums",
+        "align": "right in tables",
+        "notes": "Inherits size, weight 600 for totals; right-aligned in tables.",
+        "sample": "₹1,67,610"
+      },
+      {
+        "id": "narration",
+        "name": "Bank narration, UTRs, references",
+        "face": "IBM Plex Mono",
+        "font": "mono",
+        "sizePx": 12.5,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "container": "--surface-sunk pills for copyability",
+        "notes": "Shown in --surface-sunk pills for copyability.",
+        "sample": "NEFT CR-KKBK0000960-TRIDENT HW MART-"
+      },
+      {
+        "id": "email-body",
+        "name": "Email body",
+        "face": "Inter",
+        "font": "sans",
+        "sizePx": 14.5,
+        "weight": 400,
+        "lineHeight": 1.6,
+        "notes": "Rendered as a quoted message, not in a speech bubble.",
+        "sample": "Hi team, we have released Rs 1,67,610 today. Remaining by end of January."
+      }
+    ],
+    "scale": {
+      "sizes": [
+        { "token": "--fs-eyebrow", "px": 11, "usedFor": "Uppercase eyebrows (with 0.04em tracking)" },
+        { "token": "--fs-meta", "px": 12, "usedFor": "Lower bound of metadata" },
+        { "token": "--fs-sm", "px": 12.5, "usedFor": "Metadata, mono narration pills" },
+        { "token": "--fs-label", "px": 13, "usedFor": "Labels and small UI" },
+        { "token": "--fs-base", "px": 14, "usedFor": "Body and UI base" },
+        { "token": "--fs-email", "px": 14.5, "usedFor": "Email body" },
+        { "token": "--fs-card-title", "px": 15, "usedFor": "Card titles" },
+        { "token": "--fs-section", "px": 16, "usedFor": "Section titles" },
+        { "token": "--fs-greeting", "px": 24, "usedFor": "Greeting" },
+        { "token": "--fs-display-sm", "px": 26, "usedFor": "Display lower bound" },
+        { "token": "--fs-display", "px": 30, "usedFor": "Display upper bound and hero amounts" }
+      ],
+      "weights": {
+        "regular": 400,
+        "medium": 500,
+        "semibold": 600
+      },
+      "lineHeights": {
+        "display": 1.15,
+        "body": 1.5,
+        "ui": 1.35,
+        "email": 1.6
+      },
+      "tracking": {
+        "eyebrowEm": 0.04,
+        "tightEm": -0.01
+      }
+    }
+  },
+  "layout": {
+    "spacingScale": [4, 8, 12, 16, 20, 24, 32, 40, 48],
+    "grid": {
+      "maxWidthPx": 1320,
+      "sidePaddingPx": 32,
+      "columns": 12,
+      "gutterPx": 24
+    },
+    "radii": {
+      "cardPx": 12,
+      "controlPx": 8,
+      "pillPx": 999,
+      "smallPx": 4,
+      "avatarPx": 999,
+      "rules": "Radius 12 px on cards, 8 px on inputs and buttons; pills fully rounded."
+    },
+    "border": {
+      "widthPx": 1,
+      "token": "--line",
+      "rule": "Flat surfaces use 1 px --line borders; no shadows except overlays, popovers and the active decision card."
+    },
+    "shadows": [
+      {
+        "token": "--elevation-overlay",
+        "value": "0 8px 24px rgba(28, 25, 23, 0.12), 0 2px 6px rgba(28, 25, 23, 0.06)",
+        "usedFor": "Overlays: sheets, modals, side panels and the Ask panel"
+      },
+      {
+        "token": "--elevation-popover",
+        "value": "0 4px 12px rgba(28, 25, 23, 0.10)",
+        "usedFor": "Popovers, menus and tooltips"
+      },
+      {
+        "token": "--elevation-active-card",
+        "value": "0 2px 8px rgba(28, 25, 23, 0.08)",
+        "usedFor": "The active decision card only (hover or focus)"
+      }
+    ],
+    "splits": [
+      { "screen": "today", "columns": [8, 4], "note": "Decision queue + outlook rail" },
+      { "screen": "payments", "columns": [4, 8], "note": "List column + match workspace" },
+      { "screen": "replies", "columns": [3.5, 5.5, 3], "note": "List + reading pane + context rail" },
+      { "screen": "followups-editor", "columns": [6, 6], "note": "Step timeline + preview and impact" }
+    ],
+    "sticky": [
+      { "id": "sticky-page-headers", "rule": "Sticky page headers on detail pages (invoice, customer and payment workspace)." },
+      { "id": "sticky-table-headers", "rule": "Sticky table headers in ledgers with more than 12 rows.", "thresholdRows": 12 }
+    ],
+    "breakpoints": {
+      "designPx": 1440,
+      "minUsablePx": 1024,
+      "repliesRailBelowPx": 1280,
+      "sidebarCollapseBelowPx": 1024,
+      "rules": [
+        "Designed at 1440 × 900; usable down to 1024 px wide.",
+        "Under 1280 px the Replies context rail moves below the thread.",
+        "Below 1024 px the sidebar collapses to icons.",
+        "No phone layout is promised."
+      ]
+    },
+    "zIndex": [
+      { "token": "--z-base", "value": 0, "usedFor": "Page content" },
+      { "token": "--z-sticky", "value": 10, "usedFor": "Sticky page headers and sticky table headers" },
+      { "token": "--z-popover", "value": 30, "usedFor": "Popovers, menus and tooltips" },
+      { "token": "--z-overlay", "value": 40, "usedFor": "Sheets, modals, Ask panel and side peeks" },
+      { "token": "--z-toast", "value": 50, "usedFor": "Toasts (bottom-left)" }
+    ]
+  },
+  "motion": {
+    "durations": [
+      { "id": "hover", "ms": 150, "easing": "ease-out", "usedFor": "Hover and focus state changes" },
+      { "id": "toasts", "ms": 180, "easing": "ease-out", "usedFor": "Toast enter and leave" },
+      { "id": "sheets", "ms": 220, "easing": "ease-out", "usedFor": "Sheets, modals and the Ask panel" },
+      { "id": "evidence-highlight", "ms": 300, "easing": "ease-out", "usedFor": "Evidence highlight when jumping from a citation to its source" },
+      { "id": "agent-thinking", "ms": 600, "easing": "linear", "usedFor": "Maximum 'agent thinking' shimmer on Ask answers; runs at most 600 ms and never loops" }
+    ],
+    "rangeRule": "Hovers, sheets and toasts run 150–220 ms ease-out; the evidence highlight runs 300 ms.",
+    "loopingDecorativeAnimation": false,
+    "reducedMotion": {
+      "mediaQuery": "prefers-reduced-motion: reduce",
+      "rule": "Remove transforms and keep opacity only.",
+      "css": "Under prefers-reduced-motion: reduce, transitions use opacity only and all transforms, slides, shimmer movement and the resolved-card exit slide are removed."
+    }
+  },
+  "components": [
+    {
+      "id": "confidence-pill",
+      "name": "ConfidencePill",
+      "purpose": "Shows how sure ProcWing is in plain words, with a colour dot and a label — never a bare percentage.",
+      "anatomy": ["dot", "label", "optional conflict tag", "tooltip"],
+      "behaviourRules": [
+        "Dot + label: 'Looks clear' (green), 'Needs your call' (amber), 'Not sure' (violet); optional red tag 'Conflicting signals'.",
+        "Label is always text, never colour alone.",
+        "Hover or focus shows a tooltip: what the band means and what happens on confirm.",
+        "No bare percentages: the three bands replace confidence scores.",
+        "When two pieces of evidence disagree, the pill shows 'Needs your call' with the 'Conflicting signals' tag; conflicts are never averaged into a confident answer."
+      ],
+      "states": [
+        { "id": "default", "label": "Default", "description": "Resting pill in the Looks clear band, inline in a card header." },
+        { "id": "clear", "label": "Looks clear", "description": "Solid ink-green dot + 'Looks clear'; tooltip explains the band and that Confirm records it in one click." },
+        { "id": "call", "label": "Needs your call", "description": "Amber dot + 'Needs your call'; recommendation shown first and alternatives behind 'Not this?'." },
+        { "id": "unsure", "label": "Not sure", "description": "Violet outline + 'Not sure'; two or three interpretations follow as radio options." },
+        { "id": "conflict", "label": "Conflicting signals", "description": "Needs your call pill with the red 'Conflicting signals' tag beside it." },
+        { "id": "focus", "label": "Focus", "description": "Keyboard focus ring with the tooltip open." },
+        { "id": "disabled", "label": "Disabled", "description": "Muted pill on a resolved or read-only record; tooltip still available." }
+      ],
+      "props": [
+        { "name": "band", "type": "\"clear\" | \"call\" | \"unsure\"", "required": true, "description": "The confidence band from the seed record; the component never computes it." },
+        { "name": "conflict", "type": "boolean", "required": false, "description": "Shows the red 'Conflicting signals' tag. Only valid with band=\"call\"." },
+        { "name": "disabled", "type": "boolean", "required": false, "description": "Muted rendering for resolved or read-only records." },
+        { "name": "className", "type": "string", "required": false, "description": "Optional extra class." }
+      ],
+      "accessibility": {
+        "role": "status",
+        "aria": ["role=\"status\" on the pill text wrapper", "aria-hidden=\"true\" on the colour dot", "Tooltip linked with aria-describedby and shown on focus as well as hover", "Conflict tag is plain text 'Conflicting signals', not an icon alone"],
+        "textPlusColour": "The band name is always written next to the dot; conflict is the words 'Conflicting signals' beside the red tag.",
+        "keyboard": "Focusable only when a tooltip adds information; the tooltip opens on focus and closes on blur or Esc."
+      },
+      "cssClass": "pw-confidence-pill",
+      "galleryAnchor": "cmp-confidence-pill"
+    },
+    {
+      "id": "evidence-chip",
+      "name": "EvidenceChip",
+      "purpose": "A single fact backing the agent's reading. Clicking a chip jumps to its source.",
+      "anatomy": ["icon", "one fact", "collapsed '+N more' button", "expanded evidence list"],
+      "behaviourRules": [
+        "Small icon + one fact, e.g. 'Bank narration · TRIDENT HW MART', 'Reply · 12 Dec', '₹1,67,610 = INV-133 + INV-134'.",
+        "Clicking a chip jumps to its source and highlights it for 300 ms.",
+        "Max three chips visible; '+2 more' expands a full evidence list.",
+        "Chips never truncate the fact mid-figure; long facts wrap inside the chip.",
+        "Each chip is a real button or link whose accessible name names the source type and the fact."
+      ],
+      "states": [
+        { "id": "default", "label": "Default", "description": "A single evidence chip for TXN90006: 'Bank narration · TRIDENT HW MART'." },
+        { "id": "hover", "label": "Hover", "description": "Pointer hover raises the border to --brand and shows the jump affordance." },
+        { "id": "focus", "label": "Focus", "description": "2 px --brand focus ring with 2 px offset." },
+        { "id": "collapsed", "label": "Collapsed (+2 more)", "description": "Three chips visible (narration, amount, reply) with a '+2 more' button for the remaining two TXN90006 evidence lines." },
+        { "id": "expanded", "label": "Expanded", "description": "All five TXN90006 evidence lines shown in a labelled list, including the weak reply hint and memory rule R1." }
+      ],
+      "props": [
+        { "name": "icon", "type": "ReactNode", "required": false, "description": "Small leading icon (lucide name in Phase 5)." },
+        { "name": "fact", "type": "string", "required": true, "description": "One fact, e.g. 'Bank narration · TRIDENT HW MART'." },
+        { "name": "href", "type": "string", "required": false, "description": "Route or entity target the chip jumps to." },
+        { "name": "onJump", "type": "() => void", "required": false, "description": "Opens a side peek or highlights the source when no route applies." },
+        { "name": "evidence", "type": "EvidenceItem[]", "required": false, "description": "Full evidence list; enables the max-three + '+N more' collapse." },
+        { "name": "maxVisible", "type": "number", "required": false, "description": "Defaults to 3." }
+      ],
+      "accessibility": {
+        "role": "list",
+        "aria": ["Container role=\"list\" when showing an evidence set; each chip is a button/link", "The '+2 more' button has aria-expanded and aria-controls pointing at the full list", "Decorative icons are aria-hidden=\"true\""],
+        "textPlusColour": "Strength labels (strong, medium, weak, negative) are words, not colours alone.",
+        "keyboard": "Tab reaches each chip; Enter or Space jumps to the source; Esc closes an opened side peek."
+      },
+      "cssClass": "pw-evidence-chip",
+      "galleryAnchor": "cmp-evidence-chip"
+    },
+    {
+      "id": "agent-note",
+      "name": "AgentNote",
+      "purpose": "ProcWing's first-person explanation of what it thinks and why.",
+      "anatomy": ["left border in band colour", "small 'ProcWing' mark", "one or two first-person sentences"],
+      "behaviourRules": [
+        "Left border in the band colour (brand for clear, attention for call, unsure for unsure).",
+        "Small 'ProcWing' mark names the speaker.",
+        "One or two sentences in the first person: always states what the agent thinks and why.",
+        "Never used for marketing, empty praise or exclamation marks.",
+        "Says what it does not know and explains the consequence of each choice."
+      ],
+      "states": [
+        { "id": "default", "label": "Default", "description": "Resting clear-band note on the Trident card: 'I think it's INV-133 and INV-134: the amount matches to the rupee.'" },
+        { "id": "clear", "label": "Looks clear", "description": "Ink-green left border; confident first-person reading." },
+        { "id": "call", "label": "Needs your call", "description": "Amber left border; 'I think this is… Here's why. It's your call because…'." },
+        { "id": "unsure", "label": "Not sure", "description": "Violet left border; 'I'm not sure what this means. Here's what I think it could be.'" },
+        { "id": "loading", "label": "Loading", "description": "Two quiet skeleton lines under the ProcWing mark while the reading resolves." }
+      ],
+      "props": [
+        { "name": "band", "type": "\"clear\" | \"call\" | \"unsure\"", "required": true, "description": "Sets the left border colour." },
+        { "name": "children", "type": "ReactNode", "required": true, "description": "One or two sentences in the agent's voice." },
+        { "name": "mark", "type": "string", "required": false, "description": "Speaker label; defaults to 'ProcWing'." },
+        { "name": "loading", "type": "boolean", "required": false, "description": "Shows the skeleton lines." }
+      ],
+      "accessibility": {
+        "role": "note",
+        "aria": ["aria-label=\"Note from ProcWing\" on the wrapper", "The speaker mark is text, not an image"],
+        "textPlusColour": "The ProcWing mark and the note text carry the meaning; the left border is supplementary.",
+        "keyboard": "Not focusable; contains no controls."
+      },
+      "cssClass": "pw-agent-note",
+      "galleryAnchor": "cmp-agent-note"
+    },
+    {
+      "id": "decision-card",
+      "name": "DecisionCard",
+      "purpose": "The unit of Today's queue: one decision with its evidence, explanation and actions.",
+      "anatomy": ["eyebrow (category · urgency)", "confidence pill", "serif headline question", "amount", "agent note", "evidence chips", "primary and secondary actions", "overflow menu (Not today / Why am I seeing this?)"],
+      "behaviourRules": [
+        "Eyebrow names category and urgency, e.g. 'Payment · Waiting 10 days'.",
+        "Headline is a question in the serif display face; the amount is set in tabular numerals.",
+        "Shows an AgentNote and max three EvidenceChips with '+N more' for the rest.",
+        "Whole card is clickable to open; the primary button stops propagation and goes straight to the action.",
+        "Primary plus secondary action; overflow menu holds 'Not today' (Tomorrow, Next week, Pick a date) and 'Why am I seeing this?'.",
+        "Resolved cards animate out and the queue count drops by one; focus lands on the next card.",
+        "Conflicts show the red 'Conflicting signals' tag; the Not sure card orders its interpretations as radio options.",
+        "At most six individual cards render on Today; the rest collapse into grouped rows."
+      ],
+      "states": [
+        { "id": "default", "label": "Default (Trident split)", "description": "Payment card: 'Which invoices does Trident's ₹1,67,610 cover?' with Needs your call band, amount, note, three chips and Review split / See why." },
+        { "id": "hover", "label": "Hover / active", "description": "The active decision card is the only card allowed a shadow (--shadow-active-card); it lifts 1 px." },
+        { "id": "focus", "label": "Focus", "description": "Keyboard focus ring on the card and its primary button; primary action is next in tab order." },
+        { "id": "conflict", "label": "Conflict", "description": "Indus Pharma: paid ₹54,010 in full after asking for a short-shipment reduction on INV-123; red 'Conflicting signals' tag and Close dispute / Keep it open actions." },
+        { "id": "broken-promise", "label": "Broken promise", "description": "Mehta Logistics promised ₹50,000 by 15 Dec (P6 · INV-108); it hasn't arrived, and Priya is out until 2 Jan. Actions Review draft / Wait until 2 Jan." },
+        { "id": "not-sure", "label": "Not sure", "description": "Konkan Seafoods replied 'Ok' on INV-127 (Reply R-27); violet outline, three ranked interpretation radios, primary 'Choose interpretation'." },
+        { "id": "resolved", "label": "Resolved", "description": "Resolved Trident card: '₹1,67,610 recorded. 2 invoices closed.' with View INV-133 and Undo; animates out and the queue count drops by one." },
+        { "id": "loading", "label": "Loading", "description": "Skeleton card retaining the layout: eyebrow, headline, note and action bar placeholders." },
+        { "id": "disabled", "label": "Disabled", "description": "Card locked while TXN90006 is being recorded elsewhere: actions inert and a quiet line says 'Recording this payment in another tab…'." }
+      ],
+      "props": [
+        { "name": "cardId", "type": "string", "required": true, "description": "Today card id from ia.json todayQueue (e.g. the Trident card)." },
+        { "name": "eyebrow", "type": "string", "required": true, "description": "Category · urgency, e.g. 'Payment · Waiting 10 days'." },
+        { "name": "headline", "type": "string", "required": true, "description": "Question in the serif display face." },
+        { "name": "amount", "type": "number | null", "required": false, "description": "Value at stake in whole rupees; right-aligned tabular numerals." },
+        { "name": "band", "type": "\"clear\" | \"call\" | \"unsure\"", "required": true, "description": "Band for the ConfidencePill and AgentNote." },
+        { "name": "conflict", "type": "boolean", "required": false, "description": "Shows the red 'Conflicting signals' tag." },
+        { "name": "note", "type": "string", "required": true, "description": "AgentNote copy in the agent's first-person voice." },
+        { "name": "evidence", "type": "EvidenceItem[]", "required": true, "description": "Evidence chips; max three visible plus '+N more'." },
+        { "name": "primaryAction", "type": "{ label: string; onClick: () => void; href?: string }", "required": true, "description": "Stops propagation and goes straight to the action." },
+        { "name": "secondaryAction", "type": "{ label: string; onClick: () => void }", "required": false, "description": "Secondary action beside the primary." },
+        { "name": "onOpen", "type": "() => void", "required": true, "description": "Whole-card click handler." },
+        { "name": "status", "type": "\"active\" | \"resolved\" | \"loading\" | \"disabled\"", "required": false, "description": "Visual state; defaults to active." }
+      ],
+      "accessibility": {
+        "role": "article",
+        "aria": ["article with aria-labelledby pointing at the headline", "The whole-card click target is the headline link/button, not a click handler on a div alone", "ConfidencePill role=\"status\" inside the header", "Overflow menu button has aria-haspopup=\"menu\" and aria-expanded"],
+        "textPlusColour": "Band label, conflict tag words and amount are always text; colour is supplementary.",
+        "keyboard": "J/K move between cards, Enter opens the focused card, S opens snooze; primary action is reachable with Tab; overflow menu opens with Enter and closes with Esc."
+      },
+      "cssClass": "pw-decision-card",
+      "galleryAnchor": "cmp-decision-card"
+    },
+    {
+      "id": "source-link",
+      "name": "SourceLink",
+      "purpose": "Inline link to an entity that opens a side peek when one is available, otherwise navigates.",
+      "anatomy": ["optional entity icon", "entity type + identifier", "optional date or context"],
+      "behaviourRules": [
+        "Inline link with entity type and identifier, e.g. 'INV-134', 'TXN90006 · 12 Dec', 'Email · 12 Dec'.",
+        "Opens the entity in a side peek when one is available; otherwise navigates to its route.",
+        "Every figure or entity mention in an answer, evidence line or timeline is a SourceLink.",
+        "Links are --info blue on surfaces and always show the entity identifier as text."
+      ],
+      "states": [
+        { "id": "default", "label": "Default", "description": "'INV-134' inline link in --info blue." },
+        { "id": "hover", "label": "Hover", "description": "Underline plus --info-tint background pill." },
+        { "id": "focus", "label": "Focus", "description": "2 px --brand focus ring with 2 px offset." },
+        { "id": "disabled", "label": "Disabled", "description": "Identifier with no target in this workspace (e.g. a removed attachment); muted, not focusable, titled 'Not in this workspace'." }
+      ],
+      "props": [
+        { "name": "entityType", "type": "\"invoice\" | \"payment\" | \"reply\" | \"customer\" | \"promise\" | \"rule\" | \"email\"", "required": true, "description": "Shown in the accessible name and optional prefix." },
+        { "name": "id", "type": "string", "required": true, "description": "Identifier shown as the link text, e.g. 'INV-134' or 'TXN90006 · 12 Dec'." },
+        { "name": "to", "type": "string", "required": false, "description": "Route to navigate to when no side peek is available." },
+        { "name": "peekId", "type": "string", "required": false, "description": "Entity opened in the side peek when available." },
+        { "name": "disabled", "type": "boolean", "required": false, "description": "Renders the identifier without a target." }
+      ],
+      "accessibility": {
+        "role": "link",
+        "aria": ["Native anchor with href; side-peek triggers are buttons with aria-haspopup=\"dialog\"", "Accessible name includes the entity type, e.g. 'Invoice INV-134'"],
+        "textPlusColour": "The identifier text is always visible; blue is not the only cue (underline on hover/focus).",
+        "keyboard": "Tab focuses; Enter opens; Esc closes the side peek and returns focus to the link."
+      },
+      "cssClass": "pw-source-link",
+      "galleryAnchor": "cmp-source-link"
+    },
+    {
+      "id": "money-input",
+      "name": "MoneyInput",
+      "purpose": "Right-aligned rupee input with Indian grouping on blur, tabular numerals and a live balance check.",
+      "anatomy": ["rupee prefix ₹", "numeric input", "quick links (Full / Balance)", "live remainder line", "inline error line", "helper tooltip"],
+      "behaviourRules": [
+        "Right-aligned rupee input with Indian grouping on blur and tabular numerals.",
+        "Select-all on focus.",
+        "Live remainder updates on every keystroke.",
+        "Never lets allocation exceed the payment; shows the inline error '₹2,000 more than the payment'.",
+        "No invoice row can receive more than its outstanding; typing more clamps the value and shows 'INV-133 has only ₹35,950 outstanding.'",
+        "Whole rupees only; entered paise are rounded with a tooltip."
+      ],
+      "states": [
+        { "id": "default", "label": "Default", "description": "INV-133 row input showing 35,950 right-aligned with tabular numerals." },
+        { "id": "focus", "label": "Focus", "description": "Value selected on focus, 2 px --brand ring, quick links Full and Balance visible." },
+        { "id": "error", "label": "Error (over the payment)", "description": "INV-134 typed as 1,33,660 so the total is ₹2,000 more than TXN90006; inline error '₹2,000 more than the payment' links the balance back to ₹1,67,610." },
+        { "id": "disabled", "label": "Disabled", "description": "Read-only applied payment row: INV-133 35,950 muted, not focusable, with 'Applied on 22 Dec'." }
+      ],
+      "props": [
+        { "name": "value", "type": "number", "required": true, "description": "Whole rupees; 0 renders empty." },
+        { "name": "onChange", "type": "(value: number) => void", "required": true, "description": "Fires on every keystroke with the whole-rupee value." },
+        { "name": "max", "type": "number", "required": false, "description": "Invoice outstanding; values above it are clamped." },
+        { "name": "paymentRemaining", "type": "number", "required": false, "description": "Remaining payment; drives the over-payment error." },
+        { "name": "quickLinks", "type": "boolean", "required": false, "description": "Shows 'Full' and 'Balance' quick links while focused." },
+        { "name": "disabled", "type": "boolean", "required": false, "description": "Read-only applied state." },
+        { "name": "error", "type": "string", "required": false, "description": "Inline error message; when omitted the component derives '₹2,000 more than the payment'." }
+      ],
+      "accessibility": {
+        "role": "textbox",
+        "aria": ["inputmode=\"numeric\" and type=\"text\" so mobile keyboards still show digits", "aria-invalid=\"true\" and aria-describedby pointing at the error line", "Visible label or aria-label names the invoice, e.g. 'Amount for INV-134'"],
+        "textPlusColour": "Errors are written words next to the field plus a red border; the red border is never the only signal.",
+        "keyboard": "Tab moves through the row's inputs; Enter applies the suggested amount in the split allocator; the error clears as soon as the total is within range."
+      },
+      "cssClass": "pw-money-input",
+      "galleryAnchor": "cmp-money-input"
+    },
+    {
+      "id": "allocation-bar",
+      "name": "AllocationBar",
+      "purpose": "Shows how a payment splits between allocated and unallocated cash, with non-cash deductions on a separate amber line.",
+      "anatomy": ["stacked bar: Allocated (green) · Unallocated (hatched)", "balanced check", "labels under the bar", "balance equation line", "amber deduction line"],
+      "behaviourRules": [
+        "Horizontal stacked bar of the payment: Allocated (green) · Unallocated (hatched).",
+        "Deductions settle an invoice on top of cash and appear as an amber line beneath, e.g. '+ ₹830 TDS → ₹41,500 settled on INV-119'.",
+        "Deductions never consume part of the payment: the bar is payment = allocated + unallocated.",
+        "Labels under the bar show each amount.",
+        "Turns green with a check when Unallocated is ₹0.",
+        "Allocated plus advance cannot exceed the payment; the excess stays visible and the primary action stays disabled until it is resolved."
+      ],
+      "states": [
+        { "id": "default", "label": "Default (partly allocated)", "description": "TXN90006 with only INV-133 entered: ₹35,950 allocated, ₹1,31,660 unallocated hatched." },
+        { "id": "unallocated", "label": "Unallocated", "description": "Nothing allocated yet: the whole ₹1,67,610 bar is hatched and the equation reads 0 allocated + ₹1,67,610 unallocated." },
+        { "id": "balanced", "label": "Balanced", "description": "Trident exact match: ₹35,950 + ₹1,31,660 = ₹1,67,610 allocated, ₹0 unallocated; bar turns green with a check." },
+        { "id": "over-limit", "label": "Over limit", "description": "₹1,69,610 allocated against a ₹1,67,610 payment: a red overflow sliver sits at the right edge and the primary action is disabled until resolved." },
+        { "id": "with-deduction", "label": "With deduction", "description": "Ganga TXN90004: ₹40,670 allocated to INV-119, plus an amber line '₹830 TDS → ₹41,500 settled on INV-119'; the bar itself only shows the cash." }
+      ],
+      "props": [
+        { "name": "paymentAmount", "type": "number", "required": true, "description": "Total bank credit in whole rupees." },
+        { "name": "allocated", "type": "number", "required": true, "description": "Cash applied to invoices." },
+        { "name": "advance", "type": "number", "required": false, "description": "Cash parked as advance on account; counts as allocated." },
+        { "name": "deductions", "type": "{ label: string; amount: number; invoiceNo: string }[]", "required": false, "description": "Non-cash credits shown on the amber line beneath." },
+        { "name": "compact", "type": "boolean", "required": false, "description": "Hides the labels for the sticky payment strip." }
+      ],
+      "accessibility": {
+        "role": "img",
+        "aria": ["role=\"img\" with aria-label summarising the split, e.g. '₹1,67,610 allocated of ₹1,67,610 payment; ₹0 unallocated'", "The balance equation and deduction line are real text beside the bar"],
+        "textPlusColour": "Allocated / Unallocated are labelled in words under the bar; hatching, not only colour, marks the unallocated segment; the balanced tick sits beside 'Fully allocated'.",
+        "keyboard": "Not focusable; amounts are edited in the MoneyInput rows it mirrors."
+      },
+      "cssClass": "pw-allocation-bar",
+      "galleryAnchor": "cmp-allocation-bar"
+    },
+    {
+      "id": "deduction-line",
+      "name": "DeductionLine",
+      "purpose": "A non-cash deduction (TDS, credit note, short payment, bank charge, round-off) recorded against an invoice inside the split allocator.",
+      "anatomy": ["type select", "amount input", "reference or note field", "status tag", "remove action"],
+      "behaviourRules": [
+        "Fields: type select (TDS, Credit note, Short payment or damage, Bank charge, Round-off, Other), amount, note/reference and status tag.",
+        "Two status tags: 'Approved now' (TDS and bank charges) and 'Pending credit note' / 'Pending document' (credit note, damage claim).",
+        "Cash plus deductions on an invoice cannot exceed its outstanding; an excess shows an inline error and blocks confirm.",
+        "A pending credit note creates a task: Bharat Glass shows 'There is no credit note for ₹35,000 on record. If you record this deduction, I'll create a task to raise it by Tue 29 Dec.'",
+        "Deductions never consume part of the payment; they settle on top of cash."
+      ],
+      "states": [
+        { "id": "default", "label": "Default", "description": "TDS line on INV-119 with type TDS, amount ₹830, note '2% TDS on ₹41,500' and status Approved now." },
+        { "id": "approved-now", "label": "Approved now", "description": "TDS ₹830 on INV-119 with the brand 'Approved now' tag and the result line 'Closes in full: ₹40,670 cash + ₹830 TDS = ₹41,500'." },
+        { "id": "pending-document", "label": "Pending credit note", "description": "Bharat Glass INV-135 credit note ₹35,000 for broken sheets in September on TXN90020 (₹3,85,180 net of CN), amber 'Pending credit note' tag and the task line for Tue 29 Dec." },
+        { "id": "error", "label": "Error", "description": "A ₹40,000 credit note on INV-135 after ₹3,85,180 cash: '₹5,000 more than the ₹35,000 left after cash on INV-135.'" },
+        { "id": "disabled", "label": "Disabled", "description": "Before an invoice row is selected: 'Add deduction' is disabled with the reason 'Choose an invoice row first'." }
+      ],
+      "props": [
+        { "name": "invoiceNo", "type": "string", "required": true, "description": "Invoice the deduction settles against." },
+        { "name": "type", "type": "\"tds\" | \"credit_note\" | \"short_payment\" | \"bank_charge\" | \"round_off\" | \"other\"", "required": true, "description": "Deduction type from the seed contract." },
+        { "name": "amount", "type": "number", "required": true, "description": "Whole rupees." },
+        { "name": "note", "type": "string", "required": false, "description": "Reference or note shown to Meera." },
+        { "name": "status", "type": "\"approved_now\" | \"pending_document\"", "required": true, "description": "Maps to the tag: Approved now or Pending credit note." },
+        { "name": "remainingAfterCash", "type": "number", "required": true, "description": "Invoice outstanding minus cash applied; caps the deduction." },
+        { "name": "onChange", "type": "(d: DeductionDraft) => void", "required": true, "description": "Fires on field edits." },
+        { "name": "onRemove", "type": "() => void", "required": true, "description": "Removes the deduction line." }
+      ],
+      "accessibility": {
+        "role": "group",
+        "aria": ["role=\"group\" with aria-labelledby naming the invoice, e.g. 'Deduction on INV-119'", "Each field has a visible label; the status tag is text", "Inline error linked with aria-describedby and aria-invalid"],
+        "textPlusColour": "Status is the words 'Approved now' or 'Pending credit note' beside a coloured tag.",
+        "keyboard": "Native select and inputs; Tab moves type → amount → note → remove; Esc closes the deduction line without saving."
+      },
+      "cssClass": "pw-deduction-line",
+      "galleryAnchor": "cmp-deduction-line"
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "purpose": "Chronological list of events on an invoice, customer or reply thread.",
+      "anatomy": ["event icon", "actor label (ProcWing or Meera)", "event text", "time", "optional SourceLink", "'Coming up' divider"],
+      "behaviourRules": [
+        "Vertical list of events with icon, actor ('ProcWing' or 'Meera'), text, time and an optional link.",
+        "Used on invoice, customer and reply threads.",
+        "Auto events are muted; Meera's decisions carry her avatar dot.",
+        "Upcoming scheduled steps appear muted below a 'Coming up' divider."
+      ],
+      "states": [
+        { "id": "populated", "label": "Populated", "description": "INV-119 events: reply 19 read on 15 Dec, TXN90004 credit of ₹40,670 on 11 Dec matched with a ₹830 TDS deduction, and Meera's confirmation on 22 Dec closing INV-119 in full, with her avatar dot on the decision." },
+        { "id": "empty", "label": "Empty", "description": "An invoice with no recorded history yet: 'No events yet on this invoice.' with a muted 'Coming up' row for the next scheduled step." },
+        { "id": "loading", "label": "Loading", "description": "Three skeleton event rows under the timeline rail." }
+      ],
+      "props": [
+        { "name": "events", "type": "TimelineEvent[]", "required": true, "description": "Each with id, at, actor ('procwing' | 'meera'), text, icon, optional link and upcoming flag." },
+        { "name": "emptyText", "type": "string", "required": false, "description": "Copy for the empty state." },
+        { "name": "loading", "type": "boolean", "required": false, "description": "Shows skeleton rows." }
+      ],
+      "accessibility": {
+        "role": "list",
+        "aria": ["Ordered list semantics; each event is a list item", "Actor is text ('ProcWing' or 'Meera'), not colour or avatar alone", "The 'Coming up' divider is a heading for the group of upcoming rows"],
+        "textPlusColour": "Auto events are muted by colour and a quiet label; Meera's entries also say 'Meera' and carry her avatar dot.",
+        "keyboard": "Links inside events are tabbable; no other interaction."
+      },
+      "cssClass": "pw-timeline",
+      "galleryAnchor": "cmp-timeline"
+    },
+    {
+      "id": "diff-view",
+      "name": "DiffView",
+      "purpose": "Word-level red/green diff used for tone rewrites in the playbook editor.",
+      "anatomy": ["column headings (Current wording / Suggested wording)", "removed phrases struck in red", "added phrases underlined in green", "per-change 'Keep original' button", "'Use this wording' / 'Keep my wording' controls"],
+      "behaviourRules": [
+        "Two-column or inline red/green word diff.",
+        "Used for tone rewrites in the playbook editor; each change has 'Keep original'.",
+        "Tone never silently destroys custom text: a confirm asks before rewriting hand-edited steps.",
+        "Removed phrases are struck in --conflict on --conflict-tint; added phrases are underlined in --brand on --brand-tint; both are also marked with − and + signs so colour is never alone."
+      ],
+      "states": [
+        { "id": "changes", "label": "Changes", "description": "Final notice Standard → Firm rewrite with real playbook variant text: removed phrases struck, added phrases underlined, 'Keep original' on the change." },
+        { "id": "no-changes", "label": "No changes", "description": "Same tone selected: 'No wording changes between Standard and Standard.'" }
+      ],
+      "props": [
+        { "name": "before", "type": "string", "required": true, "description": "Current step body (with {placeholders})." },
+        { "name": "after", "type": "string", "required": true, "description": "Rewritten step body for the new tone." },
+        { "name": "beforeLabel", "type": "string", "required": false, "description": "Defaults to 'Current wording'." },
+        { "name": "afterLabel", "type": "string", "required": false, "description": "Defaults to 'Suggested wording'." },
+        { "name": "onUse", "type": "() => void", "required": true, "description": "'Use this wording' handler." },
+        { "name": "onKeepOriginal", "type": "() => void", "required": true, "description": "Per-change or whole-step keep handler." }
+      ],
+      "accessibility": {
+        "role": "group",
+        "aria": ["role=\"group\" labelled by the step name", "Removed and added spans carry visually hidden words plus del/ins semantics", "Buttons are real buttons with text labels"],
+        "textPlusColour": "Red/green is backed by strikethrough, underline, − / + markers and del/ins semantics.",
+        "keyboard": "Tab reaches 'Keep original' and the two wording buttons; Enter activates."
+      },
+      "cssClass": "pw-diff-view",
+      "galleryAnchor": "cmp-diff-view"
+    },
+    {
+      "id": "rule-card",
+      "name": "RuleCard",
+      "purpose": "One learned rule in Memory: plain-English statement, scope, provenance, usage and controls.",
+      "anatomy": ["rule statement", "scope chip, category chip, status chip", "provenance line with SourceLink", "usage line and 'See where'", "toggle", "Edit and Delete actions", "optional consequence note"],
+      "behaviourRules": [
+        "Statement in plain English, 15 px, one or two lines; scope chip ('Trident only' / 'All customers'); source link; 'Used 6 times · last 2 days ago'; toggle, Edit, Delete.",
+        "Toggle off keeps the rule visible with a muted style and 'Off since today' so Meera can turn it back on.",
+        "The toggle has an accessible label naming the rule, e.g. 'Turn off rule: Trident narration'.",
+        "Toggling off shows an amber consequence note where the rule carries one (R7) and a toast with Undo.",
+        "Status chips: 'On' green, 'Off' grey, 'Waiting for your approval' violet for pending suggestions.",
+        "Deleting opens a confirm that names the behaviour being lost; delete is soft and logged in Activity."
+      ],
+      "states": [
+        { "id": "default", "label": "Default (on)", "description": "R1, Trident narration rule: scope 'Trident only', provenance 'From 6 confirmed matches · last 2 weeks', 'Used 2 times · last 4 days ago', toggle on." },
+        { "id": "on", "label": "Newly learned / on", "description": "R3 highlighted for two seconds after learning: 'Cash deposits and interest credits are not customer payments.', scope 'All customers', 'From your correction on 21 Dec', 'Used 1 time · 21 Dec'." },
+        { "id": "off", "label": "Off (muted)", "description": "R7 toggled off: card stays visible muted with 'Off since today' and the amber consequence note '2 active Konkan sequences would become eligible for a final notice once their replies are resolved.'" },
+        { "id": "loading", "label": "Loading", "description": "Skeleton card with aria-busy while the rule list loads; visually hidden text 'Loading rule…'." },
+        { "id": "error", "label": "Error", "description": "Could not load R7's usage history: 'I couldn't load where this rule was used. The rule is still on.' with Retry." },
+        { "id": "disabled", "label": "Disabled (pending approval)", "description": "SUG-1 shown read-only with the violet 'Waiting for your approval' chip and a disabled toggle until Meera answers." }
+      ],
+      "props": [
+        { "name": "rule", "type": "MemoryRule", "required": true, "description": "Seed record from rules.json (id, statement, scopeLabel, category, status, source, usage)." },
+        { "name": "onToggle", "type": "(id: string, on: boolean) => void", "required": true, "description": "Persists the toggle and records Activity." },
+        { "name": "onEdit", "type": "(id: string) => void", "required": false, "description": "Opens the edit sheet." },
+        { "name": "onDelete", "type": "(id: string) => void", "required": false, "description": "Opens the delete confirm." },
+        { "name": "highlighted", "type": "boolean", "required": false, "description": "Two-second highlight for a newly learned rule." },
+        { "name": "pending", "type": "boolean", "required": false, "description": "Pending suggestion rendering: 'Waiting for your approval', toggle disabled." },
+        { "name": "loading", "type": "boolean", "required": false, "description": "Skeleton card." },
+        { "name": "error", "type": "string", "required": false, "description": "Inline retry message for the usage section." }
+      ],
+      "accessibility": {
+        "role": "article",
+        "aria": ["article with aria-labelledby pointing at the statement", "Toggle is role=\"switch\" with aria-checked and the accessible label 'Turn off rule: …' / 'Turn on rule: …'", "Status chip is text; the muted off style is paired with 'Off since today'"],
+        "textPlusColour": "Status words On / Off / Waiting for your approval accompany the colours; the muted card also says 'Off since today'.",
+        "keyboard": "Tab to the toggle, Edit and Delete; Space toggles; Esc closes the overflow menu."
+      },
+      "cssClass": "pw-rule-card",
+      "galleryAnchor": "cmp-rule-card"
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "purpose": "Bottom-left confirmation with Undo or a learn link that leaves on its own after 6 seconds.",
+      "anatomy": ["status icon", "one-line message", "up to two links", "dismiss button"],
+      "behaviourRules": [
+        "Bottom-left, 6 s auto-dismiss, one line plus up to two links ('Undo', 'See what I learned').",
+        "Never stacks more than two; a third toast replaces the oldest.",
+        "Announced via aria-live=\"polite\".",
+        "Undo applies the inverse action and appends an activity event.",
+        "Sending is simulated; toasts never claim a real email was sent."
+      ],
+      "states": [
+        { "id": "default", "label": "Default", "description": "Started a follow-up: 'Started for 1 invoice. First reminder goes out at 9:30 am.' with Undo." },
+        { "id": "success-undo", "label": "Success + Undo", "description": "'₹1,67,610 recorded. 2 invoices closed.' with two links: View INV-133 and Undo." },
+        { "id": "learned-see", "label": "Learned + See", "description": "'Got it. For Trident Hardware Mart, I'll prefer exact-amount matches over oldest-first.' with See what I learned and That's not right." },
+        { "id": "stacked-two", "label": "Stacked (two)", "description": "Two toasts visible at once: the Trident confirmation above the R7 toggle-off toast; the container holds at most two." }
+      ],
+      "props": [
+        { "name": "id", "type": "string", "required": true, "description": "Stable toast id; also the React key." },
+        { "name": "message", "type": "string", "required": true, "description": "One line of copy." },
+        { "name": "tone", "type": "\"neutral\" | \"success\" | \"learned\"", "required": false, "description": "Icon and border accent." },
+        { "name": "links", "type": "{ label: string; onClick: () => void }[]", "required": false, "description": "Up to two links; the first is usually Undo." },
+        { "name": "durationMs", "type": "number", "required": false, "description": "Defaults to 6000." }
+      ],
+      "accessibility": {
+        "role": "status",
+        "aria": ["Toast region has aria-live=\"polite\" and role=\"status\"", "The dismiss button is icon-only with aria-label=\"Dismiss notification\"", "Links are real buttons; auto-dismiss pauses while focus is inside the toast"],
+        "textPlusColour": "Every toast has text plus an icon; the icon never carries the meaning alone.",
+        "keyboard": "Tab reaches the links and dismiss button in order; Enter activates; Esc dismisses the top toast; focus is not moved into the toast automatically."
+      },
+      "cssClass": "pw-toast",
+      "galleryAnchor": "cmp-toast"
+    },
+    {
+      "id": "empty-state",
+      "name": "EmptyState",
+      "purpose": "A calm empty or all-clear state with a small ticked-ledger line drawing and up to two actions.",
+      "anatomy": ["small line drawing of a ticked ledger", "serif one-liner", "one sentence of what the agent is doing instead", "up to two actions"],
+      "behaviourRules": [
+        "Serif one-liner, one sentence of what the agent is doing instead, and up to two suggested actions.",
+        "No illustrations of sad robots; a small line drawing of a ticked ledger is enough.",
+        "Used for the Today all-clear, empty reply filters, a customer with no open invoices and search with no results.",
+        "Loading and error variants keep the same layout so nothing jumps."
+      ],
+      "states": [
+        { "id": "default", "label": "Default (all clear)", "description": "Today all-clear: 'Nothing needs you right now.' — 'I'm watching 5 active follow-ups, 25 paused ones and 6 open promises.' Actions: See what I handled, Ask about this month." },
+        { "id": "loading", "label": "Loading", "description": "Ledger drawing with 'Checking what needs you today…' and a quiet skeleton line; no actions." },
+        { "id": "error", "label": "Error", "description": "'I couldn't load your queue at 9:30 am. Figures are as of 21 Dec, 11:59 pm and nothing is lost.' with Retry." }
+      ],
+      "props": [
+        { "name": "title", "type": "string", "required": true, "description": "Serif one-liner." },
+        { "name": "body", "type": "string", "required": true, "description": "One sentence of what the agent is doing instead." },
+        { "name": "actions", "type": "{ label: string; onClick: () => void; primary?: boolean }[]", "required": false, "description": "Up to two actions." },
+        { "name": "variant", "type": "\"default\" | \"loading\" | \"error\"", "required": false, "description": "Defaults to default." }
+      ],
+      "accessibility": {
+        "role": "status",
+        "aria": ["The line drawing is inline SVG with aria-hidden=\"true\"", "The title is a real heading; loading sets aria-busy=\"true\""],
+        "textPlusColour": "The ledger drawing is decorative; all meaning is in the text.",
+        "keyboard": "Actions are buttons; none are focused automatically."
+      },
+      "cssClass": "pw-empty-state",
+      "galleryAnchor": "cmp-empty-state"
+    },
+    {
+      "id": "answer-block",
+      "name": "AnswerBlock",
+      "purpose": "A rich Ask ProcWing answer: direct answer, structured evidence, sources, actions and follow-up chips.",
+      "anatomy": ["direct answer sentence", "structured table or cards", "collapsed 'How I got this' sources line", "action buttons", "follow-up chips"],
+      "behaviourRules": [
+        "Direct answer sentence first, one or two sentences with the headline number, in the agent's voice.",
+        "Structure follows the question: table, cards or short timeline. Every figure traces to a SourceLink.",
+        "'How I got this' line: 'From 43 invoices, 41 replies, 24 bank credits and 6 recorded promises · as of 21 Dec, 11:59 pm'.",
+        "One to three action buttons, then two or three follow-up chips.",
+        "Used in the Ask panel and the full page; long answers in the side panel clamp at two blocks with 'Open full answer'.",
+        "Unknown questions get the honest fallback and prompt chips; the agent never invents an answer outside the data."
+      ],
+      "states": [
+        { "id": "answer", "label": "Answer", "description": "'Which promises are broken?' — direct answer 'Two promises are broken, worth ₹2,59,070.', table of Mehta (P6) and Vardhman (P8) with source links, How I got this, action buttons and follow-up chips." },
+        { "id": "loading", "label": "Loading (agent thinking)", "description": "600 ms maximum shimmer with 'Reading 43 invoices, 41 replies and 24 bank credits…'; no looping animation." },
+        { "id": "empty-unknown", "label": "Empty / unknown question", "description": "Honest fallback: 'I can only answer from what's in this workspace right now — invoices, replies, payments and what I've learned. Try one of these:' followed by prompt chips." },
+        { "id": "error", "label": "Error", "description": "'I couldn't put that answer together just now. Nothing changed in your workspace.' with Retry and prompt chips." }
+      ],
+      "props": [
+        { "name": "question", "type": "string", "required": true, "description": "Meera's question as asked." },
+        { "name": "answer", "type": "AskAnswer", "required": true, "description": "Seeded answer: directAnswer, blocks (table/cards), sourcesLine, actions, followUps." },
+        { "name": "state", "type": "\"answer\" | \"loading\" | \"empty-unknown\" | \"error\"", "required": false, "description": "Defaults to answer." },
+        { "name": "compact", "type": "boolean", "required": false, "description": "Side-panel mode: clamps at two blocks with 'Open full answer'." },
+        { "name": "onAction", "type": "(actionId: string) => void", "required": false, "description": "Runs a workspace action or navigates." },
+        { "name": "onFollowUp", "type": "(question: string) => void", "required": false, "description": "Replaces the answer with the follow-up question." }
+      ],
+      "accessibility": {
+        "role": "article",
+        "aria": ["article with aria-labelledby pointing at the question", "The 'How I got this' disclosure is a button with aria-expanded", "Loading state has aria-busy=\"true\"; the live update is announced politely"],
+        "textPlusColour": "Source links are underlined text links; table statuses use words plus colour.",
+        "keyboard": "Tab through table source links, the disclosure, actions and follow-up chips; Esc closes the Ask panel."
+      },
+      "cssClass": "pw-answer-block",
+      "galleryAnchor": "cmp-answer-block"
+    }
+  ],
+  "primitives": [
+    {
+      "id": "button",
+      "name": "Button",
+      "purpose": "The one action control: primary, secondary, ghost, danger and loading.",
+      "cssClass": "pw-btn",
+      "variants": ["primary", "secondary", "ghost", "danger", "loading"],
+      "states": [
+        { "id": "primary", "label": "Primary", "description": "Ink-green fill, white label; one per decision ('Review split')." },
+        { "id": "secondary", "label": "Secondary", "description": "White surface, 1 px --line border, ink label ('See why')." },
+        { "id": "ghost", "label": "Ghost", "description": "No border or fill until hover; quiet tertiary action ('Open full answer')." },
+        { "id": "danger", "label": "Danger", "description": "Conflict red fill, white label; destructive confirm only ('Delete rule')." },
+        { "id": "loading", "label": "Loading", "description": "Label stays, spinner appears, aria-busy, button disabled while the action runs." },
+        { "id": "disabled", "label": "Disabled", "description": "Muted fill and ink, not focusable, aria-disabled; used for 'Save changes' until dirty." },
+        { "id": "focus", "label": "Focus", "description": "2 px --brand outline with 2 px offset on every variant." }
+      ],
+      "behaviourRules": [
+        "Minimum target 32 × 32 px.",
+        "Primary is ink green; secondary is a white bordered button; ghost has no fill until hover.",
+        "Loading keeps its label and sets aria-busy=\"true\"."
+      ],
+      "accessibility": {
+        "role": "button",
+        "aria": ["Native button element", "aria-busy while loading"],
+        "textPlusColour": "Label is always text; icon-only buttons (overflow, dismiss) need aria-label.",
+        "keyboard": "Enter or Space activates; focus ring never removed."
+      }
+    },
+    {
+      "id": "chip",
+      "name": "Chip / tag",
+      "purpose": "Small status, scope or filter label in a band or neutral colour.",
+      "cssClass": "pw-chip",
+      "variants": ["neutral", "brand", "attention", "conflict", "unsure", "info", "selected"],
+      "states": [
+        { "id": "default", "label": "Neutral", "description": "Surface-sunk chip for scope and metadata ('Trident only', 'All customers')." },
+        { "id": "brand", "label": "Brand / clear", "description": "Brand tint with brand text ('Paid', 'On', 'Approved now')." },
+        { "id": "attention", "label": "Attention", "description": "Attention tint with attention text ('Needs review', 'Pending credit note')." },
+        { "id": "conflict", "label": "Conflict", "description": "Conflict tint with conflict text ('Conflicting signals', 'Broken promise')." },
+        { "id": "unsure", "label": "Unsure", "description": "Unsure tint with unsure text ('Not sure', 'Waiting for your approval')." },
+        { "id": "info", "label": "Info", "description": "Info tint with info text ('Source', filter chip)." },
+        { "id": "selected", "label": "Selected filter", "description": "Filled brand chip with white text and aria-pressed=\"true\" for active filters." }
+      ],
+      "behaviourRules": [
+        "Every chip is text plus colour; chips never rely on colour alone.",
+        "Filter chips are buttons with aria-pressed; static tag chips are spans.",
+        "Tint backgrounds always pair with their matching dark text token."
+      ],
+      "accessibility": {
+        "role": "status",
+        "aria": ["aria-pressed on filter chips", "Text content always names the meaning"],
+        "textPlusColour": "Word first; colour second.",
+        "keyboard": "Filter chips are tabbable; Enter or Space toggles."
+      }
+    },
+    {
+      "id": "toggle",
+      "name": "Toggle",
+      "purpose": "On/off switch for rules, settings and autonomy defaults.",
+      "cssClass": "pw-toggle",
+      "variants": ["on", "off", "disabled"],
+      "states": [
+        { "id": "default", "label": "On", "description": "Brand track with the knob on the right and aria-checked=\"true\"." },
+        { "id": "off", "label": "Off", "description": "Warm-grey track with the knob on the left and aria-checked=\"false\"." },
+        { "id": "focus", "label": "Focus", "description": "2 px --brand focus ring with 2 px offset." },
+        { "id": "disabled", "label": "Disabled", "description": "Muted track, not focusable, paired with the reason in text." }
+      ],
+      "behaviourRules": [
+        "32 × 32 px minimum hit area around the visual track.",
+        "Accessible name describes the rule or setting being switched, e.g. 'Turn off rule: Trident narration'.",
+        "Toggling is instant with a toast and Undo where the action is reversible."
+      ],
+      "accessibility": {
+        "role": "switch",
+        "aria": ["role=\"switch\" with aria-checked", "Visible label or aria-label names the target rule"],
+        "textPlusColour": "The knob position and the adjacent On/Off words both show state.",
+        "keyboard": "Space toggles; Tab moves on."
+      }
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "purpose": "Switch between sibling views such as Payments' Needs review / Applied / Unidentified / All.",
+      "cssClass": "pw-tabs",
+      "variants": ["tab", "tab-selected", "tab-disabled"],
+      "states": [
+        { "id": "default", "label": "Default", "description": "Row of tabs with counts and totals, first tab selected ('Needs review 11', 'Applied 10', 'Unidentified 3', 'All 24')." },
+        { "id": "focus", "label": "Focus", "description": "2 px --brand focus ring on the active tab." },
+        { "id": "disabled", "label": "Disabled", "description": "A tab with nothing to show yet is muted and not focusable, with its reason in a title." }
+      ],
+      "behaviourRules": [
+        "Tabs are buttons with role=\"tab\", aria-selected and aria-controls; the panel has role=\"tabpanel\".",
+        "Each tab can show a count and total (Payments' four tabs do).",
+        "The selected tab keeps the URL state in sync (see ia.json routes.urlState)."
+      ],
+      "accessibility": {
+        "role": "tablist",
+        "aria": ["role=\"tablist\" with role=\"tab\" children", "aria-selected, aria-controls and tabindex management"],
+        "textPlusColour": "Selected tab is underlined in --brand and bold, not colour alone.",
+        "keyboard": "Arrow keys move between tabs; Home/End jump; Enter activates."
+      }
+    },
+    {
+      "id": "input",
+      "name": "Input / text field",
+      "purpose": "Single-line text field for search, notes and settings.",
+      "cssClass": "pw-input",
+      "variants": ["default", "focus", "error", "disabled"],
+      "states": [
+        { "id": "default", "label": "Default", "description": "White field, 1 px --line border, 8 px radius, placeholder 'Search customers or invoices'." },
+        { "id": "focus", "label": "Focus", "description": "Brand border plus 2 px --brand focus ring with 2 px offset." },
+        { "id": "error", "label": "Error", "description": "Conflict border, aria-invalid, inline message: 'Enter a date after 22 Dec.'" },
+        { "id": "disabled", "label": "Disabled", "description": "Surface-sunk fill, muted ink, not focusable." }
+      ],
+      "behaviourRules": [
+        "Height at least 32 px; 8 px radius; 14 px Inter.",
+        "Error text sits under the field and is linked with aria-describedby.",
+        "Never removes the focus ring."
+      ],
+      "accessibility": {
+        "role": "textbox",
+        "aria": ["Visible label or aria-label", "aria-invalid and aria-describedby on error"],
+        "textPlusColour": "Error is words plus a red border.",
+        "keyboard": "Native text editing; Esc clears search when it has text, otherwise closes the parent overlay."
+      }
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "purpose": "Ledger-style data table with real table semantics, 48 px rows and right-aligned tabular amounts.",
+      "cssClass": "pw-table",
+      "variants": ["default", "row-hover", "empty", "loading"],
+      "states": [
+        { "id": "default", "label": "Default", "description": "Invoices table: Invoice, Customer, Due date, Amount, Outstanding with th scope=\"col\" and tabular numerals right-aligned." },
+        { "id": "hover", "label": "Row hover", "description": "Hover highlights the row in --surface-sunk and shows the row link affordance." },
+        { "id": "empty", "label": "Empty", "description": "Header row stays, body shows 'No invoices match this filter.'" },
+        { "id": "loading", "label": "Loading", "description": "Skeleton rows at 48 px, aria-busy=\"true\"." }
+      ],
+      "behaviourRules": [
+        "Rows are 48 px; header cells use th scope=\"col\"; there is a caption or aria-label.",
+        "Amounts use tabular numerals and are right-aligned.",
+        "Ledgers with more than 12 rows get a sticky header row.",
+        "Rows are clickable via a real link in the first cell, not a div click handler only."
+      ],
+      "accessibility": {
+        "role": "table",
+        "aria": ["Native table, thead, tbody, th scope=\"col\"", "Caption or aria-label names the table"],
+        "textPlusColour": "Flags in cells are text chips; amounts are text.",
+        "keyboard": "Tab reaches row links and row actions; sortable headers are buttons."
+      }
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "purpose": "Inline navigation link for prose and metadata; SourceLink is its entity-specific form.",
+      "cssClass": "pw-link",
+      "variants": ["default", "hover", "focus", "disabled"],
+      "states": [
+        { "id": "default", "label": "Default", "description": "'How I worked this out' link in --info blue with a 1 px underline offset." },
+        { "id": "hover", "label": "Hover", "description": "Underline thickens and the link darkens to ink." },
+        { "id": "focus", "label": "Focus", "description": "2 px --brand outline with 2 px offset." },
+        { "id": "disabled", "label": "Disabled", "description": "Muted text with aria-disabled and no href." }
+      ],
+      "behaviourRules": [
+        "Links are never used as buttons; actions are buttons, navigation is links.",
+        "Links carry an underline on hover and focus, not blue alone."
+      ],
+      "accessibility": {
+        "role": "link",
+        "aria": ["Native anchor; external links announce that they open a new tab"],
+        "textPlusColour": "Underline on hover and focus; colour is not the only cue.",
+        "keyboard": "Tab to focus, Enter activates."
+      }
+    }
+  ],
+  "accessibility": {
+    "focusRing": {
+      "outlinePx": 2,
+      "outlineToken": "--brand",
+      "outlineStyle": "solid",
+      "offsetPx": 2,
+      "selector": ":focus-visible",
+      "rule": "Focus ring: 2 px --brand outline with 2 px offset on every interactive element; never removed."
+    },
+    "keyboardPaths": "Full keyboard paths for the three most-used flows: Today queue (J/K move, Enter open, S snooze), Replies (J/K next/previous, R mark reviewed, Cmd/Ctrl+Enter send draft) and Split allocator (Tab through invoice amounts, Enter applies suggestion).",
+    "escape": "Esc closes sheets, popovers, menus and the Ask panel.",
+    "modK": "⌘K / Ctrl+K focuses Ask from anywhere.",
+    "tables": "Tables use real <table> semantics with <th scope=\"col\">.",
+    "status": "Status is text plus colour; colour is always paired with a word or icon.",
+    "iconButtons": "Icon-only buttons carry aria-label.",
+    "targets": {
+      "minWidthPx": 32,
+      "minHeightPx": 32,
+      "rule": "Touch and click targets are at least 32 × 32 px, even on a desktop-first product."
+    },
+    "toastLiveRegion": "aria-live=\"polite\"",
+    "contrast": "WCAG AA: body text combinations reach 4.5:1; all five band/tint pairs pass (lowest: attention on attention-tint at 4.69:1). Tints are backgrounds only, never text colours on white.",
+    "reducedMotion": "prefers-reduced-motion: reduce removes transforms and keeps opacity only; no looping decorative animation.",
+    "rules": [
+      "Focus ring: 2 px --brand outline with 2 px offset on every interactive element; never removed.",
+      "Full keyboard paths for the three most-used flows.",
+      "Esc closes sheets, popovers and the Ask panel.",
+      "⌘K / Ctrl+K focuses Ask from anywhere.",
+      "Tables use real <table> semantics with <th scope=\"col\">.",
+      "Status is text plus colour.",
+      "Icon-only buttons carry aria-label.",
+      "Targets are at least 32 × 32 px.",
+      "Toasts are announced via aria-live=\"polite\".",
+      "Body text meets WCAG AA contrast (4.5:1).",
+      "Reduced motion removes transforms and keeps opacity only."
+    ]
+  },
+  "keyboard": {
+    "modifierNote": "mod = Meta (⌘) on macOS, Ctrl on Windows and Linux. The resolver accepts either metaKey or ctrlKey for a binding with mods [\"mod\"].",
+    "actions": [
+      { "id": "global.closeOverlay", "description": "Close the top-most sheet, popover, menu or the Ask panel." },
+      { "id": "global.focusAsk", "description": "Focus the Ask input from anywhere." },
+      { "id": "today.next", "description": "Move to the next decision card in Today's queue." },
+      { "id": "today.prev", "description": "Move to the previous decision card in Today's queue." },
+      { "id": "today.open", "description": "Open the focused decision card." },
+      { "id": "today.snooze", "description": "Open the snooze menu for the focused decision card." },
+      { "id": "replies.next", "description": "Move to the next reply in the list." },
+      { "id": "replies.prev", "description": "Move to the previous reply in the list." },
+      { "id": "replies.markReviewed", "description": "Mark the focused reply as reviewed." },
+      { "id": "replies.sendDraft", "description": "Send the drafted reply (simulated) from the composer." },
+      { "id": "allocator.nextField", "description": "Move to the next invoice amount field; native Tab movement is left to the browser." },
+      { "id": "allocator.applySuggestion", "description": "Apply the suggested amount to the focused invoice row." }
+    ],
+    "global": [
+      {
+        "key": "Escape",
+        "display": "Esc",
+        "mods": [],
+        "action": "global.closeOverlay",
+        "when": "Anywhere. Closes the top-most sheet, popover, menu or the Ask panel. Still active while typing in an input."
+      },
+      {
+        "key": "k",
+        "display": "⌘K / Ctrl+K",
+        "mods": ["mod"],
+        "action": "global.focusAsk",
+        "when": "Anywhere. Focuses the Ask input. Still active while typing in an input."
+      }
+    ],
+    "flows": [
+      {
+        "id": "today-queue",
+        "name": "Today queue",
+        "route": "/today",
+        "context": "Focus is in the decision queue and not inside a text field.",
+        "bindings": [
+          { "key": "j", "display": "J", "mods": [], "action": "today.next", "when": "Moves to the next decision card and returns focus to it." },
+          { "key": "k", "display": "K", "mods": [], "action": "today.prev", "when": "Moves to the previous decision card." },
+          { "key": "Enter", "display": "Enter", "mods": [], "action": "today.open", "when": "Opens the focused decision card's workspace." },
+          { "key": "s", "display": "S", "mods": [], "action": "today.snooze", "when": "Opens the snooze menu (Tomorrow, Next week, Pick a date) for the focused card." }
+        ]
+      },
+      {
+        "id": "replies",
+        "name": "Replies",
+        "route": "/replies",
+        "context": "Focus is in the reply list or composer.",
+        "bindings": [
+          { "key": "j", "display": "J", "mods": [], "action": "replies.next", "when": "Moves to the next reply in the list." },
+          { "key": "k", "display": "K", "mods": [], "action": "replies.prev", "when": "Moves to the previous reply in the list." },
+          { "key": "r", "display": "R", "mods": [], "action": "replies.markReviewed", "when": "Marks the focused reply as reviewed." },
+          { "key": "Enter", "display": "⌘↵ / Ctrl+Enter", "mods": ["mod"], "action": "replies.sendDraft", "when": "Sends the drafted reply (simulated). Works from inside the draft textarea." }
+        ]
+      },
+      {
+        "id": "split-allocator",
+        "name": "Split allocator",
+        "route": "/payments/[txnId]",
+        "context": "Focus is on an invoice amount (MoneyInput) in step 2, Allocate.",
+        "bindings": [
+          { "key": "Tab", "display": "Tab", "mods": [], "action": "allocator.nextField", "when": "Moves to the next invoice amount field; the resolver reports the intent and the browser's native Tab movement is left in place." },
+          { "key": "Enter", "display": "Enter", "mods": [], "action": "allocator.applySuggestion", "when": "Applies the suggested amount to the focused invoice row. Works inside a MoneyInput." }
+        ]
+      }
+    ],
+    "inputGuard": {
+      "rule": "Single-key shortcuts (J, K, S, R) and plain Enter are ignored while focus is in an input, textarea, select or contenteditable element. Esc (global.closeOverlay) and Mod+K (global.focusAsk) still resolve, Mod+Enter (replies.sendDraft) still resolves from the draft textarea, and the split allocator's Tab and Enter resolve inside its MoneyInputs.",
+      "editableTags": ["input", "textarea", "select"],
+      "editableAttribute": "contenteditable",
+      "stillActive": ["global.closeOverlay", "global.focusAsk"],
+      "flowExceptions": [
+        { "flow": "replies", "action": "replies.sendDraft", "reason": "Mod+Enter sends the draft from inside the composer textarea." },
+        { "flow": "split-allocator", "action": "allocator.nextField", "reason": "Tab moves between invoice amount inputs." },
+        { "flow": "split-allocator", "action": "allocator.applySuggestion", "reason": "Enter applies the suggestion while focus is in a MoneyInput." }
+      ]
+    },
+    "testScript": "scripts/test_gallery_keyboard.cjs"
+  },
+  "gallery": {
+    "path": "prototype/design/gallery.html",
+    "stylesheet": "prototype/design/gallery.css",
+    "scripts": ["prototype/design/keyboard.js", "prototype/design/gallery.js"],
+    "linksStylesheets": ["../src/styles/tokens.css", "../src/styles/components.css", "gallery.css"],
+    "title": "ProcWing design system — component gallery",
+    "standInFor": "/settings/components",
+    "inNavigation": false,
+    "howToOpen": "Open prototype/design/gallery.html directly in a browser (file://). No build step and no network requests: the page links ../src/styles/tokens.css, ../src/styles/components.css and its own gallery.css, and loads keyboard.js and gallery.js as classic scripts.",
+    "dataAttributes": { "component": "data-component", "state": "data-state" },
+    "coverageRule": "Every {component.id, state.id} pair declared in components[] is rendered once as a wrapper element carrying data-component=\"<component-id>\" and data-state=\"<state-id>\".",
+    "sections": [
+      { "id": "foundations", "title": "Foundations" },
+      { "id": "components", "title": "Components" },
+      { "id": "cmp-confidence-pill", "title": "ConfidencePill" },
+      { "id": "cmp-evidence-chip", "title": "EvidenceChip" },
+      { "id": "cmp-agent-note", "title": "AgentNote" },
+      { "id": "cmp-decision-card", "title": "DecisionCard" },
+      { "id": "cmp-source-link", "title": "SourceLink" },
+      { "id": "cmp-money-input", "title": "MoneyInput" },
+      { "id": "cmp-allocation-bar", "title": "AllocationBar" },
+      { "id": "cmp-deduction-line", "title": "DeductionLine" },
+      { "id": "cmp-timeline", "title": "Timeline" },
+      { "id": "cmp-diff-view", "title": "DiffView" },
+      { "id": "cmp-rule-card", "title": "RuleCard" },
+      { "id": "cmp-toast", "title": "Toast" },
+      { "id": "cmp-empty-state", "title": "EmptyState" },
+      { "id": "cmp-answer-block", "title": "AnswerBlock" },
+      { "id": "primitives", "title": "Primitives" },
+      { "id": "keyboard", "title": "Keyboard map" },
+      { "id": "accessibility", "title": "Accessibility notes" }
+    ]
+  },
+  "decisions": [
+    {
+      "id": "ds-01-roles",
+      "decision": "Seven typographic roles are modelled (display, section-title, body-ui, metadata, amount, narration, email-body), matching the seven rows of plan.md §3.3.",
+      "why": "The Phase 3 brief calls them 'the 6 roles of §3.3' but lists seven and the plan table has seven rows; modelling all seven keeps every specimen in the gallery and doc."
+    },
+    {
+      "id": "ds-02-contrast",
+      "decision": "All five band/tint pairs pass WCAG AA text contrast with the plan's exact hexes, so no token was changed. Ratios were computed from the hexes: brand 6.71, attention 4.69, conflict 5.69, unsure 5.23, info 5.61. Attention on attention-tint has the smallest margin (0.19).",
+      "why": "The plan fixes the tokens; the honest check is to compute the ratio rather than adjust colour. Any future tint lightening or attention lightening must re-run the check."
+    },
+    {
+      "id": "ds-03-next-font",
+      "decision": "fonts.ts configures Fraunces, Inter and IBM Plex Mono with next/font/google; the Phase 3 static gallery makes no external request and renders in the fallback stacks (Georgia, system-ui, Consolas). Self-hosting takes effect when Phase 5's app/layout.tsx applies the font variables in a Next build.",
+      "why": "There is no Next.js app before Phase 5; the checkbox in plan §3.7 is ticked with that timing stated, and the fallbacks are real in the gallery."
+    },
+    {
+      "id": "ds-04-toast-stack",
+      "decision": "At most two toasts are visible; a third replaces the oldest (FIFO eviction at two).",
+      "why": "Implements 'Never stacks more than two; the newest replaces the oldest' unambiguously."
+    },
+    {
+      "id": "ds-05-allocation-equation",
+      "decision": "AllocationBar shows payment = allocated + unallocated; deductions are a separate amber line and never part of the bar.",
+      "why": "Matches docs/data-notes.md §13.2 and the Phase 0 reconciliation that removed deductions from the balance equation."
+    },
+    {
+      "id": "ds-06-keyboard-mod",
+      "decision": "Keyboard bindings use mods: [\"mod\"], resolved as Meta (⌘) on macOS or Ctrl on Windows/Linux. Single-character shortcuts and plain Enter are ignored while focus is in an input, textarea, select or contenteditable; Esc and Mod+K always resolve; Mod+Enter sends a reply draft from its textarea; split allocator Tab/Enter resolve inside MoneyInputs.",
+      "why": "Meera works on Windows and the demo may run on macOS; the guard keeps typing safe without breaking the allocator's own fields."
+    },
+    {
+      "id": "ds-07-generic-states",
+      "decision": "Generic state ids default, hover, focus, empty, loading, error and disabled are used verbatim where they apply, alongside each component's named §3.5 states.",
+      "why": "The union across the model can then be checked mechanically by validate_design.py and every state has one gallery block."
+    },
+    {
+      "id": "ds-08-gallery-stand-in",
+      "decision": "The Phase 3 gallery is a static HTML page at prototype/design/gallery.html, not linked in navigation; no package.json, Next.js app, tsconfig or React components are created before Phase 5.",
+      "why": "The plan schedules the Next.js scaffold on Day 5 (Phase 5); the gallery is the Phase 3 stand-in for the future /settings/components route and carries the same data-component/data-state coverage contract."
+    },
+    {
+      "id": "ds-09-shadows",
+      "decision": "Three elevation tokens only (--elevation-overlay, --elevation-popover, --elevation-active-card) mapped to Tailwind's shadow namespace in globals.css. The focus ring is an outline, not a shadow.",
+      "why": "Plan §3.1 allows shadow only on overlays, popovers and the active decision card."
+    },
+    {
+      "id": "ds-10-no-dark-theme",
+      "decision": "No dark theme tokens are defined in Phase 3.",
+      "why": "Plan §2 lists dark mode as a stretch goal only; the warm-paper palette is the single theme."
+    },
+    {
+      "id": "ds-11-icons",
+      "decision": "The static gallery uses inline SVG and text glyphs only; Phase 5 uses lucide-react as planned.",
+      "why": "The gallery must open from file:// with no network requests."
+    },
+    {
+      "id": "ds-12-tints-background-only",
+      "decision": "No tint token is used as a text colour anywhere in components.css; tints are only backgrounds paired with their dark token.",
+      "why": "Plan §3.2: amber and violet tints are backgrounds only, never text colours on white; the same rule is applied to all five tints for one consistent system."
+    }
+  ]
+}

@@ -515,11 +515,11 @@ These are the only bespoke components the build needs beyond layout primitives. 
 
 #### 3.7 Outputs and exit checklist
 
-- [ ] Token file (CSS variables) and Tailwind theme written
-- [ ] Component gallery page renders every component in all states, including empty, loading, error and disabled
-- [ ] Colour contrast spot-checked on the five band/tint pairs
-- [ ] Fonts are self-hosted by `next/font`, with no runtime request to Google Fonts
-- [ ] Keyboard map implemented and tested for the three primary flows
+- [x] Token file (CSS variables) and Tailwind theme written — `prototype/src/styles/tokens.css` and `prototype/src/styles/globals.css` (`@theme inline`, Tailwind v4 CSS-first), modelled in `prototype/src/data/design.json` and checked by `scripts/validate_design.py` → `docs/design-verification.md`
+- [x] Component gallery page renders every component in all states, including empty, loading, error and disabled — static stand-in `prototype/design/gallery.html` (+ `gallery.css`, `gallery.js`, `keyboard.js`): 14 components, 66 rendered states, primitives and an interactive keyboard demo; becomes `/settings/components` in Phase 5
+- [x] Colour contrast spot-checked on the five band/tint pairs — recomputed independently from the plan hexes in `scripts/validate_design.py`; all five pass AA (brand 6.71, attention 4.69, conflict 5.69, unsure 5.23, info 5.61) and are printed in `docs/design-system.md`
+- [x] Fonts are self-hosted by `next/font`, with no runtime request to Google Fonts — configured in `prototype/src/styles/fonts.ts` (Fraunces, Inter, IBM Plex Mono via `next/font/google`, variables `--font-display`, `--font-sans`, `--font-mono`). The Phase 3 static gallery makes no external request and renders in the fallback stacks (Georgia, system-ui, Consolas); self-hosting takes effect when the Phase 5 build applies the font variables in `app/layout.tsx`
+- [x] Keyboard map implemented and tested for the three primary flows — `prototype/src/data/design.json` `keyboard`, resolver `prototype/design/keyboard.js`, test `scripts/test_gallery_keyboard.cjs` (87/87 keyboard assertions passed)
 
 ---
 
@@ -1082,6 +1082,8 @@ procwing-agent-ux-assignment/
     check_docs_consistency.py (Phase 0: checks docs/data-notes.md tables against the seed)
     validate_behaviour.py  (Phase 1: checks the behaviour model against the seed, writes docs/phase1-verification.md)
     validate_ia.py         (Phase 2: checks the information architecture against the seed, behaviour and docs, writes docs/ia-verification.md)
+    validate_design.py     (Phase 3: checks the design system against plan §3, CSS, fonts, gallery and keyboard; writes docs/design-verification.md)
+    test_gallery_keyboard.cjs (Phase 3: Node test for prototype/design/keyboard.js — 87 assertions)
   docs/
     data-notes.md          (Phase 0 output, also summarised as Appendix A)
     phase0-verification.md (generated report from validate_seed.py)
@@ -1089,6 +1091,8 @@ procwing-agent-ux-assignment/
     phase1-verification.md (generated report from validate_behaviour.py)
     information-architecture.md (Phase 2 output: objects, shell, routes, cross-links, story of the day, Today's seed state)
     ia-verification.md     (generated report from validate_ia.py)
+    design-system.md       (Phase 3 output: visual direction, colour, typography, layout, motion, components, primitives, accessibility, keyboard map, gallery)
+    design-verification.md (generated report from validate_design.py)
     deep-dive.md           (Phase 8 output: demo script, rationale, Q&A)
     issues.md              (Phase 7 bug and feedback log)
   prototype/
@@ -1114,7 +1118,8 @@ procwing-agent-ux-assignment/
         ask/page.tsx
         settings/page.tsx
         settings/components/page.tsx
-      styles/            tokens.css, globals.css
+      styles/            tokens.css (design tokens), globals.css (Tailwind v4 entry + @theme inline + base layer),
+                         components.css (14 components + 7 primitives), fonts.ts (next/font/google config)
       lib/               format.ts (inr, dates, plural), selectors.ts, proposals.ts, answers.ts
       data/
         types.ts         (seed data contract; written in Phase 0)
@@ -1124,6 +1129,9 @@ procwing-agent-ux-assignment/
         ia.json          (Phase 2 information architecture: objects, shell, routes, cross-links, story, Today's queue)
         ia-types.ts      (TypeScript contract for ia.json)
         ia.ts            (typed export IA)
+        design.json      (Phase 3 design system: tokens, typography, layout, motion, components, keyboard, gallery map)
+        design-types.ts  (TypeScript contract for design.json)
+        design.ts        (typed export DESIGN)
         seed/            meta.json, customers.json, invoices.json, replies.json, payments.json,
                          promises.json, playbook.json, rules.json, activity.json, sequences.json,
                          scenarios.json (all generated by scripts/build_seed.py in Phase 0)
@@ -1139,6 +1147,8 @@ procwing-agent-ux-assignment/
         Invoices.tsx, InvoiceDetail.tsx, Customer.tsx, Followups.tsx, PlaybookEditor.tsx,
         Memory.tsx, Ask.tsx, Settings.tsx, Gallery.tsx
       demo/              GuidedTour.tsx, tourSteps.ts
+    design/              Phase 3 static component gallery, opened from file:// (not built, no network):
+                         gallery.html, gallery.css, keyboard.js (UMD keyboard map + resolver), gallery.js (demos)
     tests/smoke.spec.ts   (optional)
 ```
 

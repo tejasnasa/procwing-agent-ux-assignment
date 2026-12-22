@@ -1,0 +1,2366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProcWing design system — component gallery</title>
+  <link rel="stylesheet" href="../src/styles/tokens.css">
+  <link rel="stylesheet" href="../src/styles/components.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body class="gallery">
+  <a class="gallery__skip pw-link" href="#components">Skip to components</a>
+
+  <header class="gallery__header" id="top">
+    <p class="gallery__kicker">ProcWing · Phase 3 · model version phase3-1.0</p>
+    <h1 class="gallery__title">ProcWing design system — component gallery</h1>
+    <p class="gallery__lede">A well-kept ledger on warm paper with a calm, precise assistant sitting beside it.</p>
+    <p class="gallery__note">This is the Phase 3 static stand-in for <code>/settings/components</code>. It is not linked in navigation; the future route is reached only from Settings. Open this file directly in a browser (file://): no build step and no network requests. Every example is rendered with real copy and figures from the 22 December 2026 seed day.</p>
+    <div class="gallery__badges">
+      <span class="pw-chip pw-chip--brand">Phase 3 · Visual design system</span>
+      <span class="pw-chip">1440 × 900 desktop-first · usable to 1024 px</span>
+      <span class="pw-chip">14 components · 66 rendered states</span>
+      <span class="pw-chip pw-chip--info">Stand-in for /settings/components</span>
+    </div>
+    <nav class="gallery__toc" aria-label="Gallery contents">
+      <p class="gallery__toc-title">On this page</p>
+      <ul class="gallery__toc-list">
+        <li><a href="#foundations">Foundations</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#cmp-confidence-pill">ConfidencePill</a></li>
+        <li><a href="#cmp-evidence-chip">EvidenceChip</a></li>
+        <li><a href="#cmp-agent-note">AgentNote</a></li>
+        <li><a href="#cmp-decision-card">DecisionCard</a></li>
+        <li><a href="#cmp-source-link">SourceLink</a></li>
+        <li><a href="#cmp-money-input">MoneyInput</a></li>
+        <li><a href="#cmp-allocation-bar">AllocationBar</a></li>
+        <li><a href="#cmp-deduction-line">DeductionLine</a></li>
+        <li><a href="#cmp-timeline">Timeline</a></li>
+        <li><a href="#cmp-diff-view">DiffView</a></li>
+        <li><a href="#cmp-rule-card">RuleCard</a></li>
+        <li><a href="#cmp-toast">Toast</a></li>
+        <li><a href="#cmp-empty-state">EmptyState</a></li>
+        <li><a href="#cmp-answer-block">AnswerBlock</a></li>
+        <li><a href="#primitives">Primitives</a></li>
+        <li><a href="#keyboard">Keyboard map</a></li>
+        <li><a href="#accessibility">Accessibility notes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="gallery__main">
+
+    <!-- ==================================================================
+         FOUNDATIONS
+         ================================================================== -->
+    <section class="gallery__section" id="foundations">
+      <h2 class="gallery__section-title">Foundations</h2>
+      <p class="gallery__sub">The tokens in <code>prototype/src/styles/tokens.css</code>, matching <code>prototype/src/data/design.json</code>. Flat surfaces, 1 px <code>--line</code> borders, serif heroes, quiet everything else. No gradients, no glassmorphism, no neon.</p>
+
+      <h3 class="gallery__h3" id="foundations-colour">Colour tokens</h3>
+      <div class="gallery__swatches">
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--canvas)"></span>
+          <span>
+            <span class="gallery__swatch-name">--canvas</span>
+            <span class="gallery__swatch-hex">#FAF8F4 · rgb(250, 248, 244)</span>
+            <span class="gallery__swatch-use">App background, warm paper</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--surface)"></span>
+          <span>
+            <span class="gallery__swatch-name">--surface</span>
+            <span class="gallery__swatch-hex">#FFFFFF · rgb(255, 255, 255)</span>
+            <span class="gallery__swatch-use">Cards, tables, reading pane</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--surface-sunk)"></span>
+          <span>
+            <span class="gallery__swatch-name">--surface-sunk</span>
+            <span class="gallery__swatch-hex">#F4F0E8 · rgb(244, 240, 232)</span>
+            <span class="gallery__swatch-use">Grouped rows, inset panels, code-like narration pills</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--ink)"></span>
+          <span>
+            <span class="gallery__swatch-name">--ink</span>
+            <span class="gallery__swatch-hex">#1C1917 · rgb(28, 25, 23)</span>
+            <span class="gallery__swatch-use">Headings, amounts, primary text</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--ink-muted)"></span>
+          <span>
+            <span class="gallery__swatch-name">--ink-muted</span>
+            <span class="gallery__swatch-hex">#6B655D · rgb(107, 101, 93)</span>
+            <span class="gallery__swatch-use">Metadata, labels, secondary text</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--line)"></span>
+          <span>
+            <span class="gallery__swatch-name">--line</span>
+            <span class="gallery__swatch-hex">#E7E1D8 · rgb(231, 225, 216)</span>
+            <span class="gallery__swatch-use">Borders and dividers</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--brand)"></span>
+          <span>
+            <span class="gallery__swatch-name">--brand</span>
+            <span class="gallery__swatch-hex">#0E5E45 · rgb(14, 94, 69)</span>
+            <span class="gallery__swatch-use">Primary buttons, selected nav, confirmed money</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--brand-tint)"></span>
+          <span>
+            <span class="gallery__swatch-name">--brand-tint</span>
+            <span class="gallery__swatch-hex">#E6F1EC · rgb(230, 241, 236)</span>
+            <span class="gallery__swatch-use">Confirmed chips, success toasts · background only</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--attention)"></span>
+          <span>
+            <span class="gallery__swatch-name">--attention</span>
+            <span class="gallery__swatch-hex">#A85508 · rgb(168, 85, 8)</span>
+            <span class="gallery__swatch-use">Needs your call, vague promises, soon-due</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--attention-tint)"></span>
+          <span>
+            <span class="gallery__swatch-name">--attention-tint</span>
+            <span class="gallery__swatch-hex">#FBF0DD · rgb(251, 240, 221)</span>
+            <span class="gallery__swatch-use">Needs-review backgrounds and chips · background only</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--conflict)"></span>
+          <span>
+            <span class="gallery__swatch-name">--conflict</span>
+            <span class="gallery__swatch-hex">#B42318 · rgb(180, 35, 24)</span>
+            <span class="gallery__swatch-use">Conflicting signals, overdue, broken promise</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--conflict-tint)"></span>
+          <span>
+            <span class="gallery__swatch-name">--conflict-tint</span>
+            <span class="gallery__swatch-hex">#FCEBE8 · rgb(252, 235, 232)</span>
+            <span class="gallery__swatch-use">Conflict cards and tags · background only</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--unsure)"></span>
+          <span>
+            <span class="gallery__swatch-name">--unsure</span>
+            <span class="gallery__swatch-hex">#5B4BD6 · rgb(91, 75, 214)</span>
+            <span class="gallery__swatch-use">Not sure band, unclear replies, pending suggestions</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--unsure-tint)"></span>
+          <span>
+            <span class="gallery__swatch-name">--unsure-tint</span>
+            <span class="gallery__swatch-hex">#EEEBFA · rgb(238, 235, 250)</span>
+            <span class="gallery__swatch-use">Not-sure panels and chips · background only</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--info)"></span>
+          <span>
+            <span class="gallery__swatch-name">--info</span>
+            <span class="gallery__swatch-hex">#1D5FA8 · rgb(29, 95, 168)</span>
+            <span class="gallery__swatch-use">Links, informational chips, Ask answers citing sources</span>
+          </span>
+        </div>
+        <div class="gallery__swatch">
+          <span class="gallery__swatch-chip" style="background: var(--info-tint)"></span>
+          <span>
+            <span class="gallery__swatch-name">--info-tint</span>
+            <span class="gallery__swatch-hex">#E7F0FA · rgb(231, 240, 250)</span>
+            <span class="gallery__swatch-use">Source chips on hover · background only</span>
+          </span>
+        </div>
+      </div>
+
+      <h3 class="gallery__h3" id="foundations-pairings">Semantic pairings</h3>
+      <p class="gallery__sub">Colour carries meaning and is always paired with a word or icon. Green means money confirmed or received; amber means Meera's call; violet means the agent is unsure; red means conflict, overdue or at risk; blue is for links and sources. Brand is a deep ink green, not purple. Tint tokens are background fills only and never text colours on white.</p>
+      <div class="gallery__roles">
+        <div class="gallery__role-card">
+          <span class="pw-confidence-pill pw-confidence-pill--clear"><span class="pw-confidence-pill__dot" aria-hidden="true"></span>Looks clear</span>
+          <h4>Clear / green</h4>
+          <p>Money confirmed or received. <code>--brand</code> on <code>--brand-tint</code>.</p>
+        </div>
+        <div class="gallery__role-card">
+          <span class="pw-confidence-pill pw-confidence-pill--call"><span class="pw-confidence-pill__dot" aria-hidden="true"></span>Needs your call</span>
+          <h4>Call / amber</h4>
+          <p>Attention: Meera's call. <code>--attention</code> on <code>--attention-tint</code>.</p>
+        </div>
+        <div class="gallery__role-card">
+          <span class="pw-confidence-pill pw-confidence-pill--unsure"><span class="pw-confidence-pill__dot" aria-hidden="true"></span>Not sure</span>
+          <h4>Unsure / violet</h4>
+          <p>The agent is unsure. <code>--unsure</code> on <code>--unsure-tint</code>.</p>
+        </div>
+        <div class="gallery__role-card">
+          <span class="pw-chip pw-chip--conflict">Conflicting signals</span>
+          <h4>Conflict / red</h4>
+          <p>Conflict, overdue or at risk. <code>--conflict</code> on <code>--conflict-tint</code>.</p>
+        </div>
+        <div class="gallery__role-card">
+          <span class="pw-chip pw-chip--info">Source</span>
+          <h4>Info / blue</h4>
+          <p>Links, informational chips and Ask answers citing sources. <code>--info</code> on <code>--info-tint</code>.</p>
+        </div>
+      </div>
+
+      <h3 class="gallery__h3" id="foundations-contrast">Contrast check (WCAG 2.1 AA)</h3>
+      <p class="gallery__sub">Ratios computed from the token hexes to two decimals. Body text must reach 4.5:1. All five band/tint pairs pass; the smallest margin is attention on attention-tint at 4.69:1.</p>
+      <div class="gallery__table-wrap">
+        <table class="pw-table">
+          <caption>Required contrast pairs (text, minimum 4.5:1)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Pair</th>
+              <th scope="col">Foreground</th>
+              <th scope="col">Background</th>
+              <th scope="col" class="pw-table__num">Ratio</th>
+              <th scope="col" class="pw-table__num">Minimum</th>
+              <th scope="col">Result</th>
+              <th scope="col">Used for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>brand on brand-tint</td><td><code>--brand</code> #0E5E45</td><td><code>--brand-tint</code> #E6F1EC</td><td class="pw-table__num">6.71</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Looks clear pill, confirmed chips, success toasts</td></tr>
+            <tr><td>attention on attention-tint</td><td><code>--attention</code> #A85508</td><td><code>--attention-tint</code> #FBF0DD</td><td class="pw-table__num">4.69</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Needs your call pill, needs-review chips, amber deduction line</td></tr>
+            <tr><td>conflict on conflict-tint</td><td><code>--conflict</code> #B42318</td><td><code>--conflict-tint</code> #FCEBE8</td><td class="pw-table__num">5.69</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Conflicting signals tag, conflict cards</td></tr>
+            <tr><td>unsure on unsure-tint</td><td><code>--unsure</code> #5B4BD6</td><td><code>--unsure-tint</code> #EEEBFA</td><td class="pw-table__num">5.23</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Not sure pill, not-sure panels, pending suggestions</td></tr>
+            <tr><td>info on info-tint</td><td><code>--info</code> #1D5FA8</td><td><code>--info-tint</code> #E7F0FA</td><td class="pw-table__num">5.61</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Source chips on hover, informational chips</td></tr>
+            <tr><td>ink on surface</td><td><code>--ink</code> #1C1917</td><td><code>--surface</code> #FFFFFF</td><td class="pw-table__num">17.49</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Primary text on cards and tables</td></tr>
+            <tr><td>ink on canvas</td><td><code>--ink</code> #1C1917</td><td><code>--canvas</code> #FAF8F4</td><td class="pw-table__num">16.49</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Primary text on the warm-paper canvas</td></tr>
+            <tr><td>ink-muted on surface</td><td><code>--ink-muted</code> #6B655D</td><td><code>--surface</code> #FFFFFF</td><td class="pw-table__num">5.76</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Metadata and labels on cards</td></tr>
+            <tr><td>ink-muted on canvas</td><td><code>--ink-muted</code> #6B655D</td><td><code>--canvas</code> #FAF8F4</td><td class="pw-table__num">5.43</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Metadata and labels on the canvas</td></tr>
+            <tr><td>surface on brand</td><td><code>--surface</code> #FFFFFF</td><td><code>--brand</code> #0E5E45</td><td class="pw-table__num">7.76</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Primary button labels and selected nav text</td></tr>
+            <tr><td>ink on surface-sunk</td><td><code>--ink</code> #1C1917</td><td><code>--surface-sunk</code> #F4F0E8</td><td class="pw-table__num">15.39</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Narration pills and inset panels</td></tr>
+            <tr><td>ink-muted on surface-sunk</td><td><code>--ink-muted</code> #6B655D</td><td><code>--surface-sunk</code> #F4F0E8</td><td class="pw-table__num">5.07</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Secondary metadata inside inset panels</td></tr>
+            <tr><td>info on surface</td><td><code>--info</code> #1D5FA8</td><td><code>--surface</code> #FFFFFF</td><td class="pw-table__num">6.45</td><td class="pw-table__num">4.5</td><td>Passes AA</td><td>Inline SourceLinks on cards</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="gallery__h3" id="foundations-type">Typography and numbers</h3>
+      <p class="gallery__sub">Fraunces (display), Inter (UI and body), IBM Plex Mono (narration). <code>fonts.ts</code> self-hosts all three with <code>next/font/google</code> when Phase 5 builds the app; this static page makes no external request and renders in the fallback stacks Georgia, system-ui and Consolas.</p>
+      <div class="gallery__type-grid">
+        <div class="gallery__type-meta"><strong>Display &amp; page titles</strong>Fraunces 26–30 px / 600 · once per screen</div>
+        <div class="gallery__type-display">Which invoices does Trident's ₹1,67,610 cover?</div>
+        <div class="gallery__type-meta"><strong>Greeting</strong>Fraunces 24 px / 600</div>
+        <div class="gallery__type-greeting">Good morning, Meera.</div>
+        <div class="gallery__type-meta"><strong>Section &amp; card titles</strong>Inter 15–16 px / 600 · sentence case</div>
+        <div class="gallery__type-section">Also waiting on you</div>
+        <div class="gallery__type-meta"><strong>Card title</strong>Inter 15 px / 600</div>
+        <div class="gallery__type-card-title">December outlook</div>
+        <div class="gallery__type-meta"><strong>Body and UI</strong>Inter 14 px / 400 · labels 13 px / 500 · line height 1.5 / 1.35</div>
+        <div class="gallery__type-body">I think it's INV-133 and INV-134: the amount matches to the rupee. Their email also mentions INV-132, but ₹1,67,610 doesn't cover it.</div>
+        <div class="gallery__type-meta"><strong>Label</strong>Inter 13 px / 500</div>
+        <div class="gallery__type-label">Review split</div>
+        <div class="gallery__type-meta"><strong>Metadata</strong>Inter 12–12.5 px / 500 · muted ink</div>
+        <div class="gallery__type-meta-text">Used 2 times · last 4 days ago</div>
+        <div class="gallery__type-meta"><strong>Eyebrow</strong>Inter 11 px / 600 · uppercase · 0.04em tracking</div>
+        <div class="gallery__type-eyebrow">Payment · Waiting 10 days</div>
+        <div class="gallery__type-meta"><strong>Amounts</strong>Inter, tabular numerals · weight 600 for totals · right-aligned in tables</div>
+        <div class="gallery__type-amount pw-amount">₹1,67,610</div>
+        <div class="gallery__type-meta"><strong>Narration, UTRs, references</strong>IBM Plex Mono 12.5 px · <code>--surface-sunk</code> pill</div>
+        <div><span class="pw-mono">NEFT CR-KKBK0000960-TRIDENT HW MART-</span></div>
+        <div class="gallery__type-meta"><strong>Email body</strong>Inter 14.5 px · line height 1.6 · quoted message, not a speech bubble</div>
+        <div class="pw-email"><span class="pw-email__meta">Trident Hardware Mart · 12 Dec · Re: Payment reminder: INV-132</span>Hi team, we have released Rs 1,67,610 today. Remaining by end of January.</div>
+      </div>
+
+      <h3 class="gallery__h3" id="foundations-layout">Spacing, radii, shadows and motion</h3>
+      <h4 class="gallery__h4">Spacing scale</h4>
+      <div>
+        <div class="gallery__spacing-row"><code>--space-4</code><span class="gallery__spacing-bar" style="width: 4px"></span><span>4 px</span></div>
+        <div class="gallery__spacing-row"><code>--space-8</code><span class="gallery__spacing-bar" style="width: 8px"></span><span>8 px</span></div>
+        <div class="gallery__spacing-row"><code>--space-12</code><span class="gallery__spacing-bar" style="width: 12px"></span><span>12 px</span></div>
+        <div class="gallery__spacing-row"><code>--space-16</code><span class="gallery__spacing-bar" style="width: 16px"></span><span>16 px</span></div>
+        <div class="gallery__spacing-row"><code>--space-20</code><span class="gallery__spacing-bar" style="width: 20px"></span><span>20 px</span></div>
+        <div class="gallery__spacing-row"><code>--space-24</code><span class="gallery__spacing-bar" style="width: 24px"></span><span>24 px</span></div>
+        <div class="gallery__spacing-row"><code>--space-32</code><span class="gallery__spacing-bar" style="width: 32px"></span><span>32 px</span></div>
+        <div class="gallery__spacing-row"><code>--space-40</code><span class="gallery__spacing-bar" style="width: 40px"></span><span>40 px</span></div>
+        <div class="gallery__spacing-row"><code>--space-48</code><span class="gallery__spacing-bar" style="width: 48px"></span><span>48 px</span></div>
+      </div>
+      <div class="gallery__cards" style="margin-top: var(--space-20)">
+        <div class="gallery__specimen">
+          <strong>Radii</strong>
+          <div class="gallery__row">
+            <span class="gallery__radius-box" style="border-radius: 12px"></span>
+            <span class="gallery__radius-box" style="border-radius: 8px"></span>
+            <span class="gallery__radius-box" style="border-radius: 4px"></span>
+          </div>
+          <span>Card <code>--r-card</code> 12 px · input/button <code>--r-control</code> 8 px · small <code>--r-sm</code> 4 px · pill <code>--r-pill</code> 999 px</span>
+        </div>
+        <div class="gallery__specimen">
+          <strong>Shadow: overlays only</strong>
+          <div class="gallery__row">
+            <span class="gallery__shadow-box" style="box-shadow: var(--elevation-overlay)"></span>
+            <span class="gallery__shadow-box" style="box-shadow: var(--elevation-popover)"></span>
+          </div>
+          <span><code>--elevation-overlay</code> on sheets, modals and the Ask panel; <code>--elevation-popover</code> on popovers, menus and tooltips.</span>
+        </div>
+        <div class="gallery__specimen">
+          <strong>Shadow: active decision card</strong>
+          <div class="gallery__row">
+            <span class="gallery__shadow-box" style="box-shadow: var(--elevation-active-card)"></span>
+          </div>
+          <span><code>--elevation-active-card</code> appears only when a Today decision card is hovered or focused. Everything else is flat with a 1 px <code>--line</code> border.</span>
+        </div>
+      </div>
+      <h4 class="gallery__h4">Motion</h4>
+      <div class="gallery__table-wrap">
+        <table class="pw-table">
+          <caption>Motion tokens (plan.md §3.4)</caption>
+          <thead>
+            <tr><th scope="col">Token</th><th scope="col">Duration</th><th scope="col">Easing</th><th scope="col">Used for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--motion-hover</code></td><td>150 ms</td><td>ease-out</td><td>Hover and focus state changes</td></tr>
+            <tr><td><code>--motion-toasts</code></td><td>180 ms</td><td>ease-out</td><td>Toast enter and leave</td></tr>
+            <tr><td><code>--motion-sheets</code></td><td>220 ms</td><td>ease-out</td><td>Sheets, modals and the Ask panel</td></tr>
+            <tr><td><code>--motion-evidence-highlight</code></td><td>300 ms</td><td>ease-out</td><td>Evidence highlight when jumping from a citation to its source</td></tr>
+            <tr><td><code>--motion-agent-thinking</code></td><td>600 ms max</td><td>linear</td><td>One-shot “agent thinking” shimmer on Ask answers; never loops</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gallery__sub" style="margin-top: var(--space-12)">Under <code>prefers-reduced-motion: reduce</code> all transforms, slides and shimmers are removed and transitions keep opacity only. No looping decorative animation exists anywhere.</p>
+    </section>
+
+    <!-- ==================================================================
+         COMPONENTS
+         ================================================================== -->
+    <section class="gallery__section" id="components">
+      <h2 class="gallery__section-title">Components</h2>
+      <p class="gallery__sub">The 14 core components of plan.md §3.5 in order. Each section renders every state declared for it in <code>design.json</code>: the wrapper of every example carries <code>data-component</code> and <code>data-state</code>, and the section itself carries <code>data-component</code>.</p>
+
+      <!-- 1. ConfidencePill -->
+      <section class="gallery__component" id="cmp-confidence-pill" data-component="confidence-pill">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">ConfidencePill <code>pw-confidence-pill</code></h3>
+          <p class="gallery__component-purpose">Shows how sure ProcWing is in plain words, with a colour dot and a label — never a bare percentage.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">dot</li>
+            <li class="pw-chip">label</li>
+            <li class="pw-chip">optional conflict tag</li>
+            <li class="pw-chip">tooltip</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="confidence-pill" data-state="default">
+            <header class="gallery__example-head"><span class="gallery__state-id">default</span><span class="gallery__state-label">Default</span></header>
+            <p class="gallery__state-desc">Resting pill in the Looks clear band, inline in a card header.</p>
+            <div class="gallery__stage">
+              <div><span class="pw-confidence-pill pw-confidence-pill--clear" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Looks clear</span></span></div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="confidence-pill" data-state="clear">
+            <header class="gallery__example-head"><span class="gallery__state-id">clear</span><span class="gallery__state-label">Looks clear</span></header>
+            <p class="gallery__state-desc">Solid ink-green dot + 'Looks clear'; tooltip explains the band and that Confirm records it in one click.</p>
+            <div class="gallery__stage">
+              <div class="gallery__stack">
+                <div><span class="pw-confidence-pill pw-confidence-pill--clear" role="status" aria-describedby="cp-tip-clear"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Looks clear</span></span></div>
+                <span class="pw-tooltip" id="cp-tip-clear" role="tooltip">Looks clear: I'm confident this is Patel Packaging. Confirm records it in one click; changing it teaches me a rule.</span>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="confidence-pill" data-state="call">
+            <header class="gallery__example-head"><span class="gallery__state-id">call</span><span class="gallery__state-label">Needs your call</span></header>
+            <p class="gallery__state-desc">Amber dot + 'Needs your call'; recommendation shown first and alternatives behind 'Not this?'.</p>
+            <div class="gallery__stage">
+              <div><span class="pw-confidence-pill pw-confidence-pill--call" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Needs your call</span></span></div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="confidence-pill" data-state="unsure">
+            <header class="gallery__example-head"><span class="gallery__state-id">unsure</span><span class="gallery__state-label">Not sure</span></header>
+            <p class="gallery__state-desc">Violet outline + 'Not sure'; two or three interpretations follow as radio options.</p>
+            <div class="gallery__stage">
+              <div><span class="pw-confidence-pill pw-confidence-pill--unsure" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Not sure</span></span></div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="confidence-pill" data-state="conflict">
+            <header class="gallery__example-head"><span class="gallery__state-id">conflict</span><span class="gallery__state-label">Conflicting signals</span></header>
+            <p class="gallery__state-desc">Needs your call pill with the red 'Conflicting signals' tag beside it.</p>
+            <div class="gallery__stage">
+              <div class="gallery__row">
+                <span class="pw-confidence-pill pw-confidence-pill--conflict" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Needs your call</span></span>
+                <span class="pw-chip pw-chip--conflict">Conflicting signals</span>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="confidence-pill" data-state="focus">
+            <header class="gallery__example-head"><span class="gallery__state-id">focus</span><span class="gallery__state-label">Focus</span></header>
+            <p class="gallery__state-desc">Keyboard focus ring with the tooltip open.</p>
+            <div class="gallery__stage">
+              <div class="gallery__stack">
+                <div><span class="pw-confidence-pill pw-confidence-pill--call is-focus" role="status" tabindex="0" aria-describedby="cp-tip-focus"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Needs your call</span></span></div>
+                <span class="pw-tooltip" id="cp-tip-focus" role="tooltip">Needs your call: I think this is Bharat Glass, and it's your call because a ₹35,000 credit note is not on record.</span>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="confidence-pill" data-state="disabled">
+            <header class="gallery__example-head"><span class="gallery__state-id">disabled</span><span class="gallery__state-label">Disabled</span></header>
+            <p class="gallery__state-desc">Muted pill on a resolved or read-only record; tooltip still available.</p>
+            <div class="gallery__stage">
+              <div class="gallery__row">
+                <span class="pw-confidence-pill pw-confidence-pill--clear pw-confidence-pill--disabled" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Looks clear</span></span>
+                <span class="pw-meta">Resolved · TXN90002 applied to INV-104</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. EvidenceChip -->
+      <section class="gallery__component" id="cmp-evidence-chip" data-component="evidence-chip">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">EvidenceChip <code>pw-evidence-chip</code></h3>
+          <p class="gallery__component-purpose">A single fact backing the agent's reading. Clicking a chip jumps to its source. Max three chips visible; '+2 more' expands the full evidence list.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">icon</li>
+            <li class="pw-chip">one fact</li>
+            <li class="pw-chip">collapsed '+N more' button</li>
+            <li class="pw-chip">expanded evidence list</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="evidence-chip" data-state="default">
+            <header class="gallery__example-head"><span class="gallery__state-id">default</span><span class="gallery__state-label">Default</span></header>
+            <p class="gallery__state-desc">A single evidence chip for TXN90006: 'Bank narration · TRIDENT HW MART'.</p>
+            <div class="gallery__stage">
+              <div>
+                <button type="button" class="pw-evidence-chip">
+                  <svg class="pw-icon pw-evidence-chip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 8h12M2 11h8"></path></svg>
+                  <span class="pw-evidence-chip__fact">Bank narration · TRIDENT HW MART</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="evidence-chip" data-state="hover">
+            <header class="gallery__example-head"><span class="gallery__state-id">hover</span><span class="gallery__state-label">Hover</span></header>
+            <p class="gallery__state-desc">Pointer hover raises the border to --brand and shows the jump affordance.</p>
+            <div class="gallery__stage">
+              <div>
+                <button type="button" class="pw-evidence-chip is-hover">
+                  <svg class="pw-icon pw-evidence-chip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v8H6l-3 2z"></path></svg>
+                  <span class="pw-evidence-chip__fact">Reply · 12 Dec</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="evidence-chip" data-state="focus">
+            <header class="gallery__example-head"><span class="gallery__state-id">focus</span><span class="gallery__state-label">Focus</span></header>
+            <p class="gallery__state-desc">2 px --brand focus ring with 2 px offset.</p>
+            <div class="gallery__stage">
+              <div>
+                <button type="button" class="pw-evidence-chip is-focus">
+                  <svg class="pw-icon pw-evidence-chip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 3v10"></path></svg>
+                  <span class="pw-evidence-chip__fact">₹1,67,610 = INV-133 + INV-134</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="evidence-chip" data-state="collapsed">
+            <header class="gallery__example-head"><span class="gallery__state-id">collapsed</span><span class="gallery__state-label">Collapsed (+2 more)</span></header>
+            <p class="gallery__state-desc">Three chips visible (narration, amount, reply) with a '+2 more' button for the remaining two TXN90006 evidence lines.</p>
+            <div class="gallery__stage">
+              <ul class="pw-evidence-chip-list" role="list">
+                <li>
+                  <button type="button" class="pw-evidence-chip">
+                    <svg class="pw-icon pw-evidence-chip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 8h12M2 11h8"></path></svg>
+                    <span class="pw-evidence-chip__fact">Bank narration · TRIDENT HW MART</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="pw-evidence-chip">
+                    <svg class="pw-icon pw-evidence-chip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 3v10"></path></svg>
+                    <span class="pw-evidence-chip__fact">₹1,67,610 = INV-133 + INV-134</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="pw-evidence-chip">
+                    <svg class="pw-icon pw-evidence-chip__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v8H6l-3 2z"></path></svg>
+                    <span class="pw-evidence-chip__fact">Reply · 12 Dec</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="pw-evidence-chip pw-evidence-chip--more" aria-expanded="false" aria-controls="ev-more-txn90006">+2 more</button>
+                </li>
+              </ul>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="evidence-chip" data-state="expanded">
+            <header class="gallery__example-head"><span class="gallery__state-id">expanded</span><span class="gallery__state-label">Expanded</span></header>
+            <p class="gallery__state-desc">All five TXN90006 evidence lines shown in a labelled list, including the weak reply hint and memory rule R1.</p>
+            <div class="gallery__stage">
+              <ul class="pw-evidence-chip-list" role="list">
+                <li>
+                  <button type="button" class="pw-evidence-chip pw-evidence-chip--more" aria-expanded="true" aria-controls="ev-more-txn90006">Show fewer</button>
+                </li>
+              </ul>
+              <ul class="pw-evidence-list" id="ev-more-txn90006">
+                <li class="pw-evidence-list__row"><span class="pw-evidence-list__signal">Name in narration</span><span>'TRIDENT HW MART' matches Trident Hardware Mart</span><span class="pw-chip pw-chip--brand">Strong</span></li>
+                <li class="pw-evidence-list__row"><span class="pw-evidence-list__signal">Amount</span><span>₹1,67,610 = INV-133 ₹35,950 + INV-134 ₹1,31,660 exactly</span><span class="pw-chip pw-chip--brand">Strong</span></li>
+                <li class="pw-evidence-list__row"><span class="pw-evidence-list__signal">Customer reply</span><span>Reply (12 Dec): 'we have released Rs 1,67,610 today. Remaining by end of January.'</span><span class="pw-chip pw-chip--brand">Strong</span></li>
+                <li class="pw-evidence-list__row"><span class="pw-evidence-list__signal">Customer reply</span><span>The same reply mentions all three invoices, including INV-132 (₹5,84,590)</span><span class="pw-chip">Weak</span></li>
+                <li class="pw-evidence-list__row"><span class="pw-evidence-list__signal">Memory rule</span><span>R1: 'TRIDENT HW' narrations are Trident Hardware Mart</span><span class="pw-chip pw-chip--attention">Medium</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. AgentNote -->
+      <section class="gallery__component" id="cmp-agent-note" data-component="agent-note">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">AgentNote <code>pw-agent-note</code></h3>
+          <p class="gallery__component-purpose">ProcWing's first-person explanation of what it thinks and why. A left border in the band colour, a small ProcWing mark, one or two sentences.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">left border in band colour</li>
+            <li class="pw-chip">ProcWing mark</li>
+            <li class="pw-chip">one or two sentences</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="agent-note" data-state="default">
+            <header class="gallery__example-head"><span class="gallery__state-id">default</span><span class="gallery__state-label">Default</span></header>
+            <p class="gallery__state-desc">Resting clear-band note: 'I'm confident this is Patel Packaging. The UTR in their email matches the bank narration.'</p>
+            <div class="gallery__stage">
+              <div class="pw-agent-note pw-agent-note--clear" role="note" aria-label="Note from ProcWing">
+                <span class="pw-agent-note__mark">ProcWing</span>
+                <p class="pw-agent-note__text">I'm confident this is Patel Packaging. The UTR in their email matches the bank narration (TXN90002, 10 Dec).</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="agent-note" data-state="clear">
+            <header class="gallery__example-head"><span class="gallery__state-id">clear</span><span class="gallery__state-label">Looks clear</span></header>
+            <p class="gallery__state-desc">Ink-green left border; confident first-person reading.</p>
+            <div class="gallery__stage">
+              <div class="pw-agent-note pw-agent-note--clear" role="note" aria-label="Note from ProcWing">
+                <span class="pw-agent-note__mark">ProcWing</span>
+                <p class="pw-agent-note__text">I'm confident this is Rajdhani Electricals. The narration names the customer and 'INV 128', and the amount is exact. The UTR in their reply isn't in the bank feed, so I haven't claimed a UTR match.</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="agent-note" data-state="call">
+            <header class="gallery__example-head"><span class="gallery__state-id">call</span><span class="gallery__state-label">Needs your call</span></header>
+            <p class="gallery__state-desc">Amber left border; 'I think this is… Here's why. It's your call because…'.</p>
+            <div class="gallery__stage">
+              <div class="pw-agent-note pw-agent-note--call" role="note" aria-label="Note from ProcWing">
+                <span class="pw-agent-note__mark">ProcWing</span>
+                <p class="pw-agent-note__text">I think it's INV-133 and INV-134: the amount matches to the rupee. Their email also mentions INV-132, but ₹1,67,610 doesn't cover it.</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="agent-note" data-state="unsure">
+            <header class="gallery__example-head"><span class="gallery__state-id">unsure</span><span class="gallery__state-label">Not sure</span></header>
+            <p class="gallery__state-desc">Violet left border; 'I'm not sure what this means. Here's what I think it could be.'</p>
+            <div class="gallery__stage">
+              <div class="pw-agent-note pw-agent-note--unsure" role="note" aria-label="Note from ProcWing">
+                <span class="pw-agent-note__mark">ProcWing</span>
+                <p class="pw-agent-note__text">I'm not sure what 'Ok' means. I don't know if it means they'll pay or just that they read it. Here's what I think it could be.</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="agent-note" data-state="loading">
+            <header class="gallery__example-head"><span class="gallery__state-id">loading</span><span class="gallery__state-label">Loading</span></header>
+            <p class="gallery__state-desc">Two quiet skeleton lines under the ProcWing mark while the reading resolves.</p>
+            <div class="gallery__stage">
+              <div class="pw-agent-note pw-agent-note--loading" role="note" aria-label="Note from ProcWing" aria-busy="true">
+                <span class="pw-agent-note__mark">ProcWing</span>
+                <span class="pw-skeleton pw-skeleton--line"></span>
+                <span class="pw-skeleton pw-skeleton--line pw-skeleton--medium"></span>
+                <span class="pw-sr-only">Loading ProcWing's note…</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. DecisionCard -->
+      <section class="gallery__component" id="cmp-decision-card" data-component="decision-card">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">DecisionCard <code>pw-decision-card</code></h3>
+          <p class="gallery__component-purpose">The unit of Today's queue: one decision with its evidence, explanation and actions. The whole card opens; the primary button goes straight to the action.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">eyebrow (category · urgency)</li>
+            <li class="pw-chip">confidence pill</li>
+            <li class="pw-chip">serif headline question</li>
+            <li class="pw-chip">amount</li>
+            <li class="pw-chip">agent note</li>
+            <li class="pw-chip">evidence chips</li>
+            <li class="pw-chip">primary and secondary actions</li>
+            <li class="pw-chip">overflow menu</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="decision-card" data-state="default">
+            <header class="gallery__example-head"><span class="gallery__state-id">default</span><span class="gallery__state-label">Default (Trident split)</span></header>
+            <p class="gallery__state-desc">Payment card: 'Which invoices does Trident's ₹1,67,610 cover?' with Needs your call band, amount, note, three chips and Review split / See why.</p>
+            <div class="gallery__stage">
+              <article class="pw-decision-card" aria-labelledby="dc-trident-title">
+                <div class="pw-decision-card__head">
+                  <span class="pw-decision-card__eyebrow">Payment · Waiting 10 days</span>
+                  <span class="pw-confidence-pill pw-confidence-pill--call" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Needs your call</span></span>
+                </div>
+                <h4 class="pw-decision-card__title" id="dc-trident-title">Which invoices does Trident's ₹1,67,610 cover?</h4>
+                <div class="pw-decision-card__meta">
+                  <span class="pw-decision-card__amount">₹1,67,610</span>
+                  <span class="pw-meta">TXN90006 · 12 Dec · NEFT CR-KKBK0000960-TRIDENT HW MART-</span>
+                </div>
+                <div class="pw-agent-note pw-agent-note--call" role="note" aria-label="Note from ProcWing">
+                  <span class="pw-agent-note__mark">ProcWing</span>
+                  <p class="pw-agent-note__text">I think it's INV-133 and INV-134: the amount matches to the rupee. Their email also mentions INV-132, but ₹1,67,610 doesn't cover it.</p>
+                </div>
+                <ul class="pw-evidence-chip-list" role="list">
+                  <li><button type="button" class="pw-evidence-chip"><span class="pw-evidence-chip__fact">Bank · TRIDENT HW MART</span></button></li>
+                  <li><button type="button" class="pw-evidence-chip"><span class="pw-evidence-chip__fact">Reply · 12 Dec</span></button></li>
+                  <li><button type="button" class="pw-evidence-chip"><span class="pw-evidence-chip__fact">₹35,950 + ₹1,31,660 = ₹1,67,610</span></button></li>
+                  <li><button type="button" class="pw-evidence-chip pw-evidence-chip--more" aria-expanded="false">+2 more</button></li>
+                </ul>
+                <div class="pw-decision-card__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small">Review split</button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">See why</button>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small pw-decision-card__menu" aria-label="More actions for Trident's ₹1,67,610" aria-haspopup="menu" aria-expanded="false">⋯</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="decision-card" data-state="hover">
+            <header class="gallery__example-head"><span class="gallery__state-id">hover</span><span class="gallery__state-label">Hover / active</span></header>
+            <p class="gallery__state-desc">The active decision card is the only card allowed a shadow (--elevation-active-card); it lifts 1 px.</p>
+            <div class="gallery__stage">
+              <article class="pw-decision-card is-hover" aria-labelledby="dc-hover-title">
+                <div class="pw-decision-card__head">
+                  <span class="pw-decision-card__eyebrow">Payment · Deduction</span>
+                  <span class="pw-confidence-pill pw-confidence-pill--call" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Needs your call</span></span>
+                </div>
+                <h4 class="pw-decision-card__title" id="dc-hover-title">Accept ₹830 TDS deduction on Ganga Fertilisers' ₹40,670?</h4>
+                <div class="pw-decision-card__meta"><span class="pw-decision-card__amount">₹40,670</span></div>
+                <div class="pw-agent-note pw-agent-note--call" role="note" aria-label="Note from ProcWing">
+                  <span class="pw-agent-note__mark">ProcWing</span>
+                  <p class="pw-agent-note__text">₹40,670 is exactly ₹41,500 less 2% TDS of ₹830, and their reply says so. If you accept it, INV-119 closes in full and I track ₹830 as TDS receivable.</p>
+                </div>
+                <div class="pw-decision-card__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small">Review payment</button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">See why</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="decision-card" data-state="focus">
+            <header class="gallery__example-head"><span class="gallery__state-id">focus</span><span class="gallery__state-label">Focus</span></header>
+            <p class="gallery__state-desc">Keyboard focus ring on the card and its primary button; primary action is next in tab order.</p>
+            <div class="gallery__stage">
+              <article class="pw-decision-card is-focus" aria-labelledby="dc-focus-title">
+                <div class="pw-decision-card__head">
+                  <span class="pw-decision-card__eyebrow">Payment · Deduction</span>
+                  <span class="pw-confidence-pill pw-confidence-pill--call" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Needs your call</span></span>
+                </div>
+                <h4 class="pw-decision-card__title" id="dc-focus-title">Accept ₹830 TDS deduction on Ganga Fertilisers' ₹40,670?</h4>
+                <div class="pw-decision-card__meta"><span class="pw-decision-card__amount">₹40,670</span></div>
+                <div class="pw-decision-card__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small is-focus">Review payment</button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">See why</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="decision-card" data-state="conflict">
+            <header class="gallery__example-head"><span class="gallery__state-id">conflict</span><span class="gallery__state-label">Conflict</span></header>
+            <p class="gallery__state-desc">Indus Pharma: paid ₹54,010 in full after asking for a short-shipment reduction on INV-123; red 'Conflicting signals' tag and Close dispute / Keep it open actions.</p>
+            <div class="gallery__stage">
+              <article class="pw-decision-card pw-decision-card--conflict" aria-labelledby="dc-indus-title">
+                <div class="pw-decision-card__head">
+                  <span class="pw-decision-card__eyebrow">Conflict · Reply + payment</span>
+                  <span class="gallery__row">
+                    <span class="pw-confidence-pill pw-confidence-pill--conflict" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Needs your call</span></span>
+                    <span class="pw-chip pw-chip--conflict">Conflicting signals</span>
+                  </span>
+                </div>
+                <h4 class="pw-decision-card__title" id="dc-indus-title">Indus Pharma paid ₹54,010 in full after asking you to reduce INV-123 for short shipment. Close the dispute or hold it?</h4>
+                <div class="pw-decision-card__meta">
+                  <span class="pw-decision-card__amount">₹54,010</span>
+                  <span class="pw-meta">TXN90024 · 21 Dec</span>
+                </div>
+                <div class="pw-agent-note pw-agent-note--call" role="note" aria-label="Note from ProcWing">
+                  <span class="pw-agent-note__mark">ProcWing</span>
+                  <p class="pw-agent-note__text">TXN90024 paid the full ₹54,010 on 21 Dec. The same day's email asks for a revised invoice of ₹49,689 for 460 of 500 units. I think the payment settles INV-123 in full, but the dispute is yours to close.</p>
+                </div>
+                <ul class="pw-evidence-chip-list" role="list">
+                  <li><button type="button" class="pw-evidence-chip"><span class="pw-evidence-chip__fact">Bank · INDUS PHARMA DIST</span></button></li>
+                  <li><button type="button" class="pw-evidence-chip"><span class="pw-evidence-chip__fact">Reply · 21 Dec</span></button></li>
+                  <li><button type="button" class="pw-evidence-chip"><span class="pw-evidence-chip__fact">₹54,010 = INV-123</span></button></li>
+                </ul>
+                <div class="pw-decision-card__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small">Open reply</button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">Keep dispute open</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="decision-card" data-state="broken-promise">
+            <header class="gallery__example-head"><span class="gallery__state-id">broken-promise</span><span class="gallery__state-label">Broken promise</span></header>
+            <p class="gallery__state-desc">Mehta Logistics promised ₹50,000 by 15 Dec; it hasn't arrived, and Priya is out until 2 Jan. Actions Review draft / Wait until 2 Jan.</p>
+            <div class="gallery__stage">
+              <article class="pw-decision-card pw-decision-card--broken-promise" aria-labelledby="dc-mehta-title">
+                <div class="pw-decision-card__head">
+                  <span class="pw-decision-card__eyebrow">Broken promise · 7 days late</span>
+                  <span class="pw-confidence-pill pw-confidence-pill--call" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Needs your call</span></span>
+                </div>
+                <h4 class="pw-decision-card__title" id="dc-mehta-title">Mehta Logistics promised ₹50,000 by 15 Dec. It hasn't arrived.</h4>
+                <div class="pw-decision-card__meta">
+                  <span class="pw-decision-card__amount">₹50,000</span>
+                  <span class="pw-meta">INV-108 · P6 · 7 days late</span>
+                </div>
+                <div class="pw-agent-note pw-agent-note--call" role="note" aria-label="Note from ProcWing">
+                  <span class="pw-agent-note__mark">ProcWing</span>
+                  <p class="pw-agent-note__text">Priya is out of office until 2 Jan. I've drafted a short nudge to their finance team. You can send it today or wait until she's back.</p>
+                </div>
+                <ul class="pw-evidence-chip-list" role="list">
+                  <li><button type="button" class="pw-evidence-chip"><span class="pw-evidence-chip__fact">Call · 4 Dec · Priya Mehta</span></button></li>
+                  <li><button type="button" class="pw-evidence-chip"><span class="pw-evidence-chip__fact">Promise · 15 Dec</span></button></li>
+                  <li><button type="button" class="pw-evidence-chip"><span class="pw-evidence-chip__fact">Reply · 21 Dec · out of office</span></button></li>
+                </ul>
+                <div class="pw-decision-card__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small">Review draft</button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">Wait until 2 Jan</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="decision-card" data-state="not-sure">
+            <header class="gallery__example-head"><span class="gallery__state-id">not-sure</span><span class="gallery__state-label">Not sure</span></header>
+            <p class="gallery__state-desc">Konkan Seafoods replied 'Ok' on INV-127; violet outline, three ranked interpretation radios, primary 'Choose interpretation'.</p>
+            <div class="gallery__stage">
+              <article class="pw-decision-card pw-decision-card--not-sure" aria-labelledby="dc-konkan-title">
+                <div class="pw-decision-card__head">
+                  <span class="pw-decision-card__eyebrow">Reply · Not sure</span>
+                  <span class="pw-confidence-pill pw-confidence-pill--unsure" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Not sure</span></span>
+                </div>
+                <h4 class="pw-decision-card__title" id="dc-konkan-title">Konkan Seafoods replied 'Ok' to our follow-up on INV-127. I'm not sure what they meant.</h4>
+                <div class="pw-decision-card__meta">
+                  <span class="pw-decision-card__amount">₹4,74,070</span>
+                  <span class="pw-meta">INV-127 · Reply R-27 · 18 Dec</span>
+                </div>
+                <div class="pw-agent-note pw-agent-note--unsure" role="note" aria-label="Note from ProcWing">
+                  <span class="pw-agent-note__mark">ProcWing</span>
+                  <p class="pw-agent-note__text">I don't know if 'Ok' means they'll pay or just that they read it. Here's what I think it could be.</p>
+                </div>
+                <ul class="pw-decision-card__radios">
+                  <li class="pw-decision-card__radio pw-decision-card__radio--recommended">
+                    <input type="radio" name="konkan-reading" id="konkan-r1" checked>
+                    <label for="konkan-r1">Agrees to pay, no date — recommended<span class="pw-decision-card__radio-reason">I'll ask when, and set a soft follow-up for 28 Dec.</span></label>
+                  </li>
+                  <li class="pw-decision-card__radio">
+                    <input type="radio" name="konkan-reading" id="konkan-r2">
+                    <label for="konkan-r2">Acknowledges the reminder only<span class="pw-decision-card__radio-reason">I'll keep the sequence running and check in on 28 Dec.</span></label>
+                  </li>
+                  <li class="pw-decision-card__radio">
+                    <input type="radio" name="konkan-reading" id="konkan-r3">
+                    <label for="konkan-r3">Annoyed or refusing<span class="pw-decision-card__radio-reason">I'll pause reminders and flag for a call. Konkan never gets a final notice (rule R7).</span></label>
+                  </li>
+                </ul>
+                <div class="pw-decision-card__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small">Choose interpretation</button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">Ask the customer</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="decision-card" data-state="resolved">
+            <header class="gallery__example-head"><span class="gallery__state-id">resolved</span><span class="gallery__state-label">Resolved</span></header>
+            <p class="gallery__state-desc">Resolved Trident card: '₹1,67,610 recorded. 2 invoices closed.' with View INV-133 and Undo; animates out and the queue count drops by one.</p>
+            <div class="gallery__stage">
+              <article class="pw-decision-card pw-decision-card--resolved" aria-labelledby="dc-resolved-title">
+                <div class="pw-decision-card__head">
+                  <span class="pw-decision-card__eyebrow">Resolved · TXN90006</span>
+                  <span class="pw-chip pw-chip--brand">Recorded</span>
+                </div>
+                <h4 class="pw-decision-card__title" id="dc-resolved-title">₹1,67,610 recorded. 2 invoices closed.</h4>
+                <p class="pw-decision-card__resolved-line"><span class="pw-allocation-bar__check" aria-hidden="true">✓</span> INV-133 and INV-134 are Paid. INV-132 stays open with the ₹5,84,590 promise for 31 Jan 2027.</p>
+                <div class="pw-decision-card__actions">
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">View INV-133</button>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small">Undo</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="decision-card" data-state="loading">
+            <header class="gallery__example-head"><span class="gallery__state-id">loading</span><span class="gallery__state-label">Loading</span></header>
+            <p class="gallery__state-desc">Skeleton card retaining the layout: eyebrow, headline, note and action bar placeholders.</p>
+            <div class="gallery__stage">
+              <article class="pw-decision-card pw-decision-card--loading" aria-busy="true">
+                <div class="pw-decision-card__head">
+                  <span class="pw-skeleton pw-skeleton--line pw-skeleton--short"></span>
+                  <span class="pw-skeleton pw-skeleton--line pw-skeleton--short"></span>
+                </div>
+                <span class="pw-skeleton pw-skeleton--title"></span>
+                <span class="pw-skeleton pw-skeleton--title pw-skeleton--medium"></span>
+                <span class="pw-skeleton pw-skeleton--line"></span>
+                <div class="pw-decision-card__actions">
+                  <span class="pw-skeleton pw-skeleton--line pw-skeleton--short" style="height: 32px"></span>
+                  <span class="pw-skeleton pw-skeleton--line pw-skeleton--short" style="height: 32px"></span>
+                </div>
+                <span class="pw-sr-only">Loading decision card…</span>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="decision-card" data-state="disabled">
+            <header class="gallery__example-head"><span class="gallery__state-id">disabled</span><span class="gallery__state-label">Disabled</span></header>
+            <p class="gallery__state-desc">Card locked while TXN90006 is being recorded elsewhere: actions inert and a quiet line says 'Recording this payment in another tab…'.</p>
+            <div class="gallery__stage">
+              <article class="pw-decision-card pw-decision-card--disabled" aria-disabled="true" aria-labelledby="dc-disabled-title">
+                <div class="pw-decision-card__head">
+                  <span class="pw-decision-card__eyebrow">Payment · Deduction</span>
+                  <span class="pw-chip">Locked</span>
+                </div>
+                <h4 class="pw-decision-card__title" id="dc-disabled-title">Accept ₹830 TDS deduction on Ganga Fertilisers' ₹40,670?</h4>
+                <p class="pw-meta">Recording this payment in another tab…</p>
+                <div class="pw-decision-card__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small" disabled aria-disabled="true">Review payment</button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small" disabled aria-disabled="true">See why</button>
+                </div>
+              </article>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. SourceLink -->
+      <section class="gallery__component" id="cmp-source-link" data-component="source-link">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">SourceLink <code>pw-source-link</code></h3>
+          <p class="gallery__component-purpose">Inline link to an entity that opens a side peek when one is available, otherwise navigates. Every figure or entity mention in an answer or evidence line is a SourceLink.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">optional entity icon</li>
+            <li class="pw-chip">entity type + identifier</li>
+            <li class="pw-chip">optional date or context</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="source-link" data-state="default">
+            <header class="gallery__example-head"><span class="gallery__state-id">default</span><span class="gallery__state-label">Default</span></header>
+            <p class="gallery__state-desc">'INV-134' inline link in --info blue.</p>
+            <div class="gallery__stage">
+              <p>The exact match closes <a class="pw-source-link" href="#cmp-source-link">INV-134</a> and <a class="pw-source-link" href="#cmp-source-link">INV-133</a>; the credit is <a class="pw-source-link" href="#cmp-source-link">TXN90006 · 12 Dec</a>.</p>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="source-link" data-state="hover">
+            <header class="gallery__example-head"><span class="gallery__state-id">hover</span><span class="gallery__state-label">Hover</span></header>
+            <p class="gallery__state-desc">Underline plus --info-tint background pill.</p>
+            <div class="gallery__stage">
+              <p>Source: <a class="pw-source-link is-hover" href="#cmp-source-link">Email · 12 Dec</a> from Trident Hardware Mart.</p>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="source-link" data-state="focus">
+            <header class="gallery__example-head"><span class="gallery__state-id">focus</span><span class="gallery__state-label">Focus</span></header>
+            <p class="gallery__state-desc">2 px --brand focus ring with 2 px offset.</p>
+            <div class="gallery__stage">
+              <p>Rule in play: <a class="pw-source-link is-focus" href="#cmp-source-link">R1 · Trident narration</a>.</p>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="source-link" data-state="disabled">
+            <header class="gallery__example-head"><span class="gallery__state-id">disabled</span><span class="gallery__state-label">Disabled</span></header>
+            <p class="gallery__state-desc">Identifier with no target in this workspace (a removed attachment); muted, not focusable, titled 'Not in this workspace'.</p>
+            <div class="gallery__stage">
+              <p>Attachment: <span class="pw-source-link pw-source-link--disabled" aria-disabled="true" title="Not in this workspace">ATT-014 · screenshot.png</span></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. MoneyInput -->
+      <section class="gallery__component" id="cmp-money-input" data-component="money-input">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">MoneyInput <code>pw-money-input</code></h3>
+          <p class="gallery__component-purpose">Right-aligned rupee input with Indian grouping on blur, tabular numerals and a live balance check. Never lets allocation exceed the payment.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">rupee prefix ₹</li>
+            <li class="pw-chip">numeric input</li>
+            <li class="pw-chip">quick links Full / Balance</li>
+            <li class="pw-chip">live remainder line</li>
+            <li class="pw-chip">inline error line</li>
+            <li class="pw-chip">helper tooltip</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="money-input" data-state="default">
+            <header class="gallery__example-head"><span class="gallery__state-id">default</span><span class="gallery__state-label">Default</span></header>
+            <p class="gallery__state-desc">INV-133 row input showing 35,950 right-aligned with tabular numerals.</p>
+            <div class="gallery__stage">
+              <div class="pw-money-input">
+                <label class="pw-money-input__label" for="mi-default">INV-133 amount</label>
+                <div class="pw-money-input__field">
+                  <span class="pw-money-input__prefix" aria-hidden="true">₹</span>
+                  <input class="pw-money-input__control" id="mi-default" type="text" inputmode="numeric" value="35,950" aria-describedby="mi-default-rem">
+                </div>
+                <p class="pw-money-input__remainder" id="mi-default-rem">₹1,31,660 left to allocate on TXN90006</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="money-input" data-state="focus">
+            <header class="gallery__example-head"><span class="gallery__state-id">focus</span><span class="gallery__state-label">Focus</span></header>
+            <p class="gallery__state-desc">Value selected on focus, 2 px --brand ring, quick links Full and Balance visible.</p>
+            <div class="gallery__stage">
+              <div class="pw-money-input is-focus">
+                <label class="pw-money-input__label" for="mi-focus">INV-134 amount · outstanding ₹1,31,660</label>
+                <div class="pw-money-input__field">
+                  <span class="pw-money-input__prefix" aria-hidden="true">₹</span>
+                  <input class="pw-money-input__control" id="mi-focus" type="text" inputmode="numeric" value="1,31,660" aria-describedby="mi-focus-rem">
+                  <span class="pw-money-input__quick">
+                    <button type="button" class="pw-money-input__quick-btn">Full</button>
+                    <button type="button" class="pw-money-input__quick-btn">Balance</button>
+                  </span>
+                </div>
+                <p class="pw-money-input__remainder" id="mi-focus-rem">₹0 left to allocate · select-all on focus</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="money-input" data-state="error">
+            <header class="gallery__example-head"><span class="gallery__state-id">error</span><span class="gallery__state-label">Error (over the payment)</span></header>
+            <p class="gallery__state-desc">INV-134 typed as 1,33,660 so the total is ₹2,000 more than TXN90006; inline error '₹2,000 more than the payment' links the balance back to ₹1,67,610.</p>
+            <div class="gallery__stage">
+              <div class="pw-money-input pw-money-input--error">
+                <label class="pw-money-input__label" for="mi-error">INV-134 amount</label>
+                <div class="pw-money-input__field">
+                  <span class="pw-money-input__prefix" aria-hidden="true">₹</span>
+                  <input class="pw-money-input__control" id="mi-error" type="text" inputmode="numeric" value="1,33,660" aria-invalid="true" aria-describedby="mi-error-msg">
+                </div>
+                <p class="pw-money-input__remainder">Allocated ₹35,950 + ₹1,33,660 = ₹1,69,610 against ₹1,67,610</p>
+                <p class="pw-money-input__error" id="mi-error-msg" role="alert">₹2,000 more than the payment</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="money-input" data-state="disabled">
+            <header class="gallery__example-head"><span class="gallery__state-id">disabled</span><span class="gallery__state-label">Disabled</span></header>
+            <p class="gallery__state-desc">Read-only applied payment row: INV-133 35,950 muted, not focusable, with 'Applied on 22 Dec'.</p>
+            <div class="gallery__stage">
+              <div class="pw-money-input pw-money-input--disabled">
+                <label class="pw-money-input__label" for="mi-disabled">INV-133 amount · applied</label>
+                <div class="pw-money-input__field">
+                  <span class="pw-money-input__prefix" aria-hidden="true">₹</span>
+                  <input class="pw-money-input__control" id="mi-disabled" type="text" inputmode="numeric" value="35,950" disabled>
+                </div>
+                <p class="pw-money-input__remainder">Applied on 22 Dec · read-only</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. AllocationBar -->
+      <section class="gallery__component" id="cmp-allocation-bar" data-component="allocation-bar">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">AllocationBar <code>pw-allocation-bar</code></h3>
+          <p class="gallery__component-purpose">Shows how a payment splits between allocated and unallocated cash. Deductions settle an invoice on top of cash and appear as an amber line beneath.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">stacked bar: allocated green · unallocated hatched</li>
+            <li class="pw-chip">balanced check</li>
+            <li class="pw-chip">labels under the bar</li>
+            <li class="pw-chip">balance equation line</li>
+            <li class="pw-chip">amber deduction line</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="allocation-bar" data-state="default">
+            <header class="gallery__example-head"><span class="gallery__state-id">default</span><span class="gallery__state-label">Default (partly allocated)</span></header>
+            <p class="gallery__state-desc">TXN90006 with only INV-133 entered: ₹35,950 allocated, ₹1,31,660 unallocated hatched.</p>
+            <div class="gallery__stage">
+              <div class="pw-allocation-bar" role="img" aria-label="₹35,950 allocated of ₹1,67,610 payment; ₹1,31,660 unallocated">
+                <div class="pw-allocation-bar__track" aria-hidden="true">
+                  <span class="pw-allocation-bar__allocated" style="width: 21.4%"></span>
+                  <svg class="pw-allocation-bar__unallocated" style="width: 78.6%" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="10" fill="url(#pw-hatch)"></rect></svg>
+                </div>
+                <div class="pw-allocation-bar__labels">
+                  <span>Allocated <strong>₹35,950</strong></span>
+                  <span>Unallocated <strong>₹1,31,660</strong></span>
+                </div>
+                <p class="pw-allocation-bar__equation">₹1,67,610 = ₹35,950 allocated + ₹1,31,660 unallocated</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="allocation-bar" data-state="unallocated">
+            <header class="gallery__example-head"><span class="gallery__state-id">unallocated</span><span class="gallery__state-label">Unallocated</span></header>
+            <p class="gallery__state-desc">Nothing allocated yet: the whole ₹1,67,610 bar is hatched and the equation reads 0 allocated + ₹1,67,610 unallocated.</p>
+            <div class="gallery__stage">
+              <div class="pw-allocation-bar pw-allocation-bar--unallocated" role="img" aria-label="₹0 allocated of ₹1,67,610 payment; ₹1,67,610 unallocated">
+                <div class="pw-allocation-bar__track" aria-hidden="true">
+                  <svg class="pw-allocation-bar__unallocated" style="width: 100%" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="10" fill="url(#pw-hatch)"></rect></svg>
+                </div>
+                <div class="pw-allocation-bar__labels">
+                  <span>Allocated <strong>₹0</strong></span>
+                  <span>Unallocated <strong>₹1,67,610</strong></span>
+                </div>
+                <p class="pw-allocation-bar__equation">₹1,67,610 = ₹0 allocated + ₹1,67,610 unallocated</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="allocation-bar" data-state="balanced">
+            <header class="gallery__example-head"><span class="gallery__state-id">balanced</span><span class="gallery__state-label">Balanced</span></header>
+            <p class="gallery__state-desc">Trident exact match: ₹35,950 + ₹1,31,660 = ₹1,67,610 allocated, ₹0 unallocated; bar turns green with a check.</p>
+            <div class="gallery__stage">
+              <div class="pw-allocation-bar pw-allocation-bar--balanced" role="img" aria-label="₹1,67,610 allocated of ₹1,67,610 payment; ₹0 unallocated; fully allocated">
+                <div class="pw-allocation-bar__track" aria-hidden="true">
+                  <span class="pw-allocation-bar__allocated" style="width: 100%"></span>
+                </div>
+                <div class="pw-allocation-bar__labels">
+                  <span>Allocated <strong>₹1,67,610</strong></span>
+                  <span>Unallocated <strong>₹0</strong></span>
+                </div>
+                <p class="pw-allocation-bar__equation">₹1,67,610 = ₹1,67,610 allocated + ₹0 unallocated · INV-133 ₹35,950 + INV-134 ₹1,31,660</p>
+                <p class="pw-allocation-bar__settled"><span class="pw-allocation-bar__check" aria-hidden="true">✓</span> Fully allocated</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="allocation-bar" data-state="over-limit">
+            <header class="gallery__example-head"><span class="gallery__state-id">over-limit</span><span class="gallery__state-label">Over limit</span></header>
+            <p class="gallery__state-desc">₹1,69,610 allocated against a ₹1,67,610 payment: a red overflow sliver sits at the right edge and the primary action is disabled until resolved.</p>
+            <div class="gallery__stage">
+              <div class="pw-allocation-bar pw-allocation-bar--over-limit" role="img" aria-label="₹1,69,610 allocated against a ₹1,67,610 payment; ₹2,000 over the payment">
+                <div class="pw-allocation-bar__track" aria-hidden="true">
+                  <span class="pw-allocation-bar__allocated" style="width: 97%"></span>
+                  <span class="pw-allocation-bar__overflow" style="width: 3%"></span>
+                </div>
+                <div class="pw-allocation-bar__labels">
+                  <span>Allocated <strong>₹1,69,610</strong></span>
+                  <span>Unallocated <strong>−₹2,000</strong></span>
+                </div>
+                <p class="pw-allocation-bar__equation">₹1,69,610 allocated is ₹2,000 more than the ₹1,67,610 payment</p>
+                <div class="gallery__row">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small" disabled aria-disabled="true">Review and record</button>
+                  <span class="pw-meta">Disabled until the excess is resolved</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="allocation-bar" data-state="with-deduction">
+            <header class="gallery__example-head"><span class="gallery__state-id">with-deduction</span><span class="gallery__state-label">With deduction</span></header>
+            <p class="gallery__state-desc">Ganga TXN90004: ₹40,670 allocated to INV-119, plus an amber line '₹830 TDS → ₹41,500 settled on INV-119'; the bar itself only shows the cash.</p>
+            <div class="gallery__stage">
+              <div class="pw-allocation-bar pw-allocation-bar--with-deduction" role="img" aria-label="₹40,670 allocated of ₹40,670 payment; ₹0 unallocated; plus ₹830 TDS settles ₹41,500 on INV-119">
+                <div class="pw-allocation-bar__track" aria-hidden="true">
+                  <span class="pw-allocation-bar__allocated" style="width: 100%"></span>
+                </div>
+                <div class="pw-allocation-bar__labels">
+                  <span>Allocated <strong>₹40,670</strong></span>
+                  <span>Unallocated <strong>₹0</strong></span>
+                </div>
+                <p class="pw-allocation-bar__equation">₹40,670 = ₹40,670 allocated + ₹0 unallocated · less than INV-119's ₹41,500 by ₹830 TDS</p>
+                <p class="pw-allocation-bar__deduction">+ ₹830 TDS → ₹41,500 settled on INV-119</p>
+                <p class="pw-allocation-bar__settled"><span class="pw-allocation-bar__check" aria-hidden="true">✓</span> Fully allocated</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. DeductionLine -->
+      <section class="gallery__component" id="cmp-deduction-line" data-component="deduction-line">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">DeductionLine <code>pw-deduction-line</code></h3>
+          <p class="gallery__component-purpose">A non-cash deduction recorded against an invoice inside the split allocator: TDS, Credit note, Short payment or damage, Bank charge, Round-off, Other.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">type select</li>
+            <li class="pw-chip">amount input</li>
+            <li class="pw-chip">reference or note field</li>
+            <li class="pw-chip">status tag</li>
+            <li class="pw-chip">remove action</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="deduction-line" data-state="default">
+            <header class="gallery__example-head"><span class="gallery__state-id">default</span><span class="gallery__state-label">Default</span></header>
+            <p class="gallery__state-desc">TDS line on INV-119 with type TDS, amount ₹830, note '2% TDS on ₹41,500' and status Approved now.</p>
+            <div class="gallery__stage">
+              <div class="pw-deduction-line" role="group" aria-labelledby="ded-default-title">
+                <div class="pw-deduction-line__head">
+                  <p class="pw-deduction-line__title" id="ded-default-title">Deduction on INV-119</p>
+                  <span class="pw-deduction-line__status">Approved now</span>
+                </div>
+                <div class="pw-deduction-line__row">
+                  <label class="pw-deduction-line__field">Type
+                    <select class="pw-input" aria-label="Deduction type on INV-119">
+                      <option selected>TDS</option>
+                      <option>Credit note</option>
+                      <option>Short payment or damage</option>
+                      <option>Bank charge</option>
+                      <option>Round-off</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                  <label class="pw-deduction-line__field">Amount (₹)
+                    <input class="pw-input pw-money-input__control" type="text" inputmode="numeric" value="830" aria-label="Deduction amount on INV-119">
+                  </label>
+                  <label class="pw-deduction-line__field">Note or reference
+                    <input class="pw-input" type="text" value="2% TDS on ₹41,500" aria-label="Deduction note on INV-119">
+                  </label>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small">Remove</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="deduction-line" data-state="approved-now">
+            <header class="gallery__example-head"><span class="gallery__state-id">approved-now</span><span class="gallery__state-label">Approved now</span></header>
+            <p class="gallery__state-desc">TDS ₹830 on INV-119 with the brand 'Approved now' tag and the result line 'Closes in full: ₹40,670 cash + ₹830 TDS = ₹41,500'.</p>
+            <div class="gallery__stage">
+              <div class="pw-deduction-line pw-deduction-line--approved-now" role="group" aria-labelledby="ded-approved-title">
+                <div class="pw-deduction-line__head">
+                  <p class="pw-deduction-line__title" id="ded-approved-title">Deduction on INV-119</p>
+                  <span class="pw-deduction-line__status">Approved now</span>
+                </div>
+                <div class="pw-deduction-line__row">
+                  <label class="pw-deduction-line__field">Type
+                    <select class="pw-input" aria-label="Deduction type on INV-119, approved now">
+                      <option selected>TDS</option>
+                      <option>Credit note</option>
+                      <option>Short payment or damage</option>
+                      <option>Bank charge</option>
+                      <option>Round-off</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                  <label class="pw-deduction-line__field">Amount (₹)
+                    <input class="pw-input pw-money-input__control" type="text" inputmode="numeric" value="830" aria-label="Approved TDS amount on INV-119">
+                  </label>
+                  <label class="pw-deduction-line__field">Note or reference
+                    <input class="pw-input" type="text" value="2% TDS on ₹41,500" aria-label="Approved TDS note on INV-119">
+                  </label>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small">Remove</button>
+                </div>
+                <p class="pw-deduction-line__result">Closes in full: ₹40,670 cash + ₹830 TDS = ₹41,500 on INV-119</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="deduction-line" data-state="pending-document">
+            <header class="gallery__example-head"><span class="gallery__state-id">pending-document</span><span class="gallery__state-label">Pending credit note</span></header>
+            <p class="gallery__state-desc">Bharat Glass INV-135 credit note ₹35,000 for broken sheets in September, amber 'Pending credit note' tag and the task line for Tue 29 Dec.</p>
+            <div class="gallery__stage">
+              <div class="pw-deduction-line pw-deduction-line--pending-document" role="group" aria-labelledby="ded-pending-title">
+                <div class="pw-deduction-line__head">
+                  <p class="pw-deduction-line__title" id="ded-pending-title">Deduction on INV-135</p>
+                  <span class="pw-deduction-line__status">Pending credit note</span>
+                </div>
+                <div class="pw-deduction-line__row">
+                  <label class="pw-deduction-line__field">Type
+                    <select class="pw-input" aria-label="Deduction type on INV-135, pending document">
+                      <option>TDS</option>
+                      <option selected>Credit note</option>
+                      <option>Short payment or damage</option>
+                      <option>Bank charge</option>
+                      <option>Round-off</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                  <label class="pw-deduction-line__field">Amount (₹)
+                    <input class="pw-input pw-money-input__control" type="text" inputmode="numeric" value="35,000" aria-label="Pending credit note amount on INV-135">
+                  </label>
+                  <label class="pw-deduction-line__field">Note or reference
+                    <input class="pw-input" type="text" value="Broken sheets, September" aria-label="Pending credit note reference on INV-135">
+                  </label>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small">Remove</button>
+                </div>
+                <p class="pw-deduction-line__note">TXN90020 paid ₹3,85,180 'NET OF CN' on 20 Dec. There is no credit note for ₹35,000 on record. If you record this deduction, I'll create a task to raise it by Tue 29 Dec and show ₹35,000 as 'deduction pending credit note' until it exists.</p>
+                <p class="pw-deduction-line__result">Closes when raised: ₹3,85,180 cash + ₹35,000 credit note = ₹4,20,180 on INV-135</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="deduction-line" data-state="error">
+            <header class="gallery__example-head"><span class="gallery__state-id">error</span><span class="gallery__state-label">Error</span></header>
+            <p class="gallery__state-desc">A ₹40,000 credit note on INV-135 after ₹3,85,180 cash: '₹5,000 more than the ₹35,000 left after cash on INV-135.'</p>
+            <div class="gallery__stage">
+              <div class="pw-deduction-line pw-deduction-line--error" role="group" aria-labelledby="ded-error-title">
+                <div class="pw-deduction-line__head">
+                  <p class="pw-deduction-line__title" id="ded-error-title">Deduction on INV-135</p>
+                  <span class="pw-deduction-line__status">Pending credit note</span>
+                </div>
+                <div class="pw-deduction-line__row">
+                  <label class="pw-deduction-line__field">Type
+                    <select class="pw-input" aria-label="Deduction type on INV-135, error example">
+                      <option>TDS</option>
+                      <option selected>Credit note</option>
+                      <option>Short payment or damage</option>
+                      <option>Bank charge</option>
+                      <option>Round-off</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                  <label class="pw-deduction-line__field">Amount (₹)
+                    <input class="pw-input pw-money-input__control pw-input--error" type="text" inputmode="numeric" value="40,000" aria-invalid="true" aria-describedby="ded-error-msg" aria-label="Credit note amount on INV-135, error">
+                  </label>
+                  <label class="pw-deduction-line__field">Note or reference
+                    <input class="pw-input" type="text" value="Broken sheets, September" aria-label="Credit note reference on INV-135, error">
+                  </label>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small">Remove</button>
+                </div>
+                <p class="pw-deduction-line__error" id="ded-error-msg" role="alert">₹5,000 more than the ₹35,000 left after cash on INV-135.</p>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="deduction-line" data-state="disabled">
+            <header class="gallery__example-head"><span class="gallery__state-id">disabled</span><span class="gallery__state-label">Disabled</span></header>
+            <p class="gallery__state-desc">Before an invoice row is selected: 'Add deduction' is disabled with the reason 'Choose an invoice row first'.</p>
+            <div class="gallery__stage">
+              <div class="pw-deduction-line pw-deduction-line--disabled" role="group" aria-labelledby="ded-disabled-title" aria-disabled="true">
+                <div class="pw-deduction-line__head">
+                  <p class="pw-deduction-line__title" id="ded-disabled-title">Add deduction</p>
+                  <span class="pw-chip">Unavailable</span>
+                </div>
+                <div class="pw-deduction-line__row">
+                  <label class="pw-deduction-line__field">Type
+                    <select class="pw-input" disabled aria-label="Deduction type, disabled">
+                      <option>Choose an invoice row first</option>
+                    </select>
+                  </label>
+                  <label class="pw-deduction-line__field">Amount (₹)
+                    <input class="pw-input pw-money-input__control" type="text" inputmode="numeric" value="" disabled placeholder="0" aria-label="Deduction amount, disabled">
+                  </label>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small" disabled aria-disabled="true">Add deduction</button>
+                </div>
+                <p class="pw-deduction-line__note">Choose an invoice row first.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 9. Timeline -->
+      <section class="gallery__component" id="cmp-timeline" data-component="timeline">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">Timeline <code>pw-timeline</code></h3>
+          <p class="gallery__component-purpose">Chronological list of events on an invoice, customer or reply thread. Auto events are muted; Meera's decisions carry her avatar dot.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">event icon</li>
+            <li class="pw-chip">actor label (ProcWing or Meera)</li>
+            <li class="pw-chip">event text</li>
+            <li class="pw-chip">time</li>
+            <li class="pw-chip">optional SourceLink</li>
+            <li class="pw-chip">'Coming up' divider</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="timeline" data-state="populated">
+            <header class="gallery__example-head"><span class="gallery__state-id">populated</span><span class="gallery__state-label">Populated</span></header>
+            <p class="gallery__state-desc">INV-119 events: reply 19 read on 15 Dec, TXN90004 credit of ₹40,670 on 11 Dec matched with a ₹830 TDS deduction, and Meera's confirmation on 22 Dec closing INV-119 in full, with her avatar dot on the decision.</p>
+            <div class="gallery__stage">
+              <ol class="pw-timeline">
+                <li class="pw-timeline__item pw-timeline__item--auto">
+                  <span class="pw-timeline__icon" aria-hidden="true">✉</span>
+                  <div class="pw-timeline__body">
+                    <div class="pw-timeline__meta"><span class="pw-timeline__actor">ProcWing</span><span>Mon 15 Dec · 10:20 am</span></div>
+                    <p class="pw-timeline__text">Read reply 19 as already paid: 2% TDS of ₹830 deducted, ₹40,670 paid. <a class="pw-source-link" href="#cmp-timeline">Email · R-19</a></p>
+                  </div>
+                </li>
+                <li class="pw-timeline__item pw-timeline__item--auto">
+                  <span class="pw-timeline__icon" aria-hidden="true">₹</span>
+                  <div class="pw-timeline__body">
+                    <div class="pw-timeline__meta"><span class="pw-timeline__actor">ProcWing</span><span>Thu 11 Dec</span></div>
+                    <p class="pw-timeline__text">Matched credit <a class="pw-source-link" href="#cmp-timeline">TXN90004 · 11 Dec</a> for ₹40,670 to INV-119, with a TDS deduction of ₹830.</p>
+                  </div>
+                </li>
+                <li class="pw-timeline__item pw-timeline__item--meera">
+                  <span class="pw-timeline__icon" aria-hidden="true">M</span>
+                  <div class="pw-timeline__body">
+                    <div class="pw-timeline__meta"><span class="pw-timeline__actor">Meera</span><span>Tue 22 Dec · 9:41 am</span></div>
+                    <p class="pw-timeline__text">Confirmed ₹830 TDS on INV-119. Invoice closed in full.</p>
+                  </div>
+                </li>
+              </ol>
+              <div class="pw-timeline__divider">Coming up</div>
+              <ol class="pw-timeline">
+                <li class="pw-timeline__item pw-timeline__item--upcoming">
+                  <span class="pw-timeline__icon" aria-hidden="true">✓</span>
+                  <div class="pw-timeline__body">
+                    <p class="pw-timeline__text">No further follow-ups. The sequence ends as Paid.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="timeline" data-state="empty">
+            <header class="gallery__example-head"><span class="gallery__state-id">empty</span><span class="gallery__state-label">Empty</span></header>
+            <p class="gallery__state-desc">An invoice with no recorded history yet: 'No events yet on this invoice.' with a muted 'Coming up' row for the next scheduled step.</p>
+            <div class="gallery__stage">
+              <div class="pw-timeline pw-timeline--empty">
+                <p class="pw-timeline__empty">No events yet on this invoice.</p>
+                <div class="pw-timeline__divider">Coming up</div>
+                <ol class="pw-timeline">
+                  <li class="pw-timeline__item pw-timeline__item--upcoming">
+                    <span class="pw-timeline__icon" aria-hidden="true">◷</span>
+                    <div class="pw-timeline__body">
+                      <div class="pw-timeline__meta"><span>Wed 23 Dec · 9:30 am</span></div>
+                      <p class="pw-timeline__text">Reminder scheduled · Standard 3-step.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="timeline" data-state="loading">
+            <header class="gallery__example-head"><span class="gallery__state-id">loading</span><span class="gallery__state-label">Loading</span></header>
+            <p class="gallery__state-desc">Three skeleton event rows under the timeline rail.</p>
+            <div class="gallery__stage">
+              <ol class="pw-timeline pw-timeline--loading" aria-busy="true">
+                <li class="pw-timeline__item">
+                  <span class="pw-skeleton pw-timeline__icon" aria-hidden="true"></span>
+                  <div class="pw-timeline__body">
+                    <span class="pw-skeleton pw-skeleton--line pw-skeleton--short"></span>
+                    <span class="pw-skeleton pw-skeleton--line"></span>
+                  </div>
+                </li>
+                <li class="pw-timeline__item">
+                  <span class="pw-skeleton pw-timeline__icon" aria-hidden="true"></span>
+                  <div class="pw-timeline__body">
+                    <span class="pw-skeleton pw-skeleton--line pw-skeleton--short"></span>
+                    <span class="pw-skeleton pw-skeleton--line pw-skeleton--medium"></span>
+                  </div>
+                </li>
+                <li class="pw-timeline__item">
+                  <span class="pw-skeleton pw-timeline__icon" aria-hidden="true"></span>
+                  <div class="pw-timeline__body">
+                    <span class="pw-skeleton pw-skeleton--line pw-skeleton--short"></span>
+                    <span class="pw-skeleton pw-skeleton--line"></span>
+                  </div>
+                </li>
+              </ol>
+              <span class="pw-sr-only">Loading timeline…</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 10. DiffView -->
+      <section class="gallery__component" id="cmp-diff-view" data-component="diff-view">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">DiffView <code>pw-diff-view</code></h3>
+          <p class="gallery__component-purpose">Word-level red/green diff used for tone rewrites in the playbook editor; each change has 'Keep original'. Tone never silently destroys custom text.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">column headings (Current / Suggested)</li>
+            <li class="pw-chip">removed phrases struck in red</li>
+            <li class="pw-chip">added phrases underlined in green</li>
+            <li class="pw-chip">per-change 'Keep original'</li>
+            <li class="pw-chip">'Use this wording' / 'Keep my wording'</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="diff-view" data-state="changes">
+            <header class="gallery__example-head"><span class="gallery__state-id">changes</span><span class="gallery__state-label">Changes</span></header>
+            <p class="gallery__state-desc">Final notice Standard → Firm rewrite with real playbook variant text: removed phrases struck, added phrases underlined, 'Keep original' on the change.</p>
+            <div class="gallery__stage">
+              <div class="pw-diff-view" role="group" aria-label="Tone rewrite diff for the Final notice step">
+                <div class="pw-diff-view__columns">
+                  <div>
+                    <p class="pw-diff-view__col-title">Current wording · Standard</p>
+                    <p class="pw-diff-view__body">Dear {contact_name},
+
+Invoice {invoice_no} for Rs {amount_inr} <del class="pw-diff-view__del"><span class="pw-sr-only">Removed: </span>remains unpaid since {due_date}. This is our final reminder before the matter is escalated internally.
+
+Please arrange payment or reply with the status at the earliest.</del>
+
+Regards,
+Accounts Receivable</p>
+                  </div>
+                  <div>
+                    <p class="pw-diff-view__col-title">Suggested wording · Firm</p>
+                    <p class="pw-diff-view__body">Dear {contact_name},
+
+Invoice {invoice_no} for Rs {amount_inr}, <ins class="pw-diff-view__ins"><span class="pw-sr-only">Added: </span>due on {due_date}, remains unpaid and is now significantly overdue. Please arrange payment within three working days, or reply today with the payment date and reference. If we do not hear from you, we will escalate the matter internally.</ins>
+
+Regards,
+Accounts Receivable</p>
+                  </div>
+                </div>
+                <div class="pw-diff-view__legend">
+                  <span><del class="pw-diff-view__del">− removed</del></span>
+                  <span><ins class="pw-diff-view__ins">+ added</ins></span>
+                  <span>1 change</span>
+                </div>
+                <div class="pw-diff-view__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small">Use this wording</button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">Keep my wording</button>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small">Keep original</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="diff-view" data-state="no-changes">
+            <header class="gallery__example-head"><span class="gallery__state-id">no-changes</span><span class="gallery__state-label">No changes</span></header>
+            <p class="gallery__state-desc">Same tone selected: 'No wording changes between Standard and Standard.'</p>
+            <div class="gallery__stage">
+              <div class="pw-diff-view pw-diff-view--no-changes" role="group" aria-label="Tone rewrite diff with no changes">
+                <div class="pw-diff-view__columns">
+                  <div>
+                    <p class="pw-diff-view__col-title">Current wording · Standard</p>
+                    <p class="pw-diff-view__body">Dear {contact_name},
+
+Invoice {invoice_no} for Rs {amount_inr} remains unpaid since {due_date}. This is our final reminder before the matter is escalated internally.
+
+Please arrange payment or reply with the status at the earliest.
+
+Regards,
+Accounts Receivable</p>
+                  </div>
+                  <div>
+                    <p class="pw-diff-view__col-title">Suggested wording · Standard</p>
+                    <p class="pw-diff-view__body">No wording changes between Standard and Standard. Pick a different tone to see a rewrite.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 11. RuleCard -->
+      <section class="gallery__component" id="cmp-rule-card" data-component="rule-card">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">RuleCard <code>pw-rule-card</code></h3>
+          <p class="gallery__component-purpose">One learned rule in Memory: plain-English statement, scope, provenance, usage and controls. Toggling off keeps the rule visible muted so Meera can turn it back on.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">rule statement</li>
+            <li class="pw-chip">scope, category and status chips</li>
+            <li class="pw-chip">provenance line with SourceLink</li>
+            <li class="pw-chip">usage line and 'See where'</li>
+            <li class="pw-chip">toggle</li>
+            <li class="pw-chip">Edit and Delete</li>
+            <li class="pw-chip">optional consequence note</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="rule-card" data-state="default">
+            <header class="gallery__example-head"><span class="gallery__state-id">default</span><span class="gallery__state-label">Default (on)</span></header>
+            <p class="gallery__state-desc">R1, Trident narration rule: scope 'Trident only', provenance 'From 6 confirmed matches · last 2 weeks', 'Used 2 times · last 4 days ago', toggle on.</p>
+            <div class="gallery__stage">
+              <article class="pw-rule-card" aria-labelledby="rc-r1-statement">
+                <p class="pw-rule-card__statement" id="rc-r1-statement">When a bank narration mentions "TRIDENT HW" or "TRIDENT HARDWARE MART", it's Trident Hardware Mart.</p>
+                <div class="pw-rule-card__meta">
+                  <span class="pw-chip">Payment matching</span>
+                  <span class="pw-chip">Trident only</span>
+                  <span class="pw-chip pw-chip--brand">On</span>
+                </div>
+                <p class="pw-rule-card__provenance">From 6 confirmed matches · last 2 weeks</p>
+                <p class="pw-rule-card__usage">Used 2 times · last 4 days ago · <a class="pw-source-link" href="#cmp-rule-card">See where</a></p>
+                <div class="pw-rule-card__controls">
+                  <button type="button" class="pw-toggle pw-rule-card__toggle" role="switch" aria-checked="true" aria-label="Turn off rule: Trident narration"></button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">Edit</button>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small">Delete</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="rule-card" data-state="on">
+            <header class="gallery__example-head"><span class="gallery__state-id">on</span><span class="gallery__state-label">Newly learned / on</span></header>
+            <p class="gallery__state-desc">R3 highlighted for two seconds after learning: 'Cash deposits and interest credits are not customer payments.', scope 'All customers', 'From your correction on 21 Dec', 'Used 1 time · 21 Dec'.</p>
+            <div class="gallery__stage">
+              <article class="pw-rule-card pw-rule-card--highlighted" aria-labelledby="rc-r3-statement">
+                <p class="pw-rule-card__statement" id="rc-r3-statement">Cash deposits and interest credits are not customer payments.</p>
+                <div class="pw-rule-card__meta">
+                  <span class="pw-chip">Payment matching</span>
+                  <span class="pw-chip">All customers</span>
+                  <span class="pw-chip pw-chip--brand">On</span>
+                </div>
+                <p class="pw-rule-card__provenance">From your correction on 21 Dec</p>
+                <p class="pw-rule-card__usage">Used 1 time · 21 Dec · <a class="pw-source-link" href="#cmp-rule-card">See where</a></p>
+                <div class="pw-rule-card__controls">
+                  <button type="button" class="pw-toggle pw-rule-card__toggle" role="switch" aria-checked="true" aria-label="Turn off rule: cash deposits and interest credits"></button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">Edit</button>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small">Delete</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="rule-card" data-state="off">
+            <header class="gallery__example-head"><span class="gallery__state-id">off</span><span class="gallery__state-label">Off (muted)</span></header>
+            <p class="gallery__state-desc">R7 toggled off: card stays visible muted with 'Off since today' and the amber consequence note '2 active Konkan sequences would become eligible for a final notice once their replies are resolved.'</p>
+            <div class="gallery__stage">
+              <article class="pw-rule-card pw-rule-card--off" aria-labelledby="rc-r7-statement">
+                <p class="pw-rule-card__statement" id="rc-r7-statement">Never send Konkan Seafoods a final notice. They pay after their Dubai buyer remits; flag for a call instead.</p>
+                <div class="pw-rule-card__meta">
+                  <span class="pw-chip">Follow-ups</span>
+                  <span class="pw-chip">Konkan only</span>
+                  <span class="pw-chip">Off</span>
+                  <span class="pw-chip">Off since today</span>
+                </div>
+                <p class="pw-rule-card__provenance">From your note on 22 Oct</p>
+                <p class="pw-rule-card__usage">Used 3 times · last 19 Dec · <a class="pw-source-link" href="#cmp-rule-card">See where</a></p>
+                <p class="pw-rule-card__consequence">2 active Konkan sequences would become eligible for a final notice once their replies are resolved.</p>
+                <div class="pw-rule-card__controls">
+                  <button type="button" class="pw-toggle pw-rule-card__toggle" role="switch" aria-checked="false" aria-label="Turn on rule: Konkan final notice"></button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">Edit</button>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small">Delete</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="rule-card" data-state="loading">
+            <header class="gallery__example-head"><span class="gallery__state-id">loading</span><span class="gallery__state-label">Loading</span></header>
+            <p class="gallery__state-desc">Skeleton card with aria-busy while the rule list loads; visually hidden text 'Loading rule…'.</p>
+            <div class="gallery__stage">
+              <article class="pw-rule-card" aria-busy="true">
+                <span class="pw-skeleton pw-skeleton--title"></span>
+                <div class="pw-rule-card__meta">
+                  <span class="pw-skeleton pw-skeleton--line pw-skeleton--short"></span>
+                  <span class="pw-skeleton pw-skeleton--line pw-skeleton--short"></span>
+                </div>
+                <span class="pw-skeleton pw-skeleton--line pw-skeleton--medium"></span>
+                <span class="pw-skeleton pw-skeleton--line"></span>
+                <span class="pw-sr-only">Loading rule…</span>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="rule-card" data-state="error">
+            <header class="gallery__example-head"><span class="gallery__state-id">error</span><span class="gallery__state-label">Error</span></header>
+            <p class="gallery__state-desc">Could not load R7's usage history: 'I couldn't load where this rule was used. The rule is still on.' with Retry.</p>
+            <div class="gallery__stage">
+              <article class="pw-rule-card" aria-labelledby="rc-r7-error-statement">
+                <p class="pw-rule-card__statement" id="rc-r7-error-statement">Never send Konkan Seafoods a final notice. They pay after their Dubai buyer remits; flag for a call instead.</p>
+                <div class="pw-rule-card__meta">
+                  <span class="pw-chip">Follow-ups</span>
+                  <span class="pw-chip">Konkan only</span>
+                  <span class="pw-chip pw-chip--brand">On</span>
+                </div>
+                <p class="pw-rule-card__provenance">From your note on 22 Oct</p>
+                <p class="pw-rule-card__error" role="alert">I couldn't load where this rule was used. The rule is still on.</p>
+                <div class="pw-rule-card__controls">
+                  <button type="button" class="pw-toggle pw-rule-card__toggle" role="switch" aria-checked="true" aria-label="Turn off rule: Konkan final notice"></button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">Retry</button>
+                  <button type="button" class="pw-btn pw-btn--ghost pw-btn--small">Edit</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="rule-card" data-state="disabled">
+            <header class="gallery__example-head"><span class="gallery__state-id">disabled</span><span class="gallery__state-label">Disabled (pending approval)</span></header>
+            <p class="gallery__state-desc">SUG-1 shown read-only with the violet 'Waiting for your approval' chip and a disabled toggle until Meera answers.</p>
+            <div class="gallery__stage">
+              <article class="pw-rule-card pw-rule-card--disabled" aria-labelledby="rc-sug1-statement" aria-disabled="true">
+                <p class="pw-rule-card__statement" id="rc-sug1-statement">You changed Trident's allocation from oldest-first to an exact-amount match on 12 Dec (INV-133 + INV-134). Should I try exact invoice-amount matches before oldest-first whenever an amount fits two or more invoices to the rupee?</p>
+                <div class="pw-rule-card__meta">
+                  <span class="pw-chip">Payment matching</span>
+                  <span class="pw-chip">All customers</span>
+                  <span class="pw-chip pw-chip--unsure">Waiting for your approval</span>
+                </div>
+                <p class="pw-rule-card__provenance">Raised 21 Dec · suggestion SUG-1</p>
+                <p class="pw-rule-card__usage">Trident is the only payment in review today where this applies.</p>
+                <div class="pw-rule-card__controls">
+                  <button type="button" class="pw-toggle pw-rule-card__toggle" role="switch" aria-checked="false" aria-label="Turn on rule: exact-amount matches before oldest-first (waiting for your approval)" disabled aria-disabled="true"></button>
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small">Answer suggestion</button>
+                </div>
+              </article>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 12. Toast -->
+      <section class="gallery__component" id="cmp-toast" data-component="toast">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">Toast <code>pw-toast</code></h3>
+          <p class="gallery__component-purpose">Bottom-left confirmation with Undo or a learn link. 6 s auto-dismiss, one line plus up to two links, never more than two stacked, announced via aria-live="polite".</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">status icon</li>
+            <li class="pw-chip">one-line message</li>
+            <li class="pw-chip">up to two links</li>
+            <li class="pw-chip">dismiss button</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="toast" data-state="default">
+            <header class="gallery__example-head"><span class="gallery__state-id">default</span><span class="gallery__state-label">Default</span></header>
+            <p class="gallery__state-desc">Started a follow-up: 'Started for 1 invoice. First reminder goes out at 9:30 am.' with Undo.</p>
+            <div class="gallery__stage">
+              <div class="gallery__toast-stack">
+                <div class="pw-toast" role="status">
+                  <svg class="pw-icon pw-toast__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7"></path></svg>
+                  <div class="pw-toast__body">
+                    <p class="pw-toast__message">Started for 1 invoice. First reminder goes out at 9:30 am.</p>
+                    <div class="pw-toast__links"><button type="button" class="pw-toast__link">Undo</button></div>
+                  </div>
+                  <button type="button" class="pw-toast__dismiss" aria-label="Dismiss notification">×</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="toast" data-state="success-undo">
+            <header class="gallery__example-head"><span class="gallery__state-id">success-undo</span><span class="gallery__state-label">Success + Undo</span></header>
+            <p class="gallery__state-desc">'₹1,67,610 recorded. 2 invoices closed.' with two links: View INV-133 and Undo.</p>
+            <div class="gallery__stage">
+              <div class="gallery__toast-stack">
+                <div class="pw-toast pw-toast--success" role="status">
+                  <svg class="pw-icon pw-toast__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7"></path></svg>
+                  <div class="pw-toast__body">
+                    <p class="pw-toast__message">₹1,67,610 recorded. 2 invoices closed.</p>
+                    <div class="pw-toast__links">
+                      <button type="button" class="pw-toast__link">View INV-133</button>
+                      <button type="button" class="pw-toast__link">Undo</button>
+                    </div>
+                  </div>
+                  <button type="button" class="pw-toast__dismiss" aria-label="Dismiss notification">×</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="toast" data-state="learned-see">
+            <header class="gallery__example-head"><span class="gallery__state-id">learned-see</span><span class="gallery__state-label">Learned + See</span></header>
+            <p class="gallery__state-desc">'Got it. For Trident Hardware Mart, I'll prefer exact-amount matches over oldest-first.' with See what I learned and That's not right.</p>
+            <div class="gallery__stage">
+              <div class="gallery__toast-stack">
+                <div class="pw-toast pw-toast--learned" role="status">
+                  <svg class="pw-icon pw-toast__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v4M8 10v4M2 8h4M10 8h4"></path></svg>
+                  <div class="pw-toast__body">
+                    <p class="pw-toast__message">Got it. For Trident Hardware Mart, I'll prefer exact-amount matches over oldest-first.</p>
+                    <div class="pw-toast__links">
+                      <button type="button" class="pw-toast__link">See what I learned</button>
+                      <button type="button" class="pw-toast__link">That's not right</button>
+                    </div>
+                  </div>
+                  <button type="button" class="pw-toast__dismiss" aria-label="Dismiss notification">×</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="toast" data-state="stacked-two">
+            <header class="gallery__example-head"><span class="gallery__state-id">stacked-two</span><span class="gallery__state-label">Stacked (two)</span></header>
+            <p class="gallery__state-desc">Two toasts visible at once: the Trident confirmation above the R7 toggle-off toast; the container holds at most two.</p>
+            <div class="gallery__stage">
+              <div class="gallery__toast-stack">
+                <div class="pw-toast pw-toast--success" role="status">
+                  <svg class="pw-icon pw-toast__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8l3 3 7-7"></path></svg>
+                  <div class="pw-toast__body">
+                    <p class="pw-toast__message">₹1,67,610 recorded. 2 invoices closed.</p>
+                    <div class="pw-toast__links"><button type="button" class="pw-toast__link">Undo</button></div>
+                  </div>
+                  <button type="button" class="pw-toast__dismiss" aria-label="Dismiss notification">×</button>
+                </div>
+                <div class="pw-toast" role="status">
+                  <svg class="pw-icon pw-toast__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"></path></svg>
+                  <div class="pw-toast__body">
+                    <p class="pw-toast__message">Rule off. I'll go back to asking you about narrations like this.</p>
+                    <div class="pw-toast__links"><button type="button" class="pw-toast__link">Undo</button></div>
+                  </div>
+                  <button type="button" class="pw-toast__dismiss" aria-label="Dismiss notification">×</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 13. EmptyState -->
+      <section class="gallery__component" id="cmp-empty-state" data-component="empty-state">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">EmptyState <code>pw-empty-state</code></h3>
+          <p class="gallery__component-purpose">A calm empty or all-clear state: serif one-liner, one sentence of what the agent is doing instead, up to two actions, and a small line drawing of a ticked ledger. No sad robots.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">ticked-ledger line drawing</li>
+            <li class="pw-chip">serif one-liner</li>
+            <li class="pw-chip">what the agent is doing instead</li>
+            <li class="pw-chip">up to two actions</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="empty-state" data-state="default">
+            <header class="gallery__example-head"><span class="gallery__state-id">default</span><span class="gallery__state-label">Default (all clear)</span></header>
+            <p class="gallery__state-desc">Today all-clear: 'Nothing needs you right now.' — 'I'm watching 5 active follow-ups, 25 paused ones and 6 open promises.' Actions: See what I handled, Ask about this month.</p>
+            <div class="gallery__stage">
+              <div class="pw-empty-state">
+                <svg class="pw-empty-state__art" viewBox="0 0 96 68" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="18" y="8" width="60" height="52" rx="4"></rect>
+                  <line x1="18" y1="20" x2="78" y2="20"></line>
+                  <line x1="28" y1="31" x2="56" y2="31"></line>
+                  <line x1="28" y1="40" x2="52" y2="40"></line>
+                  <line x1="28" y1="49" x2="44" y2="49"></line>
+                  <path class="pw-empty-state__tick" d="M58 40 L62 44 L70 35"></path>
+                </svg>
+                <h4 class="pw-empty-state__title">Nothing needs you right now.</h4>
+                <p class="pw-empty-state__body">I'm watching 5 active follow-ups, 25 paused ones and 6 open promises. Ask me anything, or see what I handled.</p>
+                <div class="pw-empty-state__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small">See what I handled</button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">Ask about this month</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="empty-state" data-state="loading">
+            <header class="gallery__example-head"><span class="gallery__state-id">loading</span><span class="gallery__state-label">Loading</span></header>
+            <p class="gallery__state-desc">Ledger drawing with 'Checking what needs you today…' and a quiet skeleton line; no actions.</p>
+            <div class="gallery__stage">
+              <div class="pw-empty-state pw-empty-state--loading" role="status" aria-busy="true">
+                <svg class="pw-empty-state__art" viewBox="0 0 96 68" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="18" y="8" width="60" height="52" rx="4"></rect>
+                  <line x1="18" y1="20" x2="78" y2="20"></line>
+                  <line x1="28" y1="31" x2="56" y2="31"></line>
+                  <line x1="28" y1="40" x2="52" y2="40"></line>
+                </svg>
+                <p class="pw-empty-state__body">Checking what needs you today…</p>
+                <span class="pw-skeleton pw-skeleton--line pw-skeleton--medium"></span>
+              </div>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="empty-state" data-state="error">
+            <header class="gallery__example-head"><span class="gallery__state-id">error</span><span class="gallery__state-label">Error</span></header>
+            <p class="gallery__state-desc">'I couldn't load your queue at 9:30 am. Figures are as of 21 Dec, 11:59 pm and nothing is lost.' with Retry.</p>
+            <div class="gallery__stage">
+              <div class="pw-empty-state pw-empty-state--error" role="alert">
+                <svg class="pw-empty-state__art" viewBox="0 0 96 68" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="18" y="8" width="60" height="52" rx="4"></rect>
+                  <line x1="18" y1="20" x2="78" y2="20"></line>
+                  <line x1="28" y1="31" x2="56" y2="31"></line>
+                  <line x1="28" y1="40" x2="52" y2="40"></line>
+                </svg>
+                <h4 class="pw-empty-state__title">I couldn't load your queue at 9:30 am.</h4>
+                <p class="pw-empty-state__body">Figures are as of 21 Dec, 11:59 pm and nothing is lost.</p>
+                <div class="pw-empty-state__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small">Retry</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 14. AnswerBlock -->
+      <section class="gallery__component" id="cmp-answer-block" data-component="answer-block">
+        <div class="gallery__component-head">
+          <h3 class="gallery__component-title">AnswerBlock <code>pw-answer-block</code></h3>
+          <p class="gallery__component-purpose">A rich Ask ProcWing answer: direct answer, structured evidence, 'How I got this' sources, action buttons and follow-up chips. Every figure traces to a source link.</p>
+          <ul class="gallery__anatomy">
+            <li class="pw-chip">direct answer sentence</li>
+            <li class="pw-chip">structured table or cards</li>
+            <li class="pw-chip">'How I got this' sources line</li>
+            <li class="pw-chip">action buttons</li>
+            <li class="pw-chip">follow-up chips</li>
+          </ul>
+        </div>
+        <div class="gallery__states">
+          <article class="gallery__example" data-component="answer-block" data-state="answer">
+            <header class="gallery__example-head"><span class="gallery__state-id">answer</span><span class="gallery__state-label">Answer</span></header>
+            <p class="gallery__state-desc">'Which promises are broken?' — direct answer 'Two promises are broken, worth ₹2,59,070.', table of Mehta (P6) and Vardhman (P8) with source links, How I got this, action buttons and follow-up chips.</p>
+            <div class="gallery__stage">
+              <article class="pw-answer-block" aria-labelledby="ab-answer-q">
+                <p class="pw-answer-block__question" id="ab-answer-q">Which promises are broken?</p>
+                <p class="pw-answer-block__direct">Two promises are broken, worth ₹2,59,070.</p>
+                <p class="pw-meta">One was kept late and two are at risk.</p>
+                <div class="gallery__table-wrap">
+                  <table class="pw-table">
+                    <caption>Broken promises as of Tue 22 Dec, 9:30 am IST</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Customer</th>
+                        <th scope="col">Invoice</th>
+                        <th scope="col">Promised</th>
+                        <th scope="col" class="pw-table__num">Amount</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">What I suggest</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Mehta Logistics</td>
+                        <td><a class="pw-source-link" href="#cmp-answer-block">INV-108</a></td>
+                        <td>15 Dec · call with Priya, 4 Dec</td>
+                        <td class="pw-table__num">₹50,000</td>
+                        <td><span class="pw-chip pw-chip--conflict">Broken · 7 days</span></td>
+                        <td>Priya is out until 2 Jan. Nudge their finance team today or wait.</td>
+                      </tr>
+                      <tr>
+                        <td>Vardhman Auto Components</td>
+                        <td><a class="pw-source-link" href="#cmp-answer-block">INV-118</a></td>
+                        <td>19 Dec · call with Gurpreet, 8 Dec; <a class="pw-source-link" href="#cmp-answer-block">Reply · 15 Dec</a></td>
+                        <td class="pw-table__num">₹2,09,070</td>
+                        <td><span class="pw-chip pw-chip--conflict">Broken · 3 days</span></td>
+                        <td>No dispute on INV-118 (it's on INV-116). Draft a firm follow-up.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="pw-meta">Kept late: Sai Krishna Textiles <a class="pw-source-link" href="#cmp-answer-block">INV-114</a>, ₹5,05,760 paid 13 Dec. At risk: Konkan Seafoods <a class="pw-source-link" href="#cmp-answer-block">INV-126</a>, ₹5,95,500, conditional on their Dubai buyer.</p>
+                <button type="button" class="pw-answer-block__disclosure" aria-expanded="false">How I got this</button>
+                <p class="pw-answer-block__sources">From 43 invoices, 41 replies, 24 bank credits and 6 recorded promises · as of 21 Dec, 11:59 pm</p>
+                <div class="pw-answer-block__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small">Review both drafts</button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">Call task for Vardhman</button>
+                </div>
+                <div class="pw-answer-block__followups">
+                  <button type="button" class="pw-chip pw-chip--info">Show me Mehta's position</button>
+                  <button type="button" class="pw-chip pw-chip--info">What's due next week?</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="answer-block" data-state="loading">
+            <header class="gallery__example-head"><span class="gallery__state-id">loading</span><span class="gallery__state-label">Loading (agent thinking)</span></header>
+            <p class="gallery__state-desc">600 ms maximum shimmer with 'Reading 43 invoices, 41 replies and 24 bank credits…'; no looping animation.</p>
+            <div class="gallery__stage">
+              <article class="pw-answer-block pw-answer-block--loading" aria-busy="true">
+                <p class="pw-answer-block__question">Which promises are broken?</p>
+                <p class="pw-answer-block__thinking"><span class="pw-answer-block__dots" aria-hidden="true"><span></span><span></span><span></span></span>Reading 43 invoices, 41 replies and 24 bank credits…</p>
+                <span class="pw-skeleton pw-skeleton--line"></span>
+                <span class="pw-skeleton pw-skeleton--line pw-skeleton--medium"></span>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="answer-block" data-state="empty-unknown">
+            <header class="gallery__example-head"><span class="gallery__state-id">empty-unknown</span><span class="gallery__state-label">Empty / unknown question</span></header>
+            <p class="gallery__state-desc">Honest fallback: 'I can only answer from what's in this workspace right now — invoices, replies, payments and what I've learned. Try one of these:' followed by prompt chips.</p>
+            <div class="gallery__stage">
+              <article class="pw-answer-block" aria-labelledby="ab-unknown-q">
+                <p class="pw-answer-block__question" id="ab-unknown-q">What will our GST liability be for October?</p>
+                <p class="pw-answer-block__direct" style="font-size: var(--fs-section); line-height: 1.4">I can only answer from what's in this workspace right now — invoices, replies, payments and what I've learned. Try one of these:</p>
+                <div class="pw-answer-block__followups">
+                  <button type="button" class="pw-chip pw-chip--info">What's due next week?</button>
+                  <button type="button" class="pw-chip pw-chip--info">Show open disputes</button>
+                  <button type="button" class="pw-chip pw-chip--info">Which promises are broken?</button>
+                  <button type="button" class="pw-chip pw-chip--info">How much will we collect this month?</button>
+                </div>
+              </article>
+            </div>
+          </article>
+          <article class="gallery__example" data-component="answer-block" data-state="error">
+            <header class="gallery__example-head"><span class="gallery__state-id">error</span><span class="gallery__state-label">Error</span></header>
+            <p class="gallery__state-desc">'I couldn't put that answer together just now. Nothing changed in your workspace.' with Retry and prompt chips.</p>
+            <div class="gallery__stage">
+              <article class="pw-answer-block pw-answer-block--error" role="alert" aria-labelledby="ab-error-q">
+                <p class="pw-answer-block__question" id="ab-error-q">How much will we collect this month?</p>
+                <p class="pw-answer-block__direct" style="font-size: var(--fs-section); line-height: 1.4">I couldn't put that answer together just now.</p>
+                <p class="pw-meta">Nothing changed in your workspace. Try again or pick one of these:</p>
+                <div class="pw-answer-block__actions">
+                  <button type="button" class="pw-btn pw-btn--primary pw-btn--small">Retry</button>
+                  <button type="button" class="pw-btn pw-btn--secondary pw-btn--small">What's due next week?</button>
+                </div>
+              </article>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================================================================
+         PRIMITIVES
+         ================================================================== -->
+    <section class="gallery__section" id="primitives">
+      <h2 class="gallery__section-title">Primitives</h2>
+      <p class="gallery__sub">The small base controls the 14 components sit on: Button, Chip/tag, Toggle, Tabs, Input, Table and Link. Each carries its own class from <code>components.css</code>.</p>
+
+      <h3 class="gallery__h3" id="prim-button">Button <code>pw-btn</code></h3>
+      <div class="gallery__primitives-grid">
+        <div class="gallery__primitive" data-primitive="button" data-state="primary">
+          <h4>Primary</h4>
+          <p>Ink-green fill, white label; one per decision.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-btn pw-btn--primary">Review split</button></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="button" data-state="secondary">
+          <h4>Secondary</h4>
+          <p>White surface, 1 px --line border, ink label.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-btn pw-btn--secondary">See why</button></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="button" data-state="ghost">
+          <h4>Ghost</h4>
+          <p>No border or fill until hover; quiet tertiary action.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-btn pw-btn--ghost">Open full answer</button></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="button" data-state="danger">
+          <h4>Danger</h4>
+          <p>Conflict red fill, white label; destructive confirm only.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-btn pw-btn--danger">Delete rule</button></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="button" data-state="loading">
+          <h4>Loading</h4>
+          <p>Label stays, spinner appears, aria-busy, button disabled while the action runs.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-btn pw-btn--primary pw-btn--loading" aria-busy="true" disabled><span class="pw-btn__spinner" aria-hidden="true"></span>Recording payment…</button></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="button" data-state="disabled">
+          <h4>Disabled</h4>
+          <p>Muted fill and ink, not focusable, aria-disabled; used for 'Save changes' until dirty.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-btn pw-btn--primary" disabled aria-disabled="true">Save changes</button></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="button" data-state="focus">
+          <h4>Focus</h4>
+          <p>2 px --brand outline with 2 px offset on every variant.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-btn pw-btn--primary is-focus">Review split</button><button type="button" class="pw-btn pw-btn--secondary is-focus">See why</button></div></div>
+        </div>
+      </div>
+
+      <h3 class="gallery__h3" id="prim-chip">Chip / tag <code>pw-chip</code></h3>
+      <div class="gallery__primitives-grid">
+        <div class="gallery__primitive" data-primitive="chip" data-state="default">
+          <h4>Neutral</h4>
+          <p>Surface-sunk chip for scope and metadata.</p>
+          <div class="gallery__stage"><div class="gallery__row"><span class="pw-chip">Trident only</span><span class="pw-chip">All customers</span></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="chip" data-state="brand">
+          <h4>Brand / clear</h4>
+          <p>Brand tint with brand text.</p>
+          <div class="gallery__stage"><div class="gallery__row"><span class="pw-chip pw-chip--brand">Paid</span><span class="pw-chip pw-chip--brand">On</span><span class="pw-chip pw-chip--brand">Approved now</span></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="chip" data-state="attention">
+          <h4>Attention</h4>
+          <p>Attention tint with attention text.</p>
+          <div class="gallery__stage"><div class="gallery__row"><span class="pw-chip pw-chip--attention">Needs review</span><span class="pw-chip pw-chip--attention">Pending credit note</span></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="chip" data-state="conflict">
+          <h4>Conflict</h4>
+          <p>Conflict tint with conflict text.</p>
+          <div class="gallery__stage"><div class="gallery__row"><span class="pw-chip pw-chip--conflict">Conflicting signals</span><span class="pw-chip pw-chip--conflict">Broken promise</span></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="chip" data-state="unsure">
+          <h4>Unsure</h4>
+          <p>Unsure tint with unsure text.</p>
+          <div class="gallery__stage"><div class="gallery__row"><span class="pw-chip pw-chip--unsure">Not sure</span><span class="pw-chip pw-chip--unsure">Waiting for your approval</span></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="chip" data-state="info">
+          <h4>Info</h4>
+          <p>Info tint with info text.</p>
+          <div class="gallery__stage"><div class="gallery__row"><span class="pw-chip pw-chip--info">Source</span><span class="pw-chip pw-chip--info">Promises</span></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="chip" data-state="selected">
+          <h4>Selected filter</h4>
+          <p>Filled brand chip with white text and aria-pressed='true' for active filters.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-chip pw-chip--selected" aria-pressed="true">Needs review 11</button><button type="button" class="pw-chip" aria-pressed="false">Applied 10</button></div></div>
+        </div>
+      </div>
+
+      <h3 class="gallery__h3" id="prim-toggle">Toggle <code>pw-toggle</code></h3>
+      <div class="gallery__primitives-grid">
+        <div class="gallery__primitive" data-primitive="toggle" data-state="default">
+          <h4>On</h4>
+          <p>Brand track with the knob on the right and aria-checked='true'.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-toggle" role="switch" aria-checked="true" aria-label="Turn off rule: Trident narration"></button><span class="pw-meta">On</span></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="toggle" data-state="off">
+          <h4>Off</h4>
+          <p>Warm-grey track with the knob on the left and aria-checked='false'.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-toggle" role="switch" aria-checked="false" aria-label="Turn on rule: Konkan final notice"></button><span class="pw-meta">Off</span></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="toggle" data-state="focus">
+          <h4>Focus</h4>
+          <p>2 px --brand focus ring with 2 px offset.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-toggle is-focus" role="switch" aria-checked="true" aria-label="Turn off rule: cash deposits and interest credits"></button></div></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="toggle" data-state="disabled">
+          <h4>Disabled</h4>
+          <p>Muted track, not focusable, paired with the reason in text.</p>
+          <div class="gallery__stage"><div class="gallery__row"><button type="button" class="pw-toggle" role="switch" aria-checked="false" aria-label="Turn on rule: exact-amount matches (waiting for your approval)" disabled aria-disabled="true"></button><span class="pw-meta">Waiting for your approval</span></div></div>
+        </div>
+      </div>
+
+      <h3 class="gallery__h3" id="prim-tabs">Tabs <code>pw-tabs</code></h3>
+      <div class="gallery__primitives-grid">
+        <div class="gallery__primitive" data-primitive="tabs" data-state="default">
+          <h4>Default</h4>
+          <p>Row of tabs with counts and totals, first tab selected. Arrow keys move between tabs in this demo.</p>
+          <div class="gallery__stage">
+            <div class="pw-tabs" role="tablist" aria-label="Payments" id="demo-tabs">
+              <button type="button" class="pw-tab pw-tab--selected" role="tab" id="tab-needs-review" aria-selected="true" aria-controls="panel-needs-review">Needs review <span class="pw-tab__count">11 · ₹15,24,940</span></button>
+              <button type="button" class="pw-tab" role="tab" id="tab-applied" aria-selected="false" aria-controls="panel-applied" tabindex="-1">Applied <span class="pw-tab__count">10 · ₹19,37,160</span></button>
+              <button type="button" class="pw-tab" role="tab" id="tab-unidentified" aria-selected="false" aria-controls="panel-unidentified" tabindex="-1">Unidentified <span class="pw-tab__count">3 · ₹1,22,500</span></button>
+              <button type="button" class="pw-tab" role="tab" id="tab-all" aria-selected="false" aria-controls="panel-all" tabindex="-1">All <span class="pw-tab__count">24 · ₹35,84,600</span></button>
+            </div>
+            <div role="tabpanel" id="panel-needs-review" aria-labelledby="tab-needs-review"><p class="pw-meta">11 payments need you. Trident's ₹1,67,610 and Ganga's ₹40,670 are among them.</p></div>
+            <div role="tabpanel" id="panel-applied" aria-labelledby="tab-applied" hidden><p class="pw-meta">10 payments applied, ₹19,37,160. Patel Packaging INV-104 was matched by UTR on 10 Dec.</p></div>
+            <div role="tabpanel" id="panel-unidentified" aria-labelledby="tab-unidentified" hidden><p class="pw-meta">3 credits, ₹1,22,500: Shree Enterprises ₹75,000, a UPI transfer of ₹12,500 and a ₹35,000 cash deposit.</p></div>
+            <div role="tabpanel" id="panel-all" aria-labelledby="tab-all" hidden><p class="pw-meta">All 24 bank credits from 9–21 Dec, totalling ₹35,84,600.</p></div>
+          </div>
+        </div>
+        <div class="gallery__primitive" data-primitive="tabs" data-state="focus">
+          <h4>Focus</h4>
+          <p>2 px --brand focus ring on the active tab.</p>
+          <div class="gallery__stage">
+            <div class="pw-tabs" role="tablist" aria-label="Memory">
+              <button type="button" class="pw-tab pw-tab--selected is-focus" role="tab" aria-selected="true">All rules <span class="pw-tab__count">10</span></button>
+              <button type="button" class="pw-tab" role="tab" aria-selected="false" tabindex="-1">Suggestions <span class="pw-tab__count">2</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="gallery__primitive" data-primitive="tabs" data-state="disabled">
+          <h4>Disabled</h4>
+          <p>A tab with nothing to show yet is muted and not focusable, with its reason in a title.</p>
+          <div class="gallery__stage">
+            <div class="pw-tabs" role="tablist" aria-label="Follow-ups">
+              <button type="button" class="pw-tab pw-tab--selected" role="tab" aria-selected="true">Active runs <span class="pw-tab__count">5</span></button>
+              <button type="button" class="pw-tab" role="tab" aria-selected="false" tabindex="-1">Playbooks</button>
+              <button type="button" class="pw-tab" role="tab" aria-selected="false" tabindex="-1" disabled title="No stopped runs in this view">Stopped</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="gallery__h3" id="prim-input">Input / text field <code>pw-input</code></h3>
+      <div class="gallery__primitives-grid">
+        <div class="gallery__primitive" data-primitive="input" data-state="default">
+          <h4>Default</h4>
+          <p>White field, 1 px --line border, 8 px radius.</p>
+          <div class="gallery__stage">
+            <label class="pw-field">
+              <span class="pw-field__label">Search</span>
+              <input class="pw-input" type="text" placeholder="Search customers or invoices">
+            </label>
+          </div>
+        </div>
+        <div class="gallery__primitive" data-primitive="input" data-state="focus">
+          <h4>Focus</h4>
+          <p>Brand border plus 2 px --brand focus ring with 2 px offset.</p>
+          <div class="gallery__stage">
+            <label class="pw-field">
+              <span class="pw-field__label">Search</span>
+              <input class="pw-input is-focus" type="text" value="Trident">
+            </label>
+          </div>
+        </div>
+        <div class="gallery__primitive" data-primitive="input" data-state="error">
+          <h4>Error</h4>
+          <p>Conflict border, aria-invalid, inline message linked with aria-describedby.</p>
+          <div class="gallery__stage">
+            <label class="pw-field">
+              <span class="pw-field__label">Follow-up start date</span>
+              <input class="pw-input pw-input--error" type="text" value="Tue 22 Dec 2026" aria-invalid="true" aria-describedby="prim-input-error">
+              <span class="pw-field__error" id="prim-input-error">Enter a date after 22 Dec.</span>
+            </label>
+          </div>
+        </div>
+        <div class="gallery__primitive" data-primitive="input" data-state="disabled">
+          <h4>Disabled</h4>
+          <p>Surface-sunk fill, muted ink, not focusable.</p>
+          <div class="gallery__stage">
+            <label class="pw-field">
+              <span class="pw-field__label">Recipient</span>
+              <input class="pw-input" type="text" value="billing.highwayfreight@example.com" disabled>
+              <span class="pw-field__hint">Do not email this address (reply 40, 19 Dec).</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="gallery__h3" id="prim-table">Table <code>pw-table</code></h3>
+      <p class="gallery__sub">Real <code>&lt;table&gt;</code> semantics with <code>&lt;th scope="col"&gt;</code>, 48 px rows, tabular numerals right-aligned and sticky headers in ledgers over 12 rows.</p>
+      <div class="gallery__primitives-grid">
+        <div class="gallery__primitive" data-primitive="table" data-state="default">
+          <h4>Default</h4>
+          <p>Invoice, customer, due date, amount and outstanding.</p>
+          <div class="gallery__stage">
+            <div class="gallery__table-wrap">
+              <table class="pw-table">
+                <caption>Trident Hardware Mart open invoices</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Invoice</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Due date</th>
+                    <th scope="col" class="pw-table__num">Amount</th>
+                    <th scope="col" class="pw-table__num">Outstanding</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>INV-132</td><td>Trident Hardware Mart</td><td>Mon 7 Dec</td><td class="pw-table__num">₹5,84,590</td><td class="pw-table__num">₹5,84,590</td></tr>
+                  <tr><td>INV-133</td><td>Trident Hardware Mart</td><td>Tue 1 Dec</td><td class="pw-table__num">₹35,950</td><td class="pw-table__num">₹35,950</td></tr>
+                  <tr><td>INV-134</td><td>Trident Hardware Mart</td><td>Wed 25 Nov</td><td class="pw-table__num">₹1,31,660</td><td class="pw-table__num">₹1,31,660</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="gallery__primitive" data-primitive="table" data-state="hover">
+          <h4>Row hover</h4>
+          <p>Hover highlights the row in --surface-sunk and shows the row link affordance.</p>
+          <div class="gallery__stage">
+            <div class="gallery__table-wrap">
+              <table class="pw-table">
+                <caption>Payments in review (first three of eleven)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Txn</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Payer</th>
+                    <th scope="col" class="pw-table__num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-hover"><td>TXN90004</td><td>Thu 11 Dec</td><td>Ganga Fertilisers</td><td class="pw-table__num">₹40,670</td></tr>
+                  <tr><td>TXN90005</td><td>Fri 12 Dec</td><td>Nilgiri Tea Estates</td><td class="pw-table__num">₹2,00,000</td></tr>
+                  <tr><td>TXN90006</td><td>Fri 12 Dec</td><td>Trident Hardware Mart</td><td class="pw-table__num">₹1,67,610</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="gallery__primitive" data-primitive="table" data-state="empty">
+          <h4>Empty</h4>
+          <p>Header row stays, body shows 'No invoices match this filter.'</p>
+          <div class="gallery__stage">
+            <div class="gallery__table-wrap">
+              <table class="pw-table">
+                <caption>Replies · Unclear</caption>
+                <thead>
+                  <tr><th scope="col">Customer</th><th scope="col">Invoice</th><th scope="col">Received</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="pw-table__empty"><td colspan="3">No invoices match this filter.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="gallery__primitive" data-primitive="table" data-state="loading">
+          <h4>Loading</h4>
+          <p>Skeleton rows at 48 px, aria-busy='true'.</p>
+          <div class="gallery__stage">
+            <div class="gallery__table-wrap">
+              <table class="pw-table pw-table--loading" aria-busy="true">
+                <caption>Ledger</caption>
+                <thead>
+                  <tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col" class="pw-table__num">Outstanding</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><span class="pw-skeleton pw-skeleton--line pw-skeleton--short"></span></td><td><span class="pw-skeleton pw-skeleton--line pw-skeleton--medium"></span></td><td><span class="pw-skeleton pw-skeleton--line"></span></td></tr>
+                  <tr><td><span class="pw-skeleton pw-skeleton--line pw-skeleton--short"></span></td><td><span class="pw-skeleton pw-skeleton--line pw-skeleton--medium"></span></td><td><span class="pw-skeleton pw-skeleton--line"></span></td></tr>
+                  <tr><td><span class="pw-skeleton pw-skeleton--line pw-skeleton--short"></span></td><td><span class="pw-skeleton pw-skeleton--line pw-skeleton--medium"></span></td><td><span class="pw-skeleton pw-skeleton--line"></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="gallery__h3" id="prim-link">Link <code>pw-link</code></h3>
+      <div class="gallery__primitives-grid">
+        <div class="gallery__primitive" data-primitive="link" data-state="default">
+          <h4>Default</h4>
+          <p>'How I worked this out' link in --info blue with a 1 px underline offset.</p>
+          <div class="gallery__stage"><p><a class="pw-link" href="#prim-link">How I worked this out</a></p></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="link" data-state="hover">
+          <h4>Hover</h4>
+          <p>Underline thickens and the link darkens to ink.</p>
+          <div class="gallery__stage"><p><a class="pw-link is-hover" href="#prim-link">See how I worked this out</a></p></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="link" data-state="focus">
+          <h4>Focus</h4>
+          <p>2 px --brand outline with 2 px offset.</p>
+          <div class="gallery__stage"><p><a class="pw-link is-focus" href="#prim-link">Open full view</a></p></div>
+        </div>
+        <div class="gallery__primitive" data-primitive="link" data-state="disabled">
+          <h4>Disabled</h4>
+          <p>Muted text with aria-disabled and no href.</p>
+          <div class="gallery__stage"><p><span class="pw-link pw-link--disabled" aria-disabled="true">Open full view (not available here)</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         KEYBOARD MAP
+         ================================================================== -->
+    <section class="gallery__section" id="keyboard">
+      <h2 class="gallery__section-title">Keyboard map</h2>
+      <p class="gallery__sub">Global shortcuts and the three primary flows from <code>design.json</code> and <code>keyboard.js</code>. <code>mod</code> is Meta (⌘) on macOS and Ctrl on Windows and Linux. Single-key shortcuts are ignored while focus is in an input, textarea, select or contenteditable element; Esc and Mod+K still work.</p>
+
+      <h3 class="gallery__h3" id="keyboard-global">Global shortcuts</h3>
+      <div class="gallery__table-wrap">
+        <table class="pw-table">
+          <caption>Global shortcuts</caption>
+          <thead>
+            <tr><th scope="col">Key</th><th scope="col">Action</th><th scope="col">Action id</th><th scope="col">When</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd class="gallery__kbd">Esc</kbd></td><td>Close the top-most sheet, popover, menu or the Ask panel</td><td><code>global.closeOverlay</code></td><td>Anywhere; still active while typing</td></tr>
+            <tr><td><kbd class="gallery__kbd">⌘K</kbd> / <kbd class="gallery__kbd">Ctrl+K</kbd></td><td>Focus the Ask input</td><td><code>global.focusAsk</code></td><td>Anywhere; still active while typing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="gallery__h3" id="keyboard-today-queue">Flow: Today queue (<code>today-queue</code>, /today)</h3>
+      <div class="gallery__table-wrap">
+        <table class="pw-table">
+          <caption>Today queue keyboard bindings</caption>
+          <thead>
+            <tr><th scope="col">Key</th><th scope="col">Action</th><th scope="col">Action id</th><th scope="col">When</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd class="gallery__kbd">J</kbd></td><td>Move to the next decision card</td><td><code>today.next</code></td><td>Queue focused, not typing</td></tr>
+            <tr><td><kbd class="gallery__kbd">K</kbd></td><td>Move to the previous decision card</td><td><code>today.prev</code></td><td>Queue focused, not typing</td></tr>
+            <tr><td><kbd class="gallery__kbd">Enter</kbd></td><td>Open the focused decision card</td><td><code>today.open</code></td><td>Queue focused, not typing</td></tr>
+            <tr><td><kbd class="gallery__kbd">S</kbd></td><td>Open the snooze menu (Tomorrow, Next week, Pick a date)</td><td><code>today.snooze</code></td><td>Queue focused, not typing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="gallery__h3" id="keyboard-replies">Flow: Replies (<code>replies</code>, /replies)</h3>
+      <div class="gallery__table-wrap">
+        <table class="pw-table">
+          <caption>Replies keyboard bindings</caption>
+          <thead>
+            <tr><th scope="col">Key</th><th scope="col">Action</th><th scope="col">Action id</th><th scope="col">When</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd class="gallery__kbd">J</kbd></td><td>Move to the next reply</td><td><code>replies.next</code></td><td>List focused, not typing</td></tr>
+            <tr><td><kbd class="gallery__kbd">K</kbd></td><td>Move to the previous reply</td><td><code>replies.prev</code></td><td>List focused, not typing</td></tr>
+            <tr><td><kbd class="gallery__kbd">R</kbd></td><td>Mark the focused reply as reviewed</td><td><code>replies.markReviewed</code></td><td>List focused, not typing</td></tr>
+            <tr><td><kbd class="gallery__kbd">⌘↵</kbd> / <kbd class="gallery__kbd">Ctrl+Enter</kbd></td><td>Send the drafted reply (simulated)</td><td><code>replies.sendDraft</code></td><td>Works from inside the draft textarea</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="gallery__h3" id="keyboard-split-allocator">Flow: Split allocator (<code>split-allocator</code>, /payments/[txnId])</h3>
+      <div class="gallery__table-wrap">
+        <table class="pw-table">
+          <caption>Split allocator keyboard bindings</caption>
+          <thead>
+            <tr><th scope="col">Key</th><th scope="col">Action</th><th scope="col">Action id</th><th scope="col">When</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd class="gallery__kbd">Tab</kbd></td><td>Move to the next invoice amount field (native Tab is left in place)</td><td><code>allocator.nextField</code></td><td>Step 2 Allocate; works inside a MoneyInput</td></tr>
+            <tr><td><kbd class="gallery__kbd">Enter</kbd></td><td>Apply the suggested amount to the focused invoice row</td><td><code>allocator.applySuggestion</code></td><td>Step 2 Allocate; works inside a MoneyInput</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="gallery__h3" id="keyboard-demo">Interactive demo</h3>
+      <div class="gallery__demo" id="kb-demo">
+        <div class="gallery__demo-controls" role="group" aria-label="Choose a flow for the keyboard demo">
+          <button type="button" class="pw-btn pw-btn--primary pw-btn--small" data-kb-flow="today-queue" aria-pressed="true">Today queue</button>
+          <button type="button" class="pw-btn pw-btn--secondary pw-btn--small" data-kb-flow="replies" aria-pressed="false">Replies</button>
+          <button type="button" class="pw-btn pw-btn--secondary pw-btn--small" data-kb-flow="split-allocator" aria-pressed="false">Split allocator</button>
+        </div>
+        <p class="pw-meta">Current flow: <strong id="kb-flow-label">Today queue</strong>. Click the focus pad, then press J, K, Enter, S, R, Ctrl/⌘+Enter, Tab, Esc or Ctrl/⌘+K. Type in the textarea or input to see the input guard ignore single-key shortcuts.</p>
+        <div class="gallery__kb-grid">
+          <div id="kb-pad" class="gallery__kb-pad" tabindex="0" role="application" aria-label="Keyboard demo pad — press keys here">
+            <span class="pw-eyebrow">Focus pad</span>
+            <p>Press a key. The resolved action id and its description appear below.</p>
+          </div>
+          <label class="pw-field gallery__kb-field">
+            <span class="pw-field__label">Reply draft (textarea)</span>
+            <textarea id="kb-draft" class="pw-input" rows="3">Hi team, we have released Rs 1,67,610 today. Remaining by end of January.</textarea>
+          </label>
+          <label class="pw-field gallery__kb-field">
+            <span class="pw-field__label">Invoice search (input)</span>
+            <input id="kb-input" class="pw-input" type="text" value="INV-134">
+          </label>
+        </div>
+        <p class="gallery__kb-output" id="kb-output" role="status" aria-live="polite">Resolved action will appear here.</p>
+        <div id="kb-ask" class="gallery__kb-ask" hidden>Ask input focused — this is where ⌘K / Ctrl+K lands.</div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         ACCESSIBILITY NOTES
+         ================================================================== -->
+    <section class="gallery__section" id="accessibility">
+      <h2 class="gallery__section-title">Accessibility notes</h2>
+      <ul class="gallery__a11y-list">
+        <li><strong>Focus ring, never removed</strong><span>2 px <code>--brand</code> outline with a 2 px offset on every interactive element via <code>:focus-visible</code>. No rule in the CSS removes an outline.</span></li>
+        <li><strong>Targets at least 32 × 32 px</strong><span>Buttons, toggles, quick links, icon buttons, toast links and dismiss controls all meet the 32 px minimum, even on this desktop-first product (<code>--target-min</code>).</span></li>
+        <li><strong>Status is text plus colour</strong><span>Every band pill carries its words (Looks clear, Needs your call, Not sure); Conflicting signals is a red tag with the words; counts and states are never colour alone.</span></li>
+        <li><strong>Toast live region</strong><span>Toasts sit in a region with <code>aria-live="polite"</code> (see the demo button below) and never move focus automatically.</span></li>
+        <li><strong>Table semantics</strong><span>Every data table is a real <code>&lt;table&gt;</code> with a <code>&lt;caption&gt;</code> and <code>&lt;th scope="col"&gt;</code>; amounts are right-aligned tabular numerals with their header named.</span></li>
+        <li><strong>Icon-only buttons</strong><span>Overflow, dismiss and copy buttons carry <code>aria-label</code>; decorative icons are <code>aria-hidden="true"</code>.</span></li>
+        <li><strong>Esc and Mod+K everywhere</strong><span>Esc closes sheets, popovers and the Ask panel; ⌘K / Ctrl+K focuses Ask from anywhere, including while typing.</span></li>
+        <li><strong>Reduced motion</strong><span>Under <code>prefers-reduced-motion: reduce</code>, transforms, slides and shimmers are removed and only opacity changes remain. There is no looping decorative animation.</span></li>
+      </ul>
+
+      <h3 class="gallery__h3" id="interactive-demos">Interactive demos</h3>
+      <div class="gallery__stack">
+        <div class="gallery__demo">
+          <h4 class="gallery__h4" style="margin-top: 0">Toast demo (6 s auto-dismiss, max two)</h4>
+          <p class="pw-meta">Toasts appear bottom-left in the live region and announce politely. A third toast replaces the oldest.</p>
+          <div class="gallery__demo-controls">
+            <button type="button" class="pw-btn pw-btn--primary pw-btn--small" id="toast-demo-success">Show success + Undo toast</button>
+            <button type="button" class="pw-btn pw-btn--secondary pw-btn--small" id="toast-demo-learned">Show learned toast</button>
+            <button type="button" class="pw-btn pw-btn--secondary pw-btn--small" id="toast-demo-stack">Show two stacked toasts</button>
+          </div>
+        </div>
+        <div class="gallery__demo">
+          <h4 class="gallery__h4" style="margin-top: 0">Rule toggle demo (off keeps the rule visible muted)</h4>
+          <article class="pw-rule-card" id="demo-rule" aria-labelledby="demo-rule-statement">
+            <p class="pw-rule-card__statement" id="demo-rule-statement">Never send Konkan Seafoods a final notice. They pay after their Dubai buyer remits; flag for a call instead.</p>
+            <div class="pw-rule-card__meta">
+              <span class="pw-chip">Follow-ups</span>
+              <span class="pw-chip">Konkan only</span>
+              <span class="pw-chip pw-chip--brand" id="demo-rule-status">On</span>
+            </div>
+            <p class="pw-rule-card__provenance">From your note on 22 Oct · Used 3 times · last 19 Dec</p>
+            <p class="pw-rule-card__consequence" id="demo-rule-consequence" hidden>2 active Konkan sequences would become eligible for a final notice once their replies are resolved.</p>
+            <div class="pw-rule-card__controls">
+              <button type="button" class="pw-toggle pw-rule-card__toggle" role="switch" aria-checked="true" aria-label="Turn off rule: Konkan final notice" id="demo-rule-toggle"></button>
+              <span class="pw-meta" id="demo-rule-state-text">On</span>
+            </div>
+          </article>
+        </div>
+        <div class="gallery__demo">
+          <h4 class="gallery__h4" style="margin-top: 0">MoneyInput demo (live remainder, never over the payment)</h4>
+          <p class="pw-meta">Payment TXN90006 is ₹1,67,610. INV-133 is ₹35,950 and INV-134 is ₹1,31,660. Type more than the payment to see the inline error ('₹2,000 more than the payment' when INV-134 is 1,33,660), or push one row past its invoice outstanding. Values are rounded for display on blur.</p>
+          <div class="gallery__row" style="align-items: flex-end">
+            <div class="pw-money-input">
+              <label class="pw-money-input__label" for="demo-mi-133">INV-133 amount</label>
+              <div class="pw-money-input__field">
+                <span class="pw-money-input__prefix" aria-hidden="true">₹</span>
+                <input class="pw-money-input__control" id="demo-mi-133" type="text" inputmode="numeric" value="35,950" aria-describedby="demo-mi-rem">
+              </div>
+            </div>
+            <div class="pw-money-input">
+              <label class="pw-money-input__label" for="demo-mi-134">INV-134 amount</label>
+              <div class="pw-money-input__field">
+                <span class="pw-money-input__prefix" aria-hidden="true">₹</span>
+                <input class="pw-money-input__control" id="demo-mi-134" type="text" inputmode="numeric" value="1,31,660" aria-describedby="demo-mi-rem">
+              </div>
+            </div>
+          </div>
+          <p class="pw-money-input__remainder" id="demo-mi-rem">₹1,67,610 allocated · ₹0 unallocated</p>
+          <p class="pw-money-input__error" id="demo-mi-error" role="alert" hidden></p>
+        </div>
+        <div class="gallery__demo">
+          <h4 class="gallery__h4" style="margin-top: 0">DecisionCard snooze demo</h4>
+          <p class="pw-meta">Try the 'Not today' menu on the Trident card. Snoozing removes it from the queue and confirms with a toast.</p>
+          <article class="pw-decision-card" id="demo-snooze-card" aria-labelledby="demo-snooze-title">
+            <div class="pw-decision-card__head">
+              <span class="pw-decision-card__eyebrow">Payment · Waiting 10 days</span>
+              <span class="pw-confidence-pill pw-confidence-pill--call" role="status"><span class="pw-confidence-pill__dot" aria-hidden="true"></span><span class="pw-confidence-pill__label">Needs your call</span></span>
+            </div>
+            <h4 class="pw-decision-card__title" id="demo-snooze-title">Which invoices does Trident's ₹1,67,610 cover?</h4>
+            <div class="pw-decision-card__meta"><span class="pw-decision-card__amount">₹1,67,610</span></div>
+            <div class="pw-decision-card__actions">
+              <button type="button" class="pw-btn pw-btn--primary pw-btn--small">Review split</button>
+              <button type="button" class="pw-btn pw-btn--secondary pw-btn--small" id="demo-snooze-toggle" aria-haspopup="menu" aria-expanded="false">Not today</button>
+            </div>
+            <div class="gallery__row" id="demo-snooze-menu" role="menu" aria-label="Snooze Trident decision" hidden>
+              <button type="button" class="pw-btn pw-btn--ghost pw-btn--small" role="menuitem" data-snooze="Tomorrow, Wed 23 Dec">Tomorrow</button>
+              <button type="button" class="pw-btn pw-btn--ghost pw-btn--small" role="menuitem" data-snooze="Next week, Mon 28 Dec">Next week</button>
+              <button type="button" class="pw-btn pw-btn--ghost pw-btn--small" role="menuitem" data-snooze="Wed 6 Jan 2027">Pick a date</button>
+            </div>
+            <p class="pw-meta" id="demo-snooze-status" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gallery__foot">
+    <p>ProcWing design system · model <code>phase3-1.0</code> · machine-readable twin <code>prototype/src/data/design.json</code> · human doc <code>docs/design-system.md</code> · verified by <code>scripts/validate_design.py</code> and <code>scripts/test_gallery_keyboard.cjs</code>. This static stand-in for <code>/settings/components</code> is not linked in navigation.</p>
+  </footer>
+
+  <!-- Live toast region (aria-live polite). At most two toasts are shown. -->
+  <div class="pw-toast-region" id="gallery-toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Shared SVG hatch pattern for unallocated segments in AllocationBar examples. -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+    <defs>
+      <pattern id="pw-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+        <rect width="8" height="8" class="pw-hatch-bg"></rect>
+        <path d="M-2 6 L6 -2 M2 10 L10 2" class="pw-hatch-line"></path>
+      </pattern>
+    </defs>
+  </svg>
+
+  <script src="keyboard.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

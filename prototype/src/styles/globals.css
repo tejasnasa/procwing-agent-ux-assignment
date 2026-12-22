@@ -1,0 +1,199 @@
+/*
+ * ProcWing global styles — Tailwind CSS v4 CSS-first entry (no tailwind.config.*).
+ *
+ * Phase 5's app/layout.tsx imports this file once and applies the three
+ * next/font variable classNames (--font-display, --font-sans, --font-mono) on
+ * the root element. Until the Next.js/Tailwind packages are installed this
+ * file is not compiled; the Phase 3 gallery links tokens.css and
+ * components.css directly.
+ */
+
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  /* 16 colour tokens → bg-*, text-*, border-* utilities */
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-tint: var(--brand-tint);
+  --color-attention: var(--attention);
+  --color-attention-tint: var(--attention-tint);
+  --color-conflict: var(--conflict);
+  --color-conflict-tint: var(--conflict-tint);
+  --color-unsure: var(--unsure);
+  --color-unsure-tint: var(--unsure-tint);
+  --color-info: var(--info);
+  --color-info-tint: var(--info-tint);
+
+  /* Font families. These are deliberately named font-proc-* because
+   * --font-display / --font-sans / --font-mono belong to next/font on the
+   * root element and must not be redefined here. */
+  --font-proc-display: var(--font-display-stack);
+  --font-proc-sans: var(--font-sans-stack);
+  --font-proc-mono: var(--font-mono-stack);
+
+  /* Type scale */
+  --text-eyebrow: var(--fs-eyebrow);
+  --text-meta: var(--fs-meta);
+  --text-sm: var(--fs-sm);
+  --text-label: var(--fs-label);
+  --text-base: var(--fs-base);
+  --text-email: var(--fs-email);
+  --text-card-title: var(--fs-card-title);
+  --text-section: var(--fs-section);
+  --text-greeting: var(--fs-greeting);
+  --text-display-sm: var(--fs-display-sm);
+  --text-display: var(--fs-display);
+
+  --font-weight-regular: var(--fw-regular);
+  --font-weight-medium: var(--fw-medium);
+  --font-weight-semibold: var(--fw-semibold);
+
+  --leading-display: var(--lh-display);
+  --leading-body: var(--lh-body);
+  --leading-ui: var(--lh-ui);
+  --leading-email: var(--lh-email);
+
+  --tracking-eyebrow: var(--track-eyebrow);
+  --tracking-tight: var(--track-tight);
+
+  /* Spacing scale */
+  --spacing-4: var(--space-4);
+  --spacing-8: var(--space-8);
+  --spacing-12: var(--space-12);
+  --spacing-16: var(--space-16);
+  --spacing-20: var(--space-20);
+  --spacing-24: var(--space-24);
+  --spacing-32: var(--space-32);
+  --spacing-40: var(--space-40);
+  --spacing-48: var(--space-48);
+  --spacing-gutter: var(--layout-gutter);
+  --spacing-side: var(--layout-side-padding);
+
+  /* Radii */
+  --radius-card: var(--r-card);
+  --radius-control: var(--r-control);
+  --radius-pill: var(--r-pill);
+  --radius-sm: var(--r-sm);
+  --radius-avatar: var(--r-avatar);
+
+  /* Shadows: overlays, popovers and the active decision card only */
+  --shadow-overlay: var(--elevation-overlay);
+  --shadow-popover: var(--elevation-popover);
+  --shadow-active-card: var(--elevation-active-card);
+
+  /* Layout and motion */
+  --container-page: var(--layout-max-width);
+  --ease-out: var(--easing-out);
+  --ease-linear: var(--easing-linear);
+  --default-transition-duration: var(--motion-hover);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans-stack);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regular);
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  h1 {
+    font-family: var(--font-display-stack);
+    font-size: var(--fs-display);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-display);
+    letter-spacing: var(--track-tight);
+  }
+
+  h2 {
+    font-size: var(--fs-section);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-ui);
+  }
+
+  h3 {
+    font-size: var(--fs-card-title);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-ui);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--info);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono-stack);
+  }
+
+  ::selection {
+    background: var(--brand-tint);
+    color: var(--ink);
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      transition-property: opacity !important;
+      scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transform: none !important;
+    }
+  }
+}

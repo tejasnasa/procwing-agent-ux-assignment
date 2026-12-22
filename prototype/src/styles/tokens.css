@@ -1,0 +1,125 @@
+/*
+ * ProcWing design tokens — Phase 3 single source for every visual value.
+ * Matches prototype/src/data/design.json (checked by scripts/validate_design.py).
+ *
+ * No Tailwind directives and no external font import live here, so the static
+ * gallery can link this file directly and Phase 5's globals.css can @import it.
+ *
+ * Font stacks consume the CSS variables that next/font defines on the root
+ * element (--font-display, --font-sans, --font-mono) with the plan's fallbacks.
+ * This file never assigns those three names, so there is no circular reference:
+ * until the Phase 5 build applies the next/font variables, the fallbacks
+ * Georgia / system-ui / Consolas render.
+ */
+
+:root {
+  /* ------------------------------------------------------------ colour */
+  --canvas: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-sunk: #F4F0E8;
+  --ink: #1C1917;
+  --ink-muted: #6B655D;
+  --line: #E7E1D8;
+  --brand: #0E5E45;
+  --brand-tint: #E6F1EC;
+  --attention: #A85508;
+  --attention-tint: #FBF0DD;
+  --conflict: #B42318;
+  --conflict-tint: #FCEBE8;
+  --unsure: #5B4BD6;
+  --unsure-tint: #EEEBFA;
+  --info: #1D5FA8;
+  --info-tint: #E7F0FA;
+
+  /* -------------------------------------------------------- typography */
+  --font-display-stack: var(--font-display, "Fraunces"), Georgia, serif;
+  --font-sans-stack: var(--font-sans, "Inter"), system-ui, sans-serif;
+  --font-mono-stack: var(--font-mono, "IBM Plex Mono"), Consolas, monospace;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --fs-eyebrow: 11px;
+  --fs-meta: 12px;
+  --fs-sm: 12.5px;
+  --fs-label: 13px;
+  --fs-base: 14px;
+  --fs-email: 14.5px;
+  --fs-card-title: 15px;
+  --fs-section: 16px;
+  --fs-greeting: 24px;
+  --fs-display-sm: 26px;
+  --fs-display: 30px;
+
+  --lh-display: 1.15;
+  --lh-body: 1.5;
+  --lh-ui: 1.35;
+  --lh-email: 1.6;
+
+  --track-eyebrow: 0.04em;
+  --track-tight: -0.01em;
+
+  /* ----------------------------------------------------------- spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+
+  /* ------------------------------------------------------------ radii */
+  --r-card: 12px;
+  --r-control: 8px;
+  --r-pill: 999px;
+  --r-sm: 4px;
+  --r-avatar: 999px;
+
+  /* ----------------------------------------------------------- border */
+  --border-width: 1px;
+  --border-color: var(--line);
+
+  /* ---------------------------------------------------------- shadows
+   * Only overlays, popovers and the active decision card may use these. */
+  --elevation-overlay: 0 8px 24px rgba(28, 25, 23, 0.12), 0 2px 6px rgba(28, 25, 23, 0.06);
+  --elevation-popover: 0 4px 12px rgba(28, 25, 23, 0.10);
+  --elevation-active-card: 0 2px 8px rgba(28, 25, 23, 0.08);
+
+  /* ----------------------------------------------------------- layout */
+  --layout-max-width: 1320px;
+  --layout-side-padding: 32px;
+  --layout-columns: 12;
+  --layout-gutter: 24px;
+  --layout-replies-rail-below: 1280px;
+  --layout-sidebar-collapse-below: 1024px;
+  --table-row-height: 48px;
+  --card-padding: 20px;
+
+  /* ----------------------------------------------------------- motion */
+  --motion-hover: 150ms;
+  --motion-toasts: 180ms;
+  --motion-sheets: 220ms;
+  --motion-evidence-highlight: 300ms;
+  --motion-agent-thinking: 600ms;
+  --easing-out: ease-out;
+  --easing-linear: linear;
+
+  /* ------------------------------------------------------ focus ring */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--brand);
+  --focus-ring: var(--focus-ring-width) solid var(--focus-ring-color);
+
+  /* ---------------------------------------------------- targets a11y */
+  --target-min: 32px;
+
+  /* --------------------------------------------------------- z-index */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-popover: 30;
+  --z-overlay: 40;
+  --z-toast: 50;
+}
